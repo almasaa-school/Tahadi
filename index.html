@@ -746,20 +746,27 @@
 
   <main id="app-main" class="container"></main>
 
-  <!-- نافذة إعداد بيانات الطالب -->
+  <!-- نافذة إعداد بيانات الطالب / الطالبة -->
   <div id="profile-modal" class="modal-bg">
     <div class="modal-box">
       <div class="modal-header">
         <div>
           <div style="font-size:11.5px; color:#fde68a; font-weight:700;">مرحباً بك في تحدّي التفوق</div>
-          <h2 style="margin:2px 0 0; font-size:18px; font-weight:900;">إعداد بيانات الطالب وتوليد الخطة الذكية</h2>
+          <h2 id="profile-modal-title" style="margin:2px 0 0; font-size:18px; font-weight:900;">إعداد بيانات الطالب وتوليد الخطة الذكية</h2>
         </div>
         <button type="button" id="btn-cancel-profile" onclick="closeProfileModal()" style="display:none; background:rgba(255,255,255,0.2); color:#fff; border:none; border-radius:9px; padding:6px 12px; font-weight:800;">إغلاق</button>
       </div>
       <form onsubmit="handleSaveProfile(event)" class="modal-body">
         <div class="grid-2">
           <div>
-            <label class="form-lbl">اسم الطالب *</label>
+            <label class="form-lbl">اختر أولاً: طالب أم طالبة؟ *</label>
+            <select id="f-gender" onchange="syncGenderFormLabels()" class="input-ctrl">
+              <option value="male">طالب (صيغة التذكير)</option>
+              <option value="female">طالبة (صيغة التأنيث)</option>
+            </select>
+          </div>
+          <div>
+            <label id="lbl-f-name" class="form-lbl">اسم الطالب *</label>
             <input type="text" id="f-name" required placeholder="اكتب اسم الطالب" class="input-ctrl" />
           </div>
           <div>
@@ -805,7 +812,7 @@
             <label class="form-lbl">وقت النوم المبكر (للتذكير وإغلاق الأجهزة)</label>
             <input type="time" id="f-sleep" value="21:30" required class="input-ctrl" />
           </div>
-          <div style="grid-column: 1 / -1;">
+          <div>
             <label class="form-lbl">أيام المراجعة المكثفة للمادة الأولى قبل الامتحان</label>
             <select id="f-first-days" class="input-ctrl">
               <option value="2" selected>آخر يومين قبل الامتحان (١٨ و ١٩ ديسمبر)</option>
@@ -839,7 +846,7 @@
             </div>
           </div>
           <div style="margin-top:10px;">
-            <label class="form-lbl">المواد التخصصية والاختيارية المرتبطة بمسارك:</label>
+            <label id="lbl-g11-electives" class="form-lbl">المواد التخصصية والاختيارية المرتبطة بمسارك:</label>
             <div id="f-g11-electives" class="grid-2" style="gap:6px;"></div>
           </div>
         </div>
@@ -863,7 +870,7 @@
       <div class="modal-header">
         <div>
           <h3 style="margin:0; font-size:16px; font-weight:900; color:#fde68a;">المنقذ الذكي: «لا تدع يوماً يضيع»</h3>
-          <div style="font-size:11.5px;">إعادة جدولة مرنة تحمي نومك ومراجعتك النهائية</div>
+          <div id="rescue-sub" style="font-size:11.5px;">إعادة جدولة مرنة تحمي نومك ومراجعتك النهائية</div>
         </div>
         <button type="button" onclick="closeRescueModal()" style="background:rgba(255,255,255,0.2); color:#fff; border:none; border-radius:8px; padding:4px 10px; font-weight:900;">×</button>
       </div>
@@ -931,7 +938,7 @@
       </div>
       <div class="modal-body" style="font-size:13.5px;">
         <ol style="margin:0; padding-right:18px; display:flex; flex-direction:column; gap:10px; font-weight:700;">
-          <li><strong>تحديد الملف بعد التنزيل:</strong> يُحفظ ملف <code>.ics</code> تلقائياً في مجلد التنزيلات (Files / Downloads) ويتضمن أيام المذاكرة والامتحانات الفعلية فقط حتى ختام آخر امتحان لصفك.</li>
+          <li><strong>تحديد الملف بعد التنزيل:</strong> يُحفظ ملف <code>.ics</code> تلقائياً في مجلد التنزيلات (Files / Downloads) ويتضمن أيام المذاكرة والامتحانات الفعلية فقط حتى ختام آخر امتحان للصف.</li>
           <li><strong>فتح الملف واستيراده:</strong> اضغط على الملف؛ سيعرض الهاتف الأحداث المجدولة مع زر <strong>إضافة الكل (Add All)</strong> أو <strong>استيراد (Import)</strong> إلى التقويم.</li>
           <li><strong>طريقة الظهور داخل التقويم:</strong> تظهر كل فترة مذاكرة أو صلاة وراحة أو امتحان في ساعتها وتاريخها المحددين بتوقيت سلطنة عُمان (+04:00)، وعند النقر على أي موعد تظهر مراحل المراجعة والتنبيه المسبق.</li>
           <li><strong>إضافة مباشرة لتقويم جوجل:</strong> يمكنك استخدام زر <strong>Google Calendar</strong> لإضافة الموعد مباشرة إلى حسابك المرتبط بمتصفحك.</li>
@@ -1103,6 +1110,54 @@
       const STORE_KEY = "tahaddi_oman_2026_final";
       const BANNER_SESSION_KEY = "tahaddi_banner_closed_final";
 
+      /* مساعد صيغة التذكير والتأنيث بناءً على اختيار طالب أو طالبة */
+      function isFemale() {
+        return state.profile?.gender === "female";
+      }
+
+      function gText(maleStr, femaleStr, genderOverride) {
+        const fem = genderOverride ? (genderOverride === "female") : isFemale();
+        return fem ? femaleStr : maleStr;
+      }
+
+      window.syncGenderFormLabels = function () {
+        const sel = document.getElementById("f-gender");
+        const g = sel ? sel.value : "male";
+        const modalTitle = document.getElementById("profile-modal-title");
+        const nameLbl = document.getElementById("lbl-f-name");
+        const nameInp = document.getElementById("f-name");
+        const elecLbl = document.getElementById("lbl-g11-electives");
+        const rescueSub = document.getElementById("rescue-sub");
+
+        if (modalTitle) {
+          modalTitle.textContent = gText(
+            "إعداد بيانات الطالب وتوليد الخطة الذكية",
+            "إعداد بيانات الطالبة وتوليد الخطة الذكية",
+            g
+          );
+        }
+        if (nameLbl) {
+          nameLbl.textContent = gText("اسم الطالب *", "اسم الطالبة *", g);
+        }
+        if (nameInp) {
+          nameInp.placeholder = gText("اكتب اسم الطالب", "اكتبي اسم الطالبة", g);
+        }
+        if (elecLbl) {
+          elecLbl.textContent = gText(
+            "المواد التخصصية والاختيارية المرتبطة بمسارك:",
+            "المواد التخصصية والاختيارية المرتبطة بمساركِ:",
+            g
+          );
+        }
+        if (rescueSub) {
+          rescueSub.textContent = gText(
+            "إعادة جدولة مرنة تحمي نومك ومراجعتك النهائية",
+            "إعادة جدولة مرنة تحمي نومكِ ومراجعتكِ النهائية",
+            g
+          );
+        }
+      };
+
       const GRADES_MAP = {
         "5": "الصف الخامس",
         "6": "الصف السادس",
@@ -1226,29 +1281,35 @@
         "كل مرحلة تنجزها تقربك من القمة."
       ];
 
-      const COUNTDOWN_QUOTES = [
-        "الوقت كنزك الحقيقي.. استثمر كل فترة بثقة!",
-        "تركيزك اليوم هو سر تفوقك في قاعة الامتحان.",
-        "أنت قادر على تحقيق أعلى الدرجات بإذن الله.",
-        "مرحلة تلو مرحلة.. القمة تنتظرك يا بطل!",
-        "الهدوء والثقة والمراجعة المنظمة مفتاح التفوق."
-      ];
+      function getCountdownQuotes() {
+        return [
+          "الوقت كنزك الحقيقي.. استثمر كل فترة بثقة!",
+          "تركيزك اليوم هو سر تفوقك في قاعة الامتحان.",
+          gText("أنت قادر على تحقيق أعلى الدرجات بإذن الله.", "أنتِ قادرة على تحقيق أعلى الدرجات بإذن الله."),
+          gText("مرحلة تلو مرحلة.. القمة تنتظرك يا بطل!", "مرحلة تلو مرحلة.. القمة تنتظركِ يا بطلة!"),
+          "الهدوء والثقة والمراجعة المنظمة مفتاح التفوق."
+        ];
+      }
 
-      const PRINT_STICKERS = [
-        "نجم التفوق الساطع ★",
-        "بطل الإنجاز والانضباط",
-        "همّة تعانق السماء",
-        "خطوة واثقة نحو القمة",
-        "أنا قد التحدّي بإذن الله",
-        "تركيزي سر نجاحي"
-      ];
+      function getPrintStickers() {
+        return [
+          "نجم التفوق الساطع ★",
+          gText("بطل الإنجاز والانضباط", "بطلة الإنجاز والانضباط"),
+          "همّة تعانق السماء",
+          "خطوة واثقة نحو القمة",
+          "أنا قد التحدّي بإذن الله",
+          "تركيزي سر نجاحي"
+        ];
+      }
 
-      const VACATION_IDEAS = [
-        { icon: "📖", title: "القراءة والمطالعة", desc: "اقرأ قصصاً وكتباً نافعة توسع مداركك وتنمّي لغتك." },
-        { icon: "💻", title: "تنمية المهارات والهوايات", desc: "تعلّم مهارة تقنية أو رياضية أو فنية مفيدة تحبها." },
-        { icon: "👨‍👩‍👧‍👦", title: "صلة الرحم والبر", desc: "اقضِ وقتاً جميلاً مع العائلة والأقارب ببهجة وامتنان." },
-        { icon: "🚀", title: "الاستعداد للفصل الثاني", desc: "استعد بطاقة متجددة وهمّة عالية لبداية الفصل الدراسي الثاني." }
-      ];
+      function getVacationIdeas() {
+        return [
+          { icon: "📖", title: "القراءة والمطالعة", desc: gText("اقرأ قصصاً وكتباً نافعة توسع مداركك وتنمّي لغتك.", "اقرئي قصصاً وكتباً نافعة توسع مدارككِ وتنمّي لغتكِ.") },
+          { icon: "💻", title: "تنمية المهارات والهوايات", desc: gText("تعلّم مهارة تقنية أو رياضية أو فنية مفيدة تحبها.", "تعلّمي مهارة تقنية أو رياضية أو فنية مفيدة تحبينها.") },
+          { icon: "👨‍👩‍👧‍👦", title: "صلة الرحم والبر", desc: gText("اقضِ وقتاً جميلاً مع العائلة والأقارب ببهجة وامتنان.", "اقضي وقتاً جميلاً مع العائلة والأقارب ببهجة وامتنان.") },
+          { icon: "🚀", title: "الاستعداد للفصل الثاني", desc: gText("استعد بطاقة متجددة وهمّة عالية لبداية الفصل الدراسي الثاني.", "استعدي بطاقة متجددة وهمّة عالية لبداية الفصل الدراسي الثاني.") }
+        ];
+      }
 
       // تقويم مواقيت الصلاة في سلطنة عُمان – ديسمبر ٢٠٢٦ (مسقط كأساس قياسي بالدقائق)
       const MUSCAT_PRAYERS_DEC2026 = {
@@ -1298,14 +1359,16 @@
         "الدقم": { d: 4, lat: 19.666, lon: 57.703 }
       };
 
-      const ACHIEVEMENT_BADGES = [
-        { id: "b1", title: "بطل البداية", desc: "أنجزت أول مرحلة مراجعة", check: s => countCompletedStages(s) >= 1 },
-        { id: "b2", title: "نجم الالتزام", desc: "أكملت يوماً دراسياً بنسبة ١٠٠٪", check: s => countCompletedDays(s) >= 1 },
-        { id: "b3", title: "فارس المراجعة", desc: "أنجزت ٢٥ مرحلة مراجعة", check: s => countCompletedStages(s) >= 25 },
-        { id: "b4", title: "بطل الاختبارات", desc: "أتممت نصف امتحاناتك بنجاح", check: s => (s.completedExams || []).length >= 3 },
-        { id: "b5", title: "صاحب الهمة العالية", desc: "حققت ٢٠٠ نقطة إنجاز", check: s => (s.points || 0) >= 200 },
-        { id: "b6", title: "وسام التفوق الذهبي", desc: "أكملت ٣ أيام بنسبة ١٠٠٪", check: s => countCompletedDays(s) >= 3 }
-      ];
+      function getAchievementBadges() {
+        return [
+          { id: "b1", title: gText("بطل البداية", "بطلة البداية"), desc: gText("أنجزت أول مرحلة مراجعة", "أنجزتِ أول مرحلة مراجعة"), check: s => countCompletedStages(s) >= 1 },
+          { id: "b2", title: "نجم الالتزام", desc: gText("أكملت يوماً دراسياً بنسبة ١٠٠٪", "أكملتِ يوماً دراسياً بنسبة ١٠٠٪"), check: s => countCompletedDays(s) >= 1 },
+          { id: "b3", title: gText("فارس المراجعة", "فارسة المراجعة"), desc: gText("أنجزت ٢٥ مرحلة مراجعة", "أنجزتِ ٢٥ مرحلة مراجعة"), check: s => countCompletedStages(s) >= 25 },
+          { id: "b4", title: gText("بطل الاختبارات", "بطلة الاختبارات"), desc: gText("أتممت نصف امتحاناتك بنجاح", "أتممتِ نصف امتحاناتكِ بنجاح"), check: s => (s.completedExams || []).length >= 3 },
+          { id: "b5", title: gText("صاحب الهمة العالية", "صاحبة الهمة العالية"), desc: gText("حققت ٢٠٠ نقطة إنجاز", "حققتِ ٢٠٠ نقطة إنجاز"), check: s => (s.points || 0) >= 200 },
+          { id: "b6", title: "وسام التفوق الذهبي", desc: gText("أكملت ٣ أيام بنسبة ١٠٠٪", "أكملتِ ٣ أيام بنسبة ١٠٠٪"), check: s => countCompletedDays(s) >= 3 }
+        ];
+      }
 
       let state = {
         profile: null,
@@ -1354,6 +1417,9 @@
           const data = JSON.parse(raw);
           if (data && typeof data === "object") {
             state.profile = data.profile || null;
+            if (state.profile && !state.profile.gender) {
+              state.profile.gender = "male";
+            }
             state.grades = data.grades || JSON.parse(JSON.stringify(GRADES_MAP));
             state.schedules = data.schedules || JSON.parse(JSON.stringify(OFFICIAL_EXAMS));
             state.stagesBank = data.stagesBank || buildInitialStagesBank();
@@ -1472,8 +1538,8 @@
       window.detectOmanLocation = function (selectId, silent) {
         const hint = document.getElementById("gps-status");
         if (!navigator.geolocation) {
-          if (hint) hint.textContent = "يُعتمد توقيت مسقط القياسي؛ يمكنك اختيار ولايتك يدوياً.";
-          if (!silent) showToast("اختر ولايتك يدوياً من القائمة", "info");
+          if (hint) hint.textContent = gText("يُعتمد توقيت مسقط القياسي؛ يمكنك اختيار ولايتك يدوياً.", "يُعتمد توقيت مسقط القياسي؛ يمكنكِ اختيار ولايتكِ يدوياً.");
+          if (!silent) showToast(gText("اختر ولايتك يدوياً من القائمة", "اختاري ولايتكِ يدوياً من القائمة"), "info");
           return;
         }
         if (hint && !silent) hint.textContent = "جاري تحديد المنطقة وتحديث مواقيت الصلاة تلقائياً...";
@@ -1549,8 +1615,11 @@
       }
 
       function getVacationCelebrationMessage(name) {
-        const studentName = name || state.profile?.name || "البطل";
-        return `مبارك لك يا ${studentName} ختام امتحانات الفصل الدراسي الأول بنجاح وتفوق! لقد بذلت جهداً رائعاً واستحققت هذه اللحظة المبهجة. استمتع بإجازة منتصف العام الدراسي ببهجة وراحة بال، واستثمرها في القراءة وتنمية مهاراتك وهواياتك المفيدة وصلة الرحم، استعداداً لانطلاقة متجددة وقوية مع بداية الفصل الدراسي الثاني بإذن الله.`;
+        const studentName = name || state.profile?.name || gText("البطل", "البطلة");
+        return gText(
+          `مبارك لك يا ${studentName} ختام امتحانات الفصل الدراسي الأول بنجاح وتفوق! لقد بذلت جهداً رائعاً واستحققت هذه اللحظة المبهجة. استمتع بإجازة منتصف العام الدراسي ببهجة وراحة بال، واستثمرها في القراءة وتنمية مهاراتك وهواياتك المفيدة وصلة الرحم، استعداداً لانطلاقة متجددة وقوية مع بداية الفصل الدراسي الثاني بإذن الله.`,
+          `مبارك لكِ يا ${studentName} ختام امتحانات الفصل الدراسي الأول بنجاح وتفوق! لقد بذلتِ جهداً رائعاً واستحققتِ هذه اللحظة المبهجة. استمتعي بإجازة منتصف العام الدراسي ببهجة وراحة بال، واستثمريها في القراءة وتنمية مهاراتكِ وهواياتكِ المفيدة وصلة الرحم، استعداداً لانطلاقة متجددة وقوية مع بداية الفصل الدراسي الثاني بإذن الله.`
+        );
       }
 
       function getPreparationDates(exams) {
@@ -1885,11 +1954,11 @@
       }
 
       function getRankTitle(pts) {
-        if (pts >= 600) return "بطل التحدي";
-        if (pts >= 350) return "المتفوق";
-        if (pts >= 180) return "المتميز";
-        if (pts >= 75) return "المجتهد";
-        return "المبتدئ";
+        if (pts >= 600) return gText("بطل التحدي", "بطلة التحدي");
+        if (pts >= 350) return gText("المتفوق", "المتفوقة");
+        if (pts >= 180) return gText("المتميز", "المتميزة");
+        if (pts >= 75) return gText("المجتهد", "المجتهدة");
+        return gText("المبتدئ", "المبتدئة");
       }
 
       function updateTopBadges() {
@@ -1906,11 +1975,11 @@
         const stats = getDayStats(dateISO);
         if (stats.total > 0 && stats.percent === 100) {
           if (!state.certificates.some(c => c.date === dateISO)) {
-            const earned = ACHIEVEMENT_BADGES.filter(b => b.check(state));
+            const earned = getAchievementBadges().filter(b => b.check(state));
             const badgeTitle = earned.length ? earned[earned.length - 1].title : "وسام التفوق اليومي";
             state.certificates.push({ date: dateISO, pointsCount: stats.done, badge: badgeTitle });
             state.points += 50;
-            showToast("مبارك! أكملت ١٠٠٪ من مراحل اليوم وصدرت لك شهادة إنجاز يومية (+٥٠ نقطة)", "success");
+            showToast(gText("مبارك! أكملت ١٠٠٪ من مراحل اليوم وصدرت لك شهادة إنجاز يومية (+٥٠ نقطة)", "مبارك! أكملتِ ١٠٠٪ من مراحل اليوم وصدرت لكِ شهادة إنجاز يومية (+٥٠ نقطة)"), "success");
           }
         }
       }
@@ -1932,7 +2001,7 @@
           root.innerHTML = `
             <div class="card" style="max-width:540px; margin:28px auto; text-align:center;">
               <h2 style="margin:0 0 8px; font-size:21px; font-weight:900; color:var(--navy-deep);">مرحباً بك في منصة تحدّي التفوق</h2>
-              <p style="margin:0 0 16px; color:var(--ink-muted);">أدخل بياناتك واختر صفك الدراسي لتوليد خطة مذاكرتك الذكية من ٨:٠٠ صباحاً حتى ٨:٠٠ مساءً مقسمة إلى مراحل وفترات واضحة تنتهي بختام آخر امتحان لصفك.</p>
+              <p style="margin:0 0 16px; color:var(--ink-muted);">اختر أولاً طالب أو طالبة واكتب اسمك وحدد صفك الدراسي لتوليد خطة المذاكرة الذكية من ٨:٠٠ صباحاً حتى ٨:٠٠ مساءً مقسمة إلى مراحل وفترات واضحة تنتهي بختام آخر امتحان للصف.</p>
               <button type="button" onclick="openProfileModal(false)" class="btn btn-navy" style="padding:11px 22px;">ابدأ إعداد ملفك الآن</button>
             </div>
           `;
@@ -1966,8 +2035,9 @@
       }
 
       function renderVacationCardHTML(prof, lastExamItem, isExactLastExamDay) {
-        const lastSubj = lastExamItem ? lastExamItem.subject : "آخر مادة في جدولك";
+        const lastSubj = lastExamItem ? lastExamItem.subject : "آخر مادة في الجدول";
         const lastDateStr = lastExamItem ? `${lastExamItem.day} ${lastExamItem.date.split("-").reverse().join("/")}` : formatArabicDate(getLastExamDate());
+        const ideas = getVacationIdeas();
         return `
           <div class="vacation-celebration-card">
             <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px; margin-bottom:10px;">
@@ -1978,7 +2048,7 @@
             </div>
 
             <h2 style="margin:4px 0 8px; font-size:21px; font-weight:900; color:var(--navy-deep);">
-              مبارك لك الإنجاز والنجاح يا ${prof.name}! 🌟
+              ${gText(`مبارك لك الإنجاز والنجاح يا ${prof.name}! 🌟`, `مبارك لكِ الإنجاز والنجاح يا ${prof.name}! 🌟`)}
             </h2>
 
             <p style="margin:0; font-size:14.5px; font-weight:800; color:var(--ink-dark); line-height:1.8;">
@@ -1986,7 +2056,7 @@
             </p>
 
             <div class="vacation-ideas-grid">
-              ${VACATION_IDEAS.map(item => `
+              ${ideas.map(item => `
                 <div class="vacation-idea-item">
                   <div style="font-size:15px; margin-bottom:3px;">${item.icon} ${item.title}</div>
                   <div style="font-size:12px; font-weight:700; color:var(--ink-muted);">${item.desc}</div>
@@ -1995,7 +2065,7 @@
             </div>
 
             <div style="margin-top:14px; padding-top:10px; border-top:1px dashed #d97706; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px;">
-              <span style="font-size:12.5px; font-weight:900; color:var(--navy-main);">✦ لا توجد أي جلسات مذاكرة بعد هذا الموعد.. انطلق للاستمتاع بإجازتك بكل سعادة! ✦</span>
+              <span style="font-size:12.5px; font-weight:900; color:var(--navy-main);">${gText("✦ لا توجد أي جلسات مذاكرة بعد هذا الموعد.. انطلق للاستمتاع بإجازتك بكل سعادة! ✦", "✦ لا توجد أي جلسات مذاكرة بعد هذا الموعد.. انطلقي للاستمتاع بإجازتكِ بكل سعادة! ✦")}</span>
               <button type="button" onclick="printSingleDayA4('${selectedDate}')" class="btn btn-dark" style="font-size:12px;">طباعة بطاقة التهنئة (A4)</button>
             </div>
           </div>
@@ -2020,6 +2090,7 @@
         const prayers = getPrayers(selectedDate, prof.wilayat || "مسقط (التوقيت القياسي)", prof.adhanOffset || 0);
         const showMidBanner = isMidExamPeriod(selectedDate);
         const activeDates = getActivePlanDates();
+        const cdQuotes = getCountdownQuotes();
 
         const fm = String(Math.floor(focusSec / 60)).padStart(2, "0");
         const fs = String(focusSec % 60).padStart(2, "0");
@@ -2028,7 +2099,7 @@
           <div class="hero-banner">
             <div>
               <span style="display:inline-block; background:rgba(255,255,255,0.16); padding:4px 12px; border-radius:999px; font-size:12px; font-weight:800;">${formatArabicDate(selectedDate)}</span>
-              <h1 style="margin:8px 0 4px; font-size:23px; font-weight:900;">مركز قيادة التفوق: <span style="color:#fbbf24;">${prof.name}</span></h1>
+              <h1 style="margin:8px 0 4px; font-size:23px; font-weight:900;">مركز قيادة التفوق: <span style="color:#fbbf24;">${gText("الطالب", "الطالبة")} ${prof.name}</span></h1>
               <div style="font-size:13px; color:#e2e8f0; font-weight:700;">${state.grades[prof.grade] || prof.grade} • آخر امتحان: ${lastExamDate.split("-").reverse().join("/")} • التوقيت: ${prof.wilayat || "مسقط (التوقيت القياسي)"}</div>
               <div style="font-size:12px; color:#bae6fd; font-weight:800; margin-top:4px;">نسبة التقدم الإجمالية في الخطة: ${overallPct}% (${overallDone} من ${overallAll} مرحلة)</div>
             </div>
@@ -2047,12 +2118,12 @@
                   <div class="cd-cell"><div class="cd-num cd-m">--</div><div class="cd-txt">دقيقة</div></div>
                   <div class="cd-cell"><div class="cd-num cd-s">--</div><div class="cd-txt">ثانية</div></div>
                 </div>
-                <div id="cd-dynamic-quote" class="cd-quote-bar">«${COUNTDOWN_QUOTES[cdQuoteIndex]}»</div>
+                <div id="cd-dynamic-quote" class="cd-quote-bar">«${cdQuotes[cdQuoteIndex % cdQuotes.length]}»</div>
               </div>
             ` : `
               <div class="countdown-box" style="text-align:center;">
-                <div style="font-size:16px; font-weight:900; color:#fbbf24;">🎉 أتممت جميع امتحاناتك بنجاح!</div>
-                <div style="font-size:12px; color:#e2e8f0; margin-top:4px;">استمتع بإجازتك السعيدة واستثمرها فيما ينفعك</div>
+                <div style="font-size:16px; font-weight:900; color:#fbbf24;">${gText("🎉 أتممت جميع امتحاناتك بنجاح!", "🎉 أتممتِ جميع امتحاناتكِ بنجاح!")}</div>
+                <div style="font-size:12px; color:#e2e8f0; margin-top:4px;">${gText("استمتع بإجازتك السعيدة واستثمرها فيما ينفعك", "استمتعي بإجازتكِ السعيدة واستثمريها فيما ينفعكِ")}</div>
               </div>
             `}
           </div>
@@ -2061,7 +2132,7 @@
             <div style="background:linear-gradient(120deg, #fffbeb, #fef3c7); border:2px solid var(--gold-bright); border-radius:16px; padding:14px 18px; margin-top:14px; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px;">
               <div>
                 <div style="font-size:12px; font-weight:900; color:var(--gold-main);">🔥 دفعة حماس منتصف فترة الاختبارات (٢٤–٢٦ ديسمبر) – النصف الثاني الحاسم!</div>
-                <div style="font-size:15px; font-weight:900; color:var(--navy-deep); margin-top:2px;">«لقد قطعت شوطاً رائعاً يا ${prof.name}! النصف الثاني هو مرحلة الحصاد.. جدد طاقتك، ابتعد عن الملهيات، وانطلق نحو القمة بثقة!»</div>
+                <div style="font-size:15px; font-weight:900; color:var(--navy-deep); margin-top:2px;">${gText(`«لقد قطعت شوطاً رائعاً يا ${prof.name}! النصف الثاني هو مرحلة الحصاد.. جدد طاقتك، ابتعد عن الملهيات، وانطلق نحو القمة بثقة!»`, `«لقد قطعتِ شوطاً رائعاً يا ${prof.name}! النصف الثاني هو مرحلة الحصاد.. جددي طاقتكِ، ابتعدي عن الملهيات، وانطلقي نحو القمة بثقة!»`)}</div>
               </div>
               <span class="tag-gold" style="font-size:12.5px; padding:6px 12px;">أنت قد التحدّي ★</span>
             </div>
@@ -2069,7 +2140,7 @@
 
           ${overdue > 0 && !isFinishedPhase ? `
             <div style="background:var(--gold-soft); border:1px solid #fcd34d; border-right:5px solid var(--gold-main); border-radius:14px; padding:12px 15px; margin-top:14px; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px;">
-              <div style="font-size:13px; font-weight:800; color:#78350f;">لديك ${overdue} مراحل لم تكتمل في أيام سابقة — «لا تدع يوماً يضيع»</div>
+              <div style="font-size:13px; font-weight:800; color:#78350f;">${gText(`لديك ${overdue} مراحل لم تكتمل في أيام سابقة — «لا تدع يوماً يضيع»`, `لديكِ ${overdue} مراحل لم تكتمل في أيام سابقة — «لا تدعي يوماً يضيع»`)}</div>
               <button type="button" onclick="openRescueModal()" class="btn btn-gold">تشغيل المنقذ الذكي</button>
             </div>
           ` : ""}
@@ -2101,7 +2172,7 @@
               <div style="background:var(--sky-soft); border:1px solid #bae6fd; border-radius:14px; padding:12px 14px; margin-bottom:12px; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px;">
                 <div>
                   <div style="font-size:13px; font-weight:900; color:var(--navy-main);">إضافة الفترات ومواعيد الصلاة في تقويم الهاتف (+04:00)</div>
-                  <div style="font-size:11.5px; color:var(--ink-muted); font-weight:700;">يشمل المواعيد الفعلية فقط حتى آخر امتحان لصفك (${lastExamDate.split("-").reverse().join("/")}) دون أي تكرار بعده</div>
+                  <div style="font-size:11.5px; color:var(--ink-muted); font-weight:700;">يشمل المواعيد الفعلية فقط حتى آخر امتحان للصف (${lastExamDate.split("-").reverse().join("/")}) دون أي تكرار بعده</div>
                 </div>
                 <div style="display:flex; flex-wrap:wrap; gap:6px;">
                   <button type="button" onclick="autoSyncCalendarAll()" class="btn btn-navy" style="font-size:12px;">⚡ الخطة الكاملة (.ics)</button>
@@ -2181,7 +2252,7 @@
                   <div style="background:var(--gold-soft); border:2px solid var(--gold-bright); border-radius:14px; padding:13px; margin-top:12px; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px;">
                     <div>
                       <div style="font-size:14.5px; font-weight:900; color:var(--navy-deep);">شهادة إنجاز يومية معتمدة!</div>
-                      <div style="font-size:12px; color:var(--ink-muted);">أتممت جميع مراحل اليوم بنسبة ١٠٠٪.</div>
+                      <div style="font-size:12px; color:var(--ink-muted);">${gText("أتممت جميع مراحل اليوم بنسبة ١٠٠٪.", "أتممتِ جميع مراحل اليوم بنسبة ١٠٠٪.")}</div>
                     </div>
                     <button type="button" onclick="printCertA4('${selectedDate}')" class="btn btn-dark">طباعة الشهادة (A4)</button>
                   </div>
@@ -2210,12 +2281,12 @@
               <div class="card" style="background:var(--gold-soft); border-color:#fde68a;">
                 <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:6px;">
                   <h3 style="margin:0; font-size:15px; font-weight:900; color:var(--navy-deep);">تذكير الانضباط والنوم المبكر</h3>
-                  <span class="tag-gold">نومك: ${minsToArabic12(timeToMins(prof.sleepTime || "21:30"))}</span>
+                  <span class="tag-gold">${gText("نومك", "نومكِ")}: ${minsToArabic12(timeToMins(prof.sleepTime || "21:30"))}</span>
                 </div>
                 <ul style="margin:0; padding-right:18px; font-size:12.5px; font-weight:700; color:var(--ink-dark);">
-                  <li>أغلق الهاتف والألعاب ووسائل التواصل أثناء فترات المذاكرة.</li>
-                  <li>ابتعد عن الشاشات قبل ٨:٠٠ م وعند اقتراب موعد النوم لترسيخ المعلومات.</li>
-                  <li>النوم المبكر يمنح عقلك صفاءً وتركيزاً عالياً في قاعة الامتحان.</li>
+                  <li>${gText("أغلق الهاتف والألعاب ووسائل التواصل أثناء فترات المذاكرة.", "أغلقي الهاتف والألعاب ووسائل التواصل أثناء فترات المذاكرة.")}</li>
+                  <li>${gText("ابتعد عن الشاشات قبل ٨:٠٠ م وعند اقتراب موعد النوم لترسيخ المعلومات.", "ابتعدي عن الشاشات قبل ٨:٠٠ م وعند اقتراب موعد النوم لترسيخ المعلومات.")}</li>
+                  <li>${gText("النوم المبكر يمنح عقلك صفاءً وتركيزاً عالياً في قاعة الامتحان.", "النوم المبكر يمنح عقلكِ صفاءً وتركيزاً عالياً في قاعة الامتحان.")}</li>
                 </ul>
               </div>
 
@@ -2377,9 +2448,9 @@
 
               <div class="card stack">
                 <h3 style="margin:0; font-size:16px; font-weight:900; color:var(--navy-deep);">خيارات المزامنة مع التقويم (+04:00)</h3>
-                <p style="margin:0; font-size:13px; color:var(--ink-muted); font-weight:700;">تتضمن ملفات التقويم (.ics) جميع فترات المذاكرة ومراحل المراجعة وساعة راحة/قيلولة الظهر ومواقيت الصلاة وجدول الامتحانات حتى ختام آخر امتحان لصفك (${lastExamDate.split("-").reverse().join("/")}) دون أي تكرار بعده.</p>
+                <p style="margin:0; font-size:13px; color:var(--ink-muted); font-weight:700;">تتضمن ملفات التقويم (.ics) جميع فترات المذاكرة ومراحل المراجعة وساعة راحة/قيلولة الظهر ومواقيت الصلاة وجدول الامتحانات حتى ختام آخر امتحان للصف (${lastExamDate.split("-").reverse().join("/")}) دون أي تكرار بعده.</p>
                 <div style="display:flex; flex-direction:column; gap:8px;">
-                  <button type="button" onclick="autoSyncCalendarAll()" class="btn btn-navy" style="padding:11px;">١. تصدير الخطة الشاملة (حتى آخر امتحان لصفك .ics)</button>
+                  <button type="button" onclick="autoSyncCalendarAll()" class="btn btn-navy" style="padding:11px;">١. تصدير الخطة الشاملة (حتى آخر امتحان للصف .ics)</button>
                   <button type="button" onclick="exportSingleDayICS('${selectedDate}')" class="btn btn-sky" style="padding:11px;">٢. تصدير جدول اليوم المحدد فقط (${selectedDate} .ics)</button>
                   <button type="button" onclick="openGoogleCal('${selectedDate}')" class="btn btn-light" style="padding:11px;">٣. إضافة سريعة إلى تقويم جوجل (Google Calendar)</button>
                 </div>
@@ -2402,7 +2473,7 @@
             <div style="background:linear-gradient(125deg, #fffbeb 0%, #fef3c7 100%); border:2px solid var(--gold-bright); border-radius:18px; padding:16px 20px; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px;">
               <div>
                 <div style="font-size:12.5px; font-weight:900; color:var(--gold-main);">★ بطاقة تحفيز منتصف فترة الاختبارات (٢٤ – ٢٦ ديسمبر ٢٠٢٦) ★</div>
-                <div style="font-size:16px; font-weight:900; color:var(--navy-deep); margin-top:3px;">«أنت في منتصف الطريق نحو القمة يا ${state.profile.name}! اجعل عطلة نهاية الأسبوع (٢٥–٢٦ ديسمبر) نقطة انطلاق قوية لختام الاختبارات بأعلى الدرجات.»</div>
+                <div style="font-size:16px; font-weight:900; color:var(--navy-deep); margin-top:3px;">${gText(`«أنت في منتصف الطريق نحو القمة يا ${state.profile.name}! اجعل عطلة نهاية الأسبوع (٢٥–٢٦ ديسمبر) نقطة انطلاق قوية لختام الاختبارات بأعلى الدرجات.»`, `«أنتِ في منتصف الطريق نحو القمة يا ${state.profile.name}! اجعلي عطلة نهاية الأسبوع (٢٥–٢٦ ديسمبر) نقطة انطلاق قوية لختام الاختبارات بأعلى الدرجات.»`)}</div>
               </div>
               <button type="button" onclick="printAllDaysCompactA4()" class="btn btn-dark">طباعة الخطة الكاملة (A4)</button>
             </div>
@@ -2410,7 +2481,7 @@
             <div class="card" style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px;">
               <div>
                 <h2 style="margin:0; font-size:19px; font-weight:900; color:var(--navy-deep);">جداول الأيام المستقلة والطباعة الفنية (A4)</h2>
-                <p style="margin:3px 0 0; font-size:12.5px; color:var(--ink-muted);">تنتهي الخطة تلقائياً عند آخر امتحان لصفك (${lastExamDate.split("-").reverse().join("/")}) وتُختتم ببطاقة التهنئة بالإجازة دون أي تكرار</p>
+                <p style="margin:3px 0 0; font-size:12.5px; color:var(--ink-muted);">تنتهي الخطة تلقائياً عند آخر امتحان للصف (${lastExamDate.split("-").reverse().join("/")}) وتُختتم ببطاقة التهنئة بالإجازة دون أي تكرار</p>
               </div>
               <div style="display:flex; flex-wrap:wrap; gap:8px;">
                 <button type="button" onclick="openZawityModal()" class="btn btn-gold">📄 نافذة زاويتي (نماذج الامتحانات)</button>
@@ -2535,6 +2606,7 @@
         const allStages = countAllStages();
         const doneDays = countCompletedDays();
         const pct = allStages ? Math.round((doneStages / allStages) * 100) : 0;
+        const badges = getAchievementBadges();
 
         root.innerHTML = `
           <div class="stack">
@@ -2549,7 +2621,7 @@
               <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px; margin-bottom:12px;">
                 <div>
                   <h3 style="margin:0; font-size:17px; font-weight:900; color:#fbbf24;">جواز سفر التفوق وخريطة الرحلة</h3>
-                  <div style="font-size:12.5px; color:#e2e8f0;">الطالب: ${state.profile.name} • ${state.grades[state.profile.grade] || state.profile.grade}</div>
+                  <div style="font-size:12.5px; color:#e2e8f0;">${gText("الطالب", "الطالبة")}: ${state.profile.name} • ${state.grades[state.profile.grade] || state.profile.grade}</div>
                 </div>
                 <span style="background:#fbbf24; color:var(--navy-deep); font-size:12px; font-weight:900; padding:4px 12px; border-radius:999px;">الأختام: ${state.completedExams.length} / ${exams.length}</span>
               </div>
@@ -2571,7 +2643,7 @@
               <div class="card">
                 <h3 style="margin:0 0 10px; font-size:16px; font-weight:900;">أوسمة الإنجاز</h3>
                 <div style="display:grid; grid-template-columns:repeat(auto-fill, minmax(140px, 1fr)); gap:8px;">
-                  ${ACHIEVEMENT_BADGES.map(b => {
+                  ${badges.map(b => {
                     const earned = b.check(state);
                     return `
                       <div style="padding:10px; border-radius:12px; border:1px solid ${earned ? "#fcd34d" : "#e2e8f0"}; background:${earned ? "var(--gold-soft)" : "#f8fafc"}; opacity:${earned ? "1" : "0.6"}; text-align:center;">
@@ -2598,7 +2670,7 @@
                       </div>
                     `).join("")}
                   </div>
-                ` : `<div style="font-size:13px; color:var(--ink-muted);">أكمل ١٠٠٪ من مراحل أي يوم وستظهر شهادتك اليومية هنا تلقائياً.</div>`}
+                ` : `<div style="font-size:13px; color:var(--ink-muted);">${gText("أكمل ١٠٠٪ من مراحل أي يوم وستظهر شهادتك اليومية هنا تلقائياً.", "أكملي ١٠٠٪ من مراحل أي يوم وستظهر شهادتكِ اليومية هنا تلقائياً.")}</div>`}
               </div>
             </div>
           </div>
@@ -2624,11 +2696,11 @@
           <div class="stack">
             <div class="card" style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px;">
               <div>
-                <h2 style="margin:0; font-size:18px; font-weight:900;">ملف الطالب والنسخ الاحتياطي</h2>
-                <div style="font-size:13px; color:var(--ink-muted); font-weight:700;">الطالب: <strong>${state.profile.name}</strong> • ${state.grades[state.profile.grade] || state.profile.grade}</div>
+                <h2 style="margin:0; font-size:18px; font-weight:900;">${gText("ملف الطالب والنسخ الاحتياطي", "ملف الطالبة والنسخ الاحتياطي")}</h2>
+                <div style="font-size:13px; color:var(--ink-muted); font-weight:700;">${gText("الطالب", "الطالبة")}: <strong>${state.profile.name}</strong> • ${state.grades[state.profile.grade] || state.profile.grade}</div>
               </div>
               <div style="display:flex; flex-wrap:wrap; gap:8px;">
-                <button type="button" onclick="openProfileModal(true)" class="btn btn-dark">تعديل بياناتي وأوقاتي</button>
+                <button type="button" onclick="openProfileModal(true)" class="btn btn-dark">${gText("تعديل بياناتي وأوقاتي", "تعديل بياناتي وأوقاتي")}</button>
                 <button type="button" onclick="exportBackup()" class="btn btn-emerald">تصدير نسخة (JSON)</button>
                 <label class="btn btn-sky">
                   استيراد نسخة (JSON)
@@ -2715,7 +2787,7 @@
                     </select>
                   </div>
                   <div style="font-size:11.5px; color:var(--ink-muted); font-weight:700; margin-bottom:8px;">
-                    عدّل أسماء المراحل أو أضف مراحل جديدة، ويمكنك الرجوع لكتابك في <a href="https://ict.moe.gov.om/book/" target="_blank" rel="noopener noreferrer" style="color:var(--sky-main); font-weight:800;">ict.moe.gov.om/book</a> أو <a href="https://home.moe.gov.om/ar/manaheg" target="_blank" rel="noopener noreferrer" style="color:var(--sky-main); font-weight:800;">مكتبة المناهج</a> أو التدرب على نماذج الامتحانات عبر <button type="button" onclick="openZawityModal()" style="background:none; border:none; padding:0; color:var(--gold-main); font-weight:900; text-decoration:underline;">زاويتي</button>.
+                    ${gText("عدّل أسماء المراحل أو أضف مراحل جديدة، ويمكنك الرجوع لكتابك في", "عدّلي أسماء المراحل أو أضيفي مراحل جديدة، ويمكنكِ الرجوع لكتابكِ في")} <a href="https://ict.moe.gov.om/book/" target="_blank" rel="noopener noreferrer" style="color:var(--sky-main); font-weight:800;">ict.moe.gov.om/book</a> أو <a href="https://home.moe.gov.om/ar/manaheg" target="_blank" rel="noopener noreferrer" style="color:var(--sky-main); font-weight:800;">مكتبة المناهج</a> أو التدرب على نماذج الامتحانات عبر <button type="button" onclick="openZawityModal()" style="background:none; border:none; padding:0; color:var(--gold-main); font-weight:900; text-decoration:underline;">زاويتي</button>.
                   </div>
 
                   <form onsubmit="addStageToSubject(event, '${selectedManageGrade}', '${activeSubj}')" style="display:flex; gap:6px; margin-bottom:8px;">
@@ -2760,6 +2832,7 @@
         if (closeBtn) closeBtn.style.display = (canClose && state.profile) ? "inline-block" : "none";
 
         if (state.profile) {
+          document.getElementById("f-gender").value = state.profile.gender || "male";
           document.getElementById("f-name").value = state.profile.name || "";
           document.getElementById("f-grade").value = state.profile.grade || "5";
           document.getElementById("f-shift").value = state.profile.shift || "morning";
@@ -2771,9 +2844,11 @@
           document.getElementById("f-sleep").value = state.profile.sleepTime || "21:30";
           document.getElementById("f-first-days").value = state.profile.firstDays || "2";
         } else {
+          document.getElementById("f-gender").value = "male";
           detectOmanLocation("f-wilayat", true);
         }
 
+        syncGenderFormLabels();
         handleGradeSelectChange();
         document.getElementById("profile-modal").classList.add("open");
       };
@@ -2844,6 +2919,7 @@
 
       window.handleSaveProfile = function (ev) {
         ev.preventDefault();
+        const gender = document.getElementById("f-gender").value || "male";
         const grade = document.getElementById("f-grade").value;
         const diff = [];
         document.querySelectorAll(".diff-chk:checked").forEach(c => diff.push(c.value));
@@ -2855,6 +2931,7 @@
         }
 
         state.profile = {
+          gender,
           name: document.getElementById("f-name").value.trim(),
           grade,
           shift: document.getElementById("f-shift").value,
@@ -2877,7 +2954,7 @@
         closeProfileModal();
         initWelcomeCard();
         switchTab("dashboard");
-        showToast("تم حفظ بياناتك وتوليد خطة المراحل الذكية بنجاح!", "success");
+        showToast(gText("تم حفظ بياناتك وتوليد خطة المراحل الذكية بنجاح!", "تم حفظ بياناتكِ وتوليد خطة المراحل الذكية بنجاح!"), "success");
       };
 
       window.toggleSingleStage = function (dateISO, blkId, spId) {
@@ -2970,7 +3047,7 @@
       window.addCustomBlock = function (ev) {
         ev.preventDefault();
         if (selectedDate >= getLastExamDate()) {
-          showToast("انتهت خطة المذاكرة بختام آخر امتحان لصفك! استمتع بإجازتك.", "info");
+          showToast(gText("انتهت خطة المذاكرة بختام آخر امتحان للصف! استمتع بإجازتك.", "انتهت خطة المذاكرة بختام آخر امتحان للصف! استمتعي بإجازتكِ."), "info");
           return;
         }
         const title = (document.getElementById("new-blk-title")?.value || "").trim();
@@ -3039,7 +3116,7 @@
           state.completedExams.push(examId);
           state.points += 40;
           if (lastEx && lastEx.id === examId) {
-            showToast("مبارك لك ختام آخر امتحان! انطلق للاستمتاع بإجازتك السعيدة!", "success");
+            showToast(gText("مبارك لك ختام آخر امتحان! انطلق للاستمتاع بإجازتك السعيدة!", "مبارك لكِ ختام آخر امتحان! انطلقي للاستمتاع بإجازتكِ السعيدة!"), "success");
           } else {
             showToast("مبارك! تم تسجيل إتمام الامتحان (+٤٠ نقطة)", "success");
           }
@@ -3065,7 +3142,10 @@
       };
 
       window.testSmartNotification = function () {
-        const msg = "تذكير ذكي: أغلق الملهيات والهاتف أثناء المذاكرة، واستعد للنوم المبكر قبل موعد نومك!";
+        const msg = gText(
+          "تذكير ذكي: أغلق الملهيات والهاتف أثناء المذاكرة، واستعد للنوم المبكر قبل موعد نومك!",
+          "تذكير ذكي: أغلقي الملهيات والهاتف أثناء المذاكرة، واستعدي للنوم المبكر قبل موعد نومكِ!"
+        );
         showToast(msg, "warn");
         try {
           if ("Notification" in window) {
@@ -3089,8 +3169,12 @@
       /* المنقذ الذكي */
       window.openRescueModal = function () {
         const overdue = countOverdueStages();
+        document.getElementById("rescue-sub").textContent = gText(
+          "إعادة جدولة مرنة تحمي نومك ومراجعتك النهائية",
+          "إعادة جدولة مرنة تحمي نومكِ ومراجعتكِ النهائية"
+        );
         document.getElementById("rescue-content").innerHTML = `
-          <p style="margin:0 0 12px; font-size:13.5px; font-weight:700;">لديك <strong>${overdue}</strong> مراحل متأخرة من أيام سابقة. اختر طريقة الإنقاذ المناسبة:</p>
+          <p style="margin:0 0 12px; font-size:13.5px; font-weight:700;">${gText(`لديك <strong>${overdue}</strong> مراحل متأخرة من أيام سابقة. اختر طريقة الإنقاذ المناسبة:`, `لديكِ <strong>${overdue}</strong> مراحل متأخرة من أيام سابقة. اختاري طريقة الإنقاذ المناسبة:`)}</p>
           <button type="button" onclick="executeRescue('pull')" class="btn btn-navy" style="width:100%; justify-content:flex-start; padding:12px; margin-bottom:8px;">١. دمج أهم المراحل المتأخرة في جدول اليوم بمرونة دون ضغط</button>
           <button type="button" onclick="executeRescue('push')" class="btn btn-light" style="width:100%; justify-content:flex-start; padding:12px;">٢. ترحيل المراحل المتبقية من اليوم إلى الغد (قبل آخر امتحان)</button>
         `;
@@ -3168,7 +3252,7 @@
         saveState();
         closeRescueModal();
         renderTab();
-        showToast("تم إنقاذ خطتك وإعادة ترتيبها بنجاح", "success");
+        showToast(gText("تم إنقاذ خطتك وإعادة ترتيبها بنجاح", "تم إنقاذ خطتكِ وإعادة ترتيبها بنجاح"), "success");
       };
 
       /* المؤقت والعد التنازلي بعباراته المتجددة */
@@ -3184,7 +3268,7 @@
         if (focusTimer) clearInterval(focusTimer);
         if (focusRunning) {
           if (state.distractionAlertEnabled) {
-            showToast("ضع هاتفك بعيداً وأغلق الملهيات.. بدأت جلسة التركيز الذهبي!", "info");
+            showToast(gText("ضع هاتفك بعيداً وأغلق الملهيات.. بدأت جلسة التركيز الذهبي!", "ضعي هاتفكِ بعيداً وأغلقي الملهيات.. بدأت جلسة التركيز الذهبي!"), "info");
           }
           focusTimer = setInterval(() => {
             if (focusSec > 0) {
@@ -3216,10 +3300,11 @@
         let tickCount = 0;
         function updateCD() {
           tickCount++;
+          const quotesList = getCountdownQuotes();
           if (tickCount % 8 === 0) {
-            cdQuoteIndex = (cdQuoteIndex + 1) % COUNTDOWN_QUOTES.length;
+            cdQuoteIndex = (cdQuoteIndex + 1) % quotesList.length;
             const qEl = document.getElementById("cd-dynamic-quote");
-            if (qEl) qEl.textContent = `«${COUNTDOWN_QUOTES[cdQuoteIndex]}»`;
+            if (qEl) qEl.textContent = `«${quotesList[cdQuoteIndex]}»`;
           }
           const exams = getStudentExams();
           const nextEx = exams.find(e => !state.completedExams.includes(e.id));
@@ -3417,9 +3502,10 @@
       }
 
       function stickersRowHTML() {
+        const stickers = getPrintStickers();
         return `
           <div style="display:flex; flex-wrap:wrap; justify-content:space-between; gap:5px; margin:7px 0;">
-            ${PRINT_STICKERS.slice(0, 4).map((st, idx) => `
+            ${stickers.slice(0, 4).map((st, idx) => `
               <div style="flex:1; border:1.5px dashed ${idx % 2 === 0 ? "#d97706" : "#0284c7"}; background:${idx % 2 === 0 ? "#fffbeb" : "#f0f9ff"}; border-radius:999px; padding:3px 7px; text-align:center; font-size:8.8px; font-weight:900; color:#0f172a;">
                 ✦ ${st} ✦
               </div>
@@ -3452,7 +3538,7 @@
             ${artisticHeaderSVG(isFinishedPhase ? "بطاقة تهنئة بختام الاختبارات والإجازة" : "خطة رحلتي نحو التفوق", "«خطّط بذكاء، ذاكر بإتقان، وأنجز بثقة»")}
             <table style="width:100%; border-collapse:collapse; margin-bottom:6px;">
               <tr>
-                <td style="border:1.5px solid #0f172a; padding:5px 8px; width:50%; background:#f8fafc;"><strong>اسم الطالب:</strong> ${prof.name}</td>
+                <td style="border:1.5px solid #0f172a; padding:5px 8px; width:50%; background:#f8fafc;"><strong>${gText("اسم الطالب", "اسم الطالبة")}:</strong> ${prof.name}</td>
                 <td style="border:1.5px solid #0f172a; padding:5px 8px; width:50%; background:#f8fafc;"><strong>الصف الدراسي:</strong> ${state.grades[prof.grade] || prof.grade}</td>
               </tr>
               <tr>
@@ -3490,9 +3576,9 @@
               </table>
               <div style="display:flex; gap:8px; margin-bottom:7px;">
                 <div style="flex:1; border:1.5px solid #0f172a; padding:5px 8px; border-radius:8px; background:#f0f9ff;"><strong>مؤشر الإنجاز:</strong> ${stats.done} من ${stats.total} مرحلة (${stats.percent}%)</div>
-                <div style="flex:1; border:1.5px solid #0f172a; padding:5px 8px; border-radius:8px;"><strong>ملاحظات البطل:</strong></div>
+                <div style="flex:1; border:1.5px solid #0f172a; padding:5px 8px; border-radius:8px;"><strong>${gText("ملاحظات البطل", "ملاحظات البطلة")}:</strong></div>
               </div>
-              ${isDone ? `<div style="border:2px solid #d97706; background:#fffbeb; padding:7px; text-align:center; border-radius:10px; font-weight:900; color:#0f172a;">★ ★ شهادة إنجاز يومية ★ ★ — أتمّ ${prof.name} جميع مراحل اليوم بنسبة ١٠٠٪!</div>` : ""}
+              ${isDone ? `<div style="border:2px solid #d97706; background:#fffbeb; padding:7px; text-align:center; border-radius:10px; font-weight:900; color:#0f172a;">★ ★ شهادة إنجاز يومية ★ ★ — ${gText(`أتمّ ${prof.name} جميع مراحل اليوم بنسبة ١٠٠٪!`, `أتمّت ${prof.name} جميع مراحل اليوم بنسبة ١٠٠٪!`)}</div>` : ""}
             `}
             <div style="margin-top:8px; font-size:9px; color:#475569; font-weight:800; text-align:center;">
               نماذج الامتحانات: https://zawity.moe.gov.om/ • الكتب الدراسية: https://ict.moe.gov.om/book/
@@ -3511,7 +3597,7 @@
 
         document.getElementById("print-area").innerHTML = `
           <div style="padding:2px;">
-            ${artisticHeaderSVG("الخطة الشاملة – جداول الأيام المجمعة", `الطالب: ${prof.name} | ${state.grades[prof.grade] || prof.grade} | تنتهي بختام آخر امتحان (${lastExamDate.split("-").reverse().join("/")})`)}
+            ${artisticHeaderSVG("الخطة الشاملة – جداول الأيام المجمعة", `${gText("الطالب", "الطالبة")}: ${prof.name} | ${state.grades[prof.grade] || prof.grade} | تنتهي بختام آخر امتحان (${lastExamDate.split("-").reverse().join("/")})`)}
             ${stickersRowHTML()}
             <div style="display:grid; grid-template-columns:repeat(2, 1fr); gap:6px;">
               ${allDates.map(d => {
@@ -3564,10 +3650,10 @@
           <div style="border:5px double #0f172a; border-radius:18px; padding:26px; text-align:center; background:linear-gradient(180deg, #f0f9ff 0%, #ffffff 45%, #fffbeb 100%);">
             ${artisticHeaderSVG("شهادة إنجاز يومية", "منصة تحدّي التفوق – رحلتي نحو القمة")}
             ${stickersRowHTML()}
-            <p style="font-size:15px; margin:18px 0 8px; font-weight:800;">تُمنح هذه الشهادة التقديرية للطالب المتميز:</p>
+            <p style="font-size:15px; margin:18px 0 8px; font-weight:800;">${gText("تُمنح هذه الشهادة التقديرية للطالب المتميز:", "تُمنح هذه الشهادة التقديرية للطالبة المتميزة:")}</p>
             <div style="font-size:25px; font-weight:900; color:#0f172a; border-bottom:3px solid #f59e0b; display:inline-block; padding:4px 30px; margin-bottom:12px;">${prof.name}</div>
             <p style="font-size:14px; font-weight:700;">الصف الدراسي: <strong>${state.grades[prof.grade] || prof.grade}</strong></p>
-            <p style="font-size:14px; max-width:520px; margin:14px auto; line-height:1.8;">لإتمامه جميع مراحل المراجعة في خطته الدراسية ليوم <strong>${formatArabicDate(dateISO)}</strong> بنسبة إنجاز <strong>١٠٠٪</strong> (${cert.pointsCount} مراحل منجزة)، واستحقاقه <strong>${cert.badge}</strong>.</p>
+            <p style="font-size:14px; max-width:520px; margin:14px auto; line-height:1.8;">${gText(`لإتمامه جميع مراحل المراجعة في خطته الدراسية ليوم <strong>${formatArabicDate(dateISO)}</strong> بنسبة إنجاز <strong>١٠٠٪</strong> (${cert.pointsCount} مراحل منجزة)، واستحقاقه <strong>${cert.badge}</strong>.`, `لإتمامها جميع مراحل المراجعة في خطتها الدراسية ليوم <strong>${formatArabicDate(dateISO)}</strong> بنسبة إنجاز <strong>١٠٠٪</strong> (${cert.pointsCount} مراحل منجزة)، واستحقاقها <strong>${cert.badge}</strong>.`)}</p>
             <div style="margin-top:18px; font-size:16px; color:#d97706;">★ ★ ★ ★ ★</div>
             <div style="margin-top:6px; font-weight:900; color:#0284c7;">«خطّط بذكاء، ذاكر بإتقان، وأنجز بثقة»</div>
           </div>
@@ -3721,6 +3807,7 @@
             const parsed = JSON.parse(String(e.target.result || "{}"));
             if (parsed && typeof parsed === "object") {
               state = Object.assign(state, parsed);
+              if (state.profile && !state.profile.gender) state.profile.gender = "male";
               purgePlansAfterLastExam();
               saveState();
               renderTab();
@@ -3774,7 +3861,7 @@
             const key = `${today}_${b.id}`;
             if (!sentAlerts[key] && (sm - curMins === 5 || sm === curMins)) {
               sentAlerts[key] = true;
-              const extra = state.distractionAlertEnabled ? " — أغلق الهاتف والملهيات وابدأ بتركيز!" : "";
+              const extra = state.distractionAlertEnabled ? gText(" — أغلق الهاتف والملهيات وابدأ بتركيز!", " — أغلقي الهاتف والملهيات وابدئي بتركيز!") : "";
               const msg = (sm === curMins ? `حان الآن موعد: ${b.title}` : `بعد ٥ دقائق تبدأ فترة: ${b.title}`) + extra;
               showToast(msg, "info");
               try {
@@ -3789,7 +3876,7 @@
             const windDownKey = `${today}_winddown_8pm`;
             if (!sentAlerts[windDownKey]) {
               sentAlerts[windDownKey] = true;
-              showToast("يقترب موعد ٨:٠٠ مساءً.. ابدأ بإنهاء الجلسات وترك الأجهزة والملهيات.", "warn");
+              showToast(gText("يقترب موعد ٨:٠٠ مساءً.. ابدأ بإنهاء الجلسات وترك الأجهزة والملهيات.", "يقترب موعد ٨:٠٠ مساءً.. ابدئي بإنهاء الجلسات وترك الأجهزة والملهيات."), "warn");
             }
           }
 
@@ -3799,7 +3886,10 @@
             const sleepKey = `${today}_sleep`;
             if (!sentAlerts[preSleepKey] && sleepM - curMins === 30) {
               sentAlerts[preSleepKey] = true;
-              const msg = "تذكير النوم المبكر: تبقى ٣٠ دقيقة على موعد نومك.. أطفئ الأجهزة الذكية والملهيات واسترخِ.";
+              const msg = gText(
+                "تذكير النوم المبكر: تبقى ٣٠ دقيقة على موعد نومك.. أطفئ الأجهزة الذكية والملهيات واسترخِ.",
+                "تذكير النوم المبكر: تبقى ٣٠ دقيقة على موعد نومكِ.. أطفئي الأجهزة الذكية والملهيات واسترخي."
+              );
               showToast(msg, "warn");
               try {
                 if ("Notification" in window && Notification.permission === "granted") {
@@ -3809,7 +3899,10 @@
             }
             if (!sentAlerts[sleepKey] && curMins === sleepM) {
               sentAlerts[sleepKey] = true;
-              const msg = "حان الآن وقت النوم المبكر! نَمْ مطمئناً لتستيقظ بنشاط وتركيز عالٍ.";
+              const msg = gText(
+                "حان الآن وقت النوم المبكر! نَمْ مطمئناً لتستيقظ بنشاط وتركيز عالٍ.",
+                "حان الآن وقت النوم المبكر! نامي مطمئنةً لتستيقظي بنشاط وتركيز عالٍ."
+              );
               showToast(msg, "warn");
               try {
                 if ("Notification" in window && Notification.permission === "granted") {
