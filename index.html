@@ -1,0 +1,3426 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0b1f3a" />
+  <title>تحدّي التفوق – رحلتي نحو القمة</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --navy-deep: #0b1f3a;
+      --navy-main: #13315c;
+      --sky-main: #0284c7;
+      --sky-light: #e0f2fe;
+      --sky-soft: #f0f9ff;
+      --gold-main: #d97706;
+      --gold-bright: #f59e0b;
+      --gold-soft: #fffbeb;
+      --emerald-main: #059669;
+      --emerald-soft: #ecfdf5;
+      --bg-page: #f4f7fb;
+      --bg-card: #ffffff;
+      --ink-dark: #0f172a;
+      --ink-muted: #475569;
+      --border-subtle: #dbe5f1;
+      --shadow-card: 0 6px 20px rgba(11, 31, 58, 0.06);
+      --radius-xl: 20px;
+      --radius-lg: 15px;
+      --radius-md: 11px;
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg-page);
+      color: var(--ink-dark);
+      font-family: "Cairo", "Tajawal", -apple-system, BlinkMacSystemFont, "Segoe UI", Tahoma, sans-serif;
+      font-size: 15px;
+      line-height: 1.65;
+      overflow-x: hidden;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      color: var(--ink-dark);
+    }
+
+    button { cursor: pointer; }
+
+    /* الشريط العلوي */
+    .topbar {
+      background: linear-gradient(125deg, var(--navy-deep) 0%, var(--navy-main) 55%, var(--sky-main) 100%);
+      color: #ffffff;
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      box-shadow: 0 4px 20px rgba(11, 31, 58, 0.22);
+      border-bottom: 3px solid var(--gold-bright);
+    }
+
+    .topbar-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 10px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .brand-btn {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      background: transparent;
+      border: none;
+      padding: 0;
+      color: #ffffff;
+      text-align: right;
+    }
+
+    .brand-emblem {
+      width: 44px;
+      height: 44px;
+      border-radius: 13px;
+      background: linear-gradient(135deg, #fde68a, var(--gold-bright));
+      color: var(--navy-deep);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.25);
+    }
+
+    .header-cd-strip {
+      background: rgba(11, 31, 58, 0.65);
+      border: 1px solid rgba(251, 191, 36, 0.65);
+      border-radius: 12px;
+      padding: 5px 11px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    .nav-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .nav-tab {
+      background: rgba(255, 255, 255, 0.12);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      border-radius: 11px;
+      padding: 7px 12px;
+      font-size: 13px;
+      font-weight: 700;
+      transition: all 0.15s ease;
+    }
+
+    .nav-tab:hover { background: rgba(255, 255, 255, 0.24); }
+    .nav-tab.active {
+      background: #ffffff;
+      color: var(--navy-deep);
+      border-color: #ffffff;
+      font-weight: 800;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.16);
+    }
+
+    .status-group {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-wrap: wrap;
+    }
+
+    .pill-badge {
+      background: rgba(11, 31, 58, 0.55);
+      border: 1px solid rgba(251, 191, 36, 0.7);
+      padding: 5px 11px;
+      border-radius: 11px;
+      font-size: 12px;
+      font-weight: 800;
+      color: #ffffff;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 18px 16px;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-xl);
+      padding: 18px;
+      box-shadow: var(--shadow-card);
+    }
+
+    /* لوحة القيادة الرئيسية */
+    .hero-banner {
+      background: linear-gradient(125deg, var(--navy-deep) 0%, var(--navy-main) 50%, var(--sky-main) 100%);
+      color: #ffffff;
+      border-radius: 22px;
+      padding: 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      box-shadow: 0 10px 26px rgba(11, 31, 58, 0.18);
+      border-bottom: 3px solid var(--gold-bright);
+    }
+
+    .countdown-box {
+      background: rgba(11, 31, 58, 0.65);
+      border: 1.5px solid rgba(251, 191, 36, 0.75);
+      border-radius: 16px;
+      padding: 13px 15px;
+      min-width: 280px;
+      flex: 0 1 400px;
+    }
+
+    .cd-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 7px;
+      margin-top: 8px;
+      text-align: center;
+    }
+
+    .cd-cell {
+      background: rgba(255, 255, 255, 0.13);
+      border-radius: 10px;
+      padding: 7px 4px;
+    }
+
+    .cd-num {
+      font-size: 19px;
+      font-weight: 900;
+      color: #fbbf24;
+      line-height: 1.2;
+    }
+
+    .cd-txt {
+      font-size: 11px;
+      color: #e2e8f0;
+    }
+
+    .cd-quote-bar {
+      margin-top: 9px;
+      padding: 6px 10px;
+      border-radius: 9px;
+      background: rgba(251, 191, 36, 0.16);
+      border: 1px dashed rgba(251, 191, 36, 0.6);
+      color: #fef3c7;
+      font-size: 12px;
+      font-weight: 800;
+      text-align: center;
+    }
+
+    .split-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+      gap: 18px;
+      margin-top: 16px;
+    }
+
+    @media (max-width: 920px) {
+      .split-grid { grid-template-columns: 1fr; }
+    }
+
+    .stack {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    /* الأزرار والحقول */
+    .btn {
+      border: none;
+      border-radius: 11px;
+      padding: 8px 14px;
+      font-size: 13px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: opacity 0.15s ease, transform 0.1s ease;
+      text-decoration: none;
+    }
+
+    .btn:hover { opacity: 0.93; }
+    .btn:active { transform: scale(0.98); }
+    .btn-navy { background: var(--navy-main); color: #ffffff; }
+    .btn-dark { background: var(--navy-deep); color: #fef3c7; }
+    .btn-sky { background: var(--sky-main); color: #ffffff; }
+    .btn-emerald { background: var(--emerald-main); color: #ffffff; }
+    .btn-gold { background: var(--gold-bright); color: #0f172a; }
+    .btn-light { background: #e2e8f0; color: var(--ink-dark); }
+
+    .input-ctrl {
+      width: 100%;
+      border: 1px solid #cbd5e1;
+      border-radius: 11px;
+      padding: 8px 11px;
+      font-size: 13.5px;
+      font-weight: 600;
+      background: #ffffff;
+    }
+
+    .form-lbl {
+      display: block;
+      font-size: 12.5px;
+      font-weight: 800;
+      margin-bottom: 4px;
+      color: var(--navy-deep);
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    @media (max-width: 640px) {
+      .grid-2 { grid-template-columns: 1fr; }
+    }
+
+    /* شريط الإنجاز */
+    .progress-wrap {
+      background: var(--sky-soft);
+      border: 1px solid #bae6fd;
+      border-radius: 14px;
+      padding: 12px 14px;
+      margin-bottom: 14px;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 11px;
+      background: #cbd5e1;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 6px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--navy-main), var(--sky-main), var(--gold-bright));
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+
+    /* بطاقات الفترات ومراحل المراجعة */
+    .period-card {
+      background: #ffffff;
+      border: 1px solid var(--border-subtle);
+      border-right: 5px solid var(--sky-main);
+      border-radius: 16px;
+      padding: 14px 16px;
+      margin-bottom: 12px;
+    }
+
+    .period-card.is-rest {
+      background: #f1f5f9;
+      border-right-color: #64748b;
+    }
+
+    .period-card.is-prayer {
+      background: var(--emerald-soft);
+      border-color: #a7f3d0;
+      border-right-color: var(--emerald-main);
+    }
+
+    .period-card.is-done {
+      background: var(--emerald-soft);
+      border-color: #86efac;
+      border-right-color: var(--emerald-main);
+    }
+
+    .period-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-bottom: 10px;
+      margin-bottom: 10px;
+      border-bottom: 1px dashed #cbd5e1;
+    }
+
+    .time-pill {
+      background: var(--sky-soft);
+      border: 1px solid #bae6fd;
+      color: var(--navy-main);
+      padding: 5px 10px;
+      border-radius: 10px;
+      font-size: 12.5px;
+      font-weight: 800;
+    }
+
+    .tag-subj {
+      background: #dbeafe;
+      color: var(--navy-deep);
+      padding: 3px 10px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    .tag-gold {
+      background: var(--gold-soft);
+      color: #92400e;
+      border: 1px solid #fde68a;
+      padding: 3px 9px;
+      border-radius: 8px;
+      font-size: 11.5px;
+      font-weight: 800;
+    }
+
+    .stage-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 9px 12px;
+      margin-bottom: 7px;
+      border-radius: 12px;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      transition: background 0.15s ease;
+    }
+
+    .stage-row.checked-row {
+      background: var(--emerald-soft);
+      border-color: #86efac;
+    }
+
+    .chk-box {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      border: 2px solid var(--navy-main);
+      background: #ffffff;
+      color: #ffffff;
+      font-size: 16px;
+      font-weight: 900;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .chk-box.on {
+      background: var(--emerald-main);
+      border-color: var(--emerald-main);
+    }
+
+    .stage-txt {
+      flex: 1;
+      font-size: 13.8px;
+      font-weight: 700;
+      color: var(--ink-dark);
+    }
+
+    .stage-row.checked-row .stage-txt {
+      text-decoration: line-through;
+      color: #065f46;
+    }
+
+    /* جداول الأيام المجمعة */
+    .days-grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    @media (max-width: 780px) {
+      .days-grid-2 { grid-template-columns: 1fr; }
+    }
+
+    .day-box {
+      border: 1.5px solid #cbd5e1;
+      border-radius: 15px;
+      overflow: hidden;
+      background: #ffffff;
+    }
+
+    .day-box-head {
+      background: var(--navy-deep);
+      color: #ffffff;
+      padding: 8px 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 13px;
+      font-weight: 800;
+    }
+
+    table.clean-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12px;
+      text-align: right;
+    }
+
+    table.clean-table th, table.clean-table td {
+      border: 1px solid #e2e8f0;
+      padding: 6px 8px;
+    }
+
+    table.clean-table th {
+      background: #f1f5f9;
+      font-weight: 800;
+    }
+
+    /* النوافذ المنبثقة والتنبيهات */
+    .modal-bg {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background: rgba(11, 31, 58, 0.74);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+      overflow-y: auto;
+    }
+
+    .modal-bg.open { display: flex; }
+
+    .modal-box {
+      background: #ffffff;
+      border-radius: 20px;
+      max-width: 780px;
+      width: 100%;
+      max-height: 90vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
+    }
+
+    .modal-header {
+      background: linear-gradient(120deg, var(--navy-deep), var(--sky-main));
+      color: #ffffff;
+      padding: 15px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .modal-body {
+      padding: 18px;
+      overflow-y: auto;
+    }
+
+    .toast-stack {
+      position: fixed;
+      top: 14px;
+      left: 14px;
+      z-index: 90;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-width: 360px;
+      pointer-events: none;
+    }
+
+    .toast-item {
+      background: var(--navy-deep);
+      color: #ffffff;
+      border: 1.5px solid #fbbf24;
+      padding: 10px 14px;
+      border-radius: 12px;
+      font-size: 13px;
+      font-weight: 700;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+    }
+
+    /* منطقة الطباعة المستقلة A4 */
+    #print-area { display: none; }
+
+    @media print {
+      @page {
+        size: A4 portrait;
+        margin: 8mm;
+      }
+
+      html, body {
+        width: 210mm;
+        background: #ffffff !important;
+        color: #000000 !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+
+      .topbar, .container, .modal-bg, .toast-stack, #welcome-card {
+        display: none !important;
+      }
+
+      #print-area {
+        display: block !important;
+        width: 100% !important;
+      }
+
+      .avoid-break, table, tr, td, th {
+        page-break-inside: avoid !important;
+        break-inside: avoid !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div id="toast-stack" class="toast-stack"></div>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <button type="button" class="brand-btn" onclick="switchTab('dashboard')">
+        <div class="brand-emblem" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 3l2.8 5.6L21 9.5l-4.5 4.4 1.1 6.2L12 17.2 6.4 20l1.1-6.2L3 9.5l6.2-.9L12 3z" />
+          </svg>
+        </div>
+        <div>
+          <div style="font-size:18px; font-weight:900; line-height:1.2;">تحدّي التفوق – رحلتي نحو القمة</div>
+          <div style="font-size:11.5px; color:#fde68a; font-weight:700;">«خطّط بذكاء، ذاكر بإتقان، وأنجز بثقة»</div>
+        </div>
+      </button>
+
+      <div class="header-cd-strip" title="العد التنازلي لامتحانات ديسمبر ٢٠٢٦">
+        <span style="color:#fbbf24;">⏳</span>
+        <span id="hdr-cd-text">امتحانات ديسمبر ٢٠٢٦</span>
+      </div>
+
+      <nav class="nav-tabs" aria-label="الأقسام">
+        <button type="button" data-tab="dashboard" onclick="switchTab('dashboard')" class="nav-tab active">لوحة المذاكرة اليومية</button>
+        <button type="button" data-tab="settings" onclick="switchTab('settings')" class="nav-tab">إدارة المواد والمراحل</button>
+        <button type="button" data-tab="prayercal" onclick="switchTab('prayercal')" class="nav-tab">مواقيت الصلاة والتقويم</button>
+        <button type="button" data-tab="allplans" onclick="switchTab('allplans')" class="nav-tab">بطاقة التحفيز والطباعة A4</button>
+        <button type="button" data-tab="duaa" onclick="switchTab('duaa')" class="nav-tab">الأدعية والتحفيز</button>
+        <button type="button" data-tab="achievements" onclick="switchTab('achievements')" class="nav-tab">إنجازاتي</button>
+      </nav>
+
+      <div class="status-group">
+        <button type="button" id="btn-install-pwa" onclick="openInstallGuideModal()" class="nav-tab" style="background:#f59e0b; color:#0b1f3a; border-color:#fbbf24; font-weight:900;">تثبيت التطبيق</button>
+        <button type="button" onclick="exportBackup()" class="nav-tab" style="font-size:12px;">حفظ / نسخة (JSON)</button>
+        <button type="button" onclick="toggleAlertsState()" class="nav-tab" style="font-size:12px;">
+          التنبيهات: <span id="lbl-alerts" style="color:#fde68a;">مفعلة</span>
+        </button>
+        <div class="pill-badge">
+          <span style="color:#fbbf24;"><span id="lbl-points">0</span> نقطة</span>
+          <span id="lbl-rank" style="background:var(--sky-main); padding:2px 8px; border-radius:7px; font-size:11px;">المبتدئ</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- بطاقة ترحيب وأدعية قابلة للإغلاق -->
+  <div id="welcome-card" style="display:none; max-width:1280px; margin:14px auto 0; padding:0 16px;">
+    <div style="background:#ffffff; border:1px solid #bae6fd; border-right:5px solid var(--gold-bright); border-radius:16px; padding:13px 16px; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px; box-shadow:var(--shadow-card);">
+      <div>
+        <div style="font-size:12px; font-weight:800; color:var(--sky-main);">زاد التفوق والتحفيز — <span id="wc-quote"></span></div>
+        <div id="wc-duaa" style="font-size:15px; font-weight:900; color:var(--navy-deep); margin-top:2px;"></div>
+        <div id="wc-source" style="font-size:11.5px; color:var(--ink-muted); font-weight:700;"></div>
+      </div>
+      <button type="button" onclick="hideWelcomeCard()" class="btn btn-light">إغلاق</button>
+    </div>
+  </div>
+
+  <main id="app-main" class="container"></main>
+
+  <!-- نافذة إعداد بيانات الطالب -->
+  <div id="profile-modal" class="modal-bg">
+    <div class="modal-box">
+      <div class="modal-header">
+        <div>
+          <div style="font-size:11.5px; color:#fde68a; font-weight:700;">مرحباً بك في تحدّي التفوق</div>
+          <h2 style="margin:2px 0 0; font-size:18px; font-weight:900;">إعداد بيانات الطالب وتوليد الخطة الذكية</h2>
+        </div>
+        <button type="button" id="btn-cancel-profile" onclick="closeProfileModal()" style="display:none; background:rgba(255,255,255,0.2); color:#fff; border:none; border-radius:9px; padding:6px 12px; font-weight:800;">إغلاق</button>
+      </div>
+      <form onsubmit="handleSaveProfile(event)" class="modal-body">
+        <div class="grid-2">
+          <div>
+            <label class="form-lbl">اسم الطالب *</label>
+            <input type="text" id="f-name" required placeholder="اكتب اسم الطالب" class="input-ctrl" />
+          </div>
+          <div>
+            <label class="form-lbl">الصف الدراسي *</label>
+            <select id="f-grade" onchange="handleGradeSelectChange()" class="input-ctrl"></select>
+          </div>
+          <div>
+            <label class="form-lbl">الفترة الدراسية</label>
+            <select id="f-shift" class="input-ctrl">
+              <option value="morning">الفترة الصباحية (٨:٠٠ ص – ٨:٠٠ م)</option>
+              <option value="evening">الفترة المسائية</option>
+            </select>
+          </div>
+          <div>
+            <label class="form-lbl">توقيت الصلاة حسب الولاية / المحافظة (سلطنة عُمان)</label>
+            <div style="display:flex; gap:6px;">
+              <select id="f-wilayat" class="input-ctrl" style="flex:1;"></select>
+              <button type="button" onclick="detectOmanLocation('f-wilayat')" class="btn btn-sky" style="white-space:nowrap;">تحديد تلقائي</button>
+            </div>
+            <div id="gps-status" style="font-size:11px; color:var(--ink-muted); margin-top:3px;">يُعتمد توقيت مسقط القياسي تلقائياً أو حسب موقعك في سلطنة عُمان.</div>
+          </div>
+          <div>
+            <label class="form-lbl">بداية المذاكرة الصباحية</label>
+            <input type="time" id="f-morning-start" value="08:00" required class="input-ctrl" />
+          </div>
+          <div>
+            <label class="form-lbl">تعديل يدوي لمواقيت الأذان (بالدقائق)</label>
+            <input type="number" id="f-adhan-offset" value="0" min="-60" max="60" class="input-ctrl" />
+          </div>
+          <div>
+            <label class="form-lbl">قيلولة وراحة الظهر (ساعة كاملة – ٦٠ دقيقة)</label>
+            <input type="time" id="f-nap-start" value="12:45" required class="input-ctrl" />
+          </div>
+          <div>
+            <label class="form-lbl">بداية مذاكرة أيام الامتحانات (من فترة الظهر)</label>
+            <input type="time" id="f-examday-start" value="13:45" required class="input-ctrl" />
+          </div>
+          <div>
+            <label class="form-lbl">وقت الاستيقاظ</label>
+            <input type="time" id="f-wake" value="06:30" required class="input-ctrl" />
+          </div>
+          <div>
+            <label class="form-lbl">وقت النوم المبكر (للتذكير وإغلاق الأجهزة)</label>
+            <input type="time" id="f-sleep" value="21:30" required class="input-ctrl" />
+          </div>
+          <div style="grid-column: 1 / -1;">
+            <label class="form-lbl">أيام المراجعة المكثفة للمادة الأولى قبل الامتحان</label>
+            <select id="f-first-days" class="input-ctrl">
+              <option value="2" selected>آخر يومين قبل الامتحان (١٨ و ١٩ ديسمبر)</option>
+              <option value="3">آخر ٣ أيام قبل الامتحان (١٧ و ١٨ و ١٩ ديسمبر)</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- مسارات الصف الحادي عشر -->
+        <div id="g11-box" style="display:none; background:var(--sky-soft); border:1px solid #bae6fd; border-radius:14px; padding:13px; margin-top:14px;">
+          <div style="font-size:13.5px; font-weight:900; color:var(--navy-main); margin-bottom:6px;">اختيار مسار ومواد الصف الحادي عشر</div>
+          <div style="display:flex; flex-wrap:wrap; gap:6px; margin-bottom:10px;">
+            <button type="button" onclick="applyG11TrackPreset('sci')" class="btn btn-sky" style="font-size:12px; padding:6px 11px;">المسار العلمي</button>
+            <button type="button" onclick="applyG11TrackPreset('lit')" class="btn btn-navy" style="font-size:12px; padding:6px 11px;">المسار الأدبي / الإنساني</button>
+            <button type="button" onclick="applyG11TrackPreset('custom')" class="btn btn-light" style="font-size:12px; padding:6px 11px;">تخصيص حر</button>
+          </div>
+          <div class="grid-2">
+            <div>
+              <label class="form-lbl">الرياضيات (الأحد ٢٠/١٢)</label>
+              <select id="f-g11-math" onchange="renderDiffCheckboxes()" class="input-ctrl">
+                <option value="g11_math_basic">الرياضيات الأساسية</option>
+                <option value="g11_math_adv">الرياضيات المتقدمة</option>
+              </select>
+            </div>
+            <div>
+              <label class="form-lbl">اللغة الإنجليزية (الاثنين ٢١/١٢)</label>
+              <select id="f-g11-eng" onchange="renderDiffCheckboxes()" class="input-ctrl">
+                <option value="g11_eng_gen">اللغة الإنجليزية</option>
+                <option value="g11_eng_voc">اللغة الإنجليزية (السفر والسياحة وإدارة الأعمال)</option>
+              </select>
+            </div>
+          </div>
+          <div style="margin-top:10px;">
+            <label class="form-lbl">المواد التخصصية والاختيارية المرتبطة بمسارك:</label>
+            <div id="f-g11-electives" class="grid-2" style="gap:6px;"></div>
+          </div>
+        </div>
+
+        <!-- المواد التي تحتاج تركيزاً إضافياً -->
+        <div style="background:var(--gold-soft); border:1px solid #fde68a; border-radius:14px; padding:13px; margin-top:14px;">
+          <label class="form-lbl">حدد المواد التي تحتاج إلى دعم وتركيز إضافي:</label>
+          <div id="f-diff-list" style="display:flex; flex-wrap:wrap; gap:8px; margin-top:6px;"></div>
+        </div>
+
+        <div style="display:flex; justify-content:flex-end; margin-top:16px;">
+          <button type="submit" class="btn btn-navy" style="padding:11px 22px; font-size:14px;">حفظ البيانات وتوليد خطتي الذكية</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- نافذة المنقذ الذكي -->
+  <div id="rescue-modal" class="modal-bg">
+    <div class="modal-box" style="max-width:520px;">
+      <div class="modal-header">
+        <div>
+          <h3 style="margin:0; font-size:16px; font-weight:900; color:#fde68a;">المنقذ الذكي: «لا تدع يوماً يضيع»</h3>
+          <div style="font-size:11.5px;">إعادة جدولة مرنة تحمي نومك ومراجعتك النهائية</div>
+        </div>
+        <button type="button" onclick="closeRescueModal()" style="background:rgba(255,255,255,0.2); color:#fff; border:none; border-radius:8px; padding:4px 10px; font-weight:900;">×</button>
+      </div>
+      <div id="rescue-content" class="modal-body"></div>
+    </div>
+  </div>
+
+  <!-- نافذة تعديل اسم المرحلة / الفترة -->
+  <div id="edit-stage-modal" class="modal-bg">
+    <div class="modal-box" style="max-width:460px;">
+      <div class="modal-header">
+        <h3 style="margin:0; font-size:16px; font-weight:900;">تعديل اسم المرحلة / الفترة</h3>
+        <button type="button" onclick="closeEditStageModal()" style="background:rgba(255,255,255,0.2); color:#fff; border:none; border-radius:8px; padding:4px 10px; font-weight:900;">×</button>
+      </div>
+      <form onsubmit="saveEditedStage(event)" class="modal-body">
+        <input type="hidden" id="es-date" />
+        <input type="hidden" id="es-blk" />
+        <input type="hidden" id="es-sid" />
+        <label class="form-lbl">عنوان المرحلة أو الفترة:</label>
+        <input type="text" id="es-text" required class="input-ctrl" />
+        <div style="display:flex; justify-content:flex-end; gap:8px; margin-top:14px;">
+          <button type="button" onclick="closeEditStageModal()" class="btn btn-light">إلغاء</button>
+          <button type="submit" class="btn btn-navy">حفظ التعديل</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- نافذة إرشادات تثبيت التطبيق (PWA) -->
+  <div id="install-guide-modal" class="modal-bg">
+    <div class="modal-box" style="max-width:540px;">
+      <div class="modal-header">
+        <div>
+          <h3 style="margin:0; font-size:16px; font-weight:900; color:#fde68a;">تثبيت منصة «تحدّي التفوق» على هاتفك أو جهازك</h3>
+          <div style="font-size:11.5px;">للعمل السريع كـ تطبيق مستقل بلمسة واحدة</div>
+        </div>
+        <button type="button" onclick="closeInstallGuideModal()" style="background:rgba(255,255,255,0.2); color:#fff; border:none; border-radius:8px; padding:4px 10px; font-weight:900;">×</button>
+      </div>
+      <div class="modal-body" style="font-size:13.5px;">
+        <div style="background:var(--sky-soft); border:1px solid #bae6fd; border-radius:12px; padding:12px; margin-bottom:12px;">
+          <div style="font-weight:900; color:var(--navy-main); margin-bottom:4px;">📱 على هواتف أندرويد وكمبيوتر Chrome / Edge:</div>
+          <div style="font-weight:700;">اضغط على زر التثبيت المباشر أدناه، أو افتح قائمة المتصفح (⋮) واختر <strong>«تثبيت التطبيق» (Install App)</strong> أو <strong>«الإضافة إلى الشاشة الرئيسية»</strong>.</div>
+        </div>
+        <div style="background:var(--gold-soft); border:1px solid #fde68a; border-radius:12px; padding:12px; margin-bottom:14px;">
+          <div style="font-weight:900; color:#92400e; margin-bottom:4px;">🍏 على هواتف آيفون وآيباد (Safari):</div>
+          <div style="font-weight:700;">اضغط على زر المشاركة في أسفل الشاشة <span style="background:#fff; padding:1px 6px; border-radius:5px; border:1px solid #cbd5e1;">⬆</span> ثم اختر <strong>«إضافة إلى الصفحة الرئيسية» (Add to Home Screen)</strong>.</div>
+        </div>
+        <div style="display:flex; justify-content:flex-end; gap:8px;">
+          <button type="button" onclick="triggerNativePWAInstall()" class="btn btn-gold">تثبيت مباشر الآن</button>
+          <button type="button" onclick="closeInstallGuideModal()" class="btn btn-navy">إغلاق</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- نافذة شرح ظهور المواعيد في تقويم الهاتف -->
+  <div id="calendar-guide-modal" class="modal-bg">
+    <div class="modal-box" style="max-width:560px;">
+      <div class="modal-header">
+        <div>
+          <h3 style="margin:0; font-size:16px; font-weight:900; color:#fde68a;">كيف تظهر المواعيد في تقويم الهاتف بعد التنزيل؟</h3>
+          <div style="font-size:11.5px;">إرشادات الاستيراد السريع لـ iPhone و Android و Google Calendar</div>
+        </div>
+        <button type="button" onclick="closeCalendarGuide()" style="background:rgba(255,255,255,0.2); color:#fff; border:none; border-radius:8px; padding:4px 10px; font-weight:900;">×</button>
+      </div>
+      <div class="modal-body" style="font-size:13.5px;">
+        <ol style="margin:0; padding-right:18px; display:flex; flex-direction:column; gap:10px; font-weight:700;">
+          <li><strong>تحديد الملف بعد التنزيل:</strong> يُحفظ ملف <code>.ics</code> تلقائياً في مجلد التنزيلات (Files / Downloads).</li>
+          <li><strong>فتح الملف واستيراده:</strong> اضغط على الملف؛ سيعرض الهاتف الأحداث المجدولة مع زر <strong>إضافة الكل (Add All)</strong> أو <strong>استيراد (Import)</strong> إلى التقويم.</li>
+          <li><strong>طريقة الظهور داخل التقويم:</strong> تظهر كل فترة مذاكرة أو صلاة وراحة أو امتحان في ساعتها وتاريخها المحددين بتوقيت سلطنة عُمان (+04:00)، وعند النقر على أي موعد تظهر مراحل المراجعة والتنبيه المسبق.</li>
+          <li><strong>إضافة مباشرة لتقويم جوجل:</strong> يمكنك استخدام زر <strong>Google Calendar</strong> لإضافة الموعد مباشرة إلى حسابك المرتبط بمتصفحك.</li>
+        </ol>
+        <div style="display:flex; justify-content:flex-end; margin-top:14px;">
+          <button type="button" onclick="closeCalendarGuide()" class="btn btn-navy">فهمت، شكراً</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- منطقة الطباعة المستقلة A4 -->
+  <div id="print-area"></div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      /* تسجيل PWA Manifest ديناميكياً */
+      try {
+        const manifestObj = {
+          name: "تحدّي التفوق – رحلتي نحو القمة",
+          short_name: "تحدّي التفوق",
+          start_url: ".",
+          display: "standalone",
+          background_color: "#f4f7fb",
+          theme_color: "#0b1f3a",
+          dir: "rtl",
+          lang: "ar"
+        };
+        const mBlob = new Blob([JSON.stringify(manifestObj)], { type: "application/manifest+json" });
+        const mLink = document.createElement("link");
+        mLink.rel = "manifest";
+        mLink.href = URL.createObjectURL(mBlob);
+        document.head.appendChild(mLink);
+      } catch (_) {}
+
+      let deferredInstallPrompt = null;
+      window.addEventListener("beforeinstallprompt", e => {
+        e.preventDefault();
+        deferredInstallPrompt = e;
+      });
+
+      window.openInstallGuideModal = function () {
+        document.getElementById("install-guide-modal").classList.add("open");
+      };
+
+      window.closeInstallGuideModal = function () {
+        document.getElementById("install-guide-modal").classList.remove("open");
+      };
+
+      window.triggerNativePWAInstall = function () {
+        if (deferredInstallPrompt) {
+          deferredInstallPrompt.prompt();
+          deferredInstallPrompt = null;
+          closeInstallGuideModal();
+          showToast("تم فتح نافذة تثبيت التطبيق على جهازك", "success");
+        } else {
+          showToast("اتبع الخطوات الموضحة في النافذة للإضافة إلى الشاشة الرئيسية", "info");
+        }
+      };
+
+      const STORE_KEY = "tahaddi_oman_2026_v4";
+      const BANNER_SESSION_KEY = "tahaddi_banner_closed_v4";
+
+      const GRADES_MAP = {
+        "5": "الصف الخامس",
+        "6": "الصف السادس",
+        "7": "الصف السابع",
+        "8": "الصف الثامن",
+        "9": "الصف التاسع",
+        "10": "الصف العاشر",
+        "11": "الصف الحادي عشر"
+      };
+
+      /* المراحل وفترات المراجعة المرقّمة والواضحة بدلاً من عناوين الدروس التفصيلية */
+      const DEFAULT_STAGES_TEMPLATE = [
+        "المرحلة الأولى: تأسيس وفهم المفاهيم والقواعد الأساسية",
+        "المرحلة الثانية: استكمال المحاور والوحدات المقررة وتلخيصها",
+        "المرحلة الثالثة: تطبيقات وحل تدريبات وأنشطة الكتاب الشاملة",
+        "المرحلة الرابعة: مراجعة نهائية وتثبيت النقاط المهمة ونماذج الاختبارات"
+      ];
+
+      function buildDefaultStagesForSubject(subj) {
+        return [
+          `المرحلة الأولى: تأسيس وفهم المفاهيم الأساسية (${subj})`,
+          `المرحلة الثانية: استكمال الوحدات والمحاور المقررة (${subj})`,
+          `المرحلة الثالثة: حل تدريبات وأنشطة شاملة (${subj})`,
+          `المرحلة الرابعة: مراجعة نهائية وتثبيت (${subj})`
+        ];
+      }
+
+      /* جدول مواعيد اختبارات ديسمبر ٢٠٢٦ في سلطنة عُمان (مع استبعاد المواد غير الداخلة في الاختبارات التحريرية) */
+      const OFFICIAL_EXAMS = {
+        "5": [
+          { id: "g5_1", date: "2026-12-20", day: "الأحد", subject: "الرياضيات", duration: "ساعة ونصف" },
+          { id: "g5_2", date: "2026-12-21", day: "الاثنين", subject: "الدراسات الاجتماعية", duration: "ساعة ونصف" },
+          { id: "g5_3", date: "2026-12-22", day: "الثلاثاء", subject: "التربية الإسلامية", duration: "ساعتان" },
+          { id: "g5_4", date: "2026-12-23", day: "الأربعاء", subject: "اللغة الإنجليزية", duration: "ساعة ونصف" },
+          { id: "g5_5", date: "2026-12-24", day: "الخميس", subject: "اللغة العربية (لغتي الجميلة)", duration: "ساعتان" },
+          { id: "g5_6", date: "2026-12-27", day: "الأحد", subject: "العلوم", duration: "ساعة ونصف" }
+        ],
+        "6": [
+          { id: "g6_1", date: "2026-12-20", day: "الأحد", subject: "الرياضيات", duration: "ساعة ونصف" },
+          { id: "g6_2", date: "2026-12-21", day: "الاثنين", subject: "العلوم", duration: "ساعة ونصف" },
+          { id: "g6_3", date: "2026-12-22", day: "الثلاثاء", subject: "الدراسات الاجتماعية", duration: "ساعة ونصف" },
+          { id: "g6_4", date: "2026-12-23", day: "الأربعاء", subject: "التربية الإسلامية", duration: "ساعتان" },
+          { id: "g6_5", date: "2026-12-24", day: "الخميس", subject: "اللغة الإنجليزية", duration: "ساعة ونصف" },
+          { id: "g6_6", date: "2026-12-27", day: "الأحد", subject: "اللغة العربية (لغتي الجميلة)", duration: "ساعتان" }
+        ],
+        "7": [
+          { id: "g7_1", date: "2026-12-20", day: "الأحد", subject: "الرياضيات", duration: "ساعة ونصف" },
+          { id: "g7_2", date: "2026-12-21", day: "الاثنين", subject: "العلوم", duration: "ساعة ونصف" },
+          { id: "g7_3", date: "2026-12-22", day: "الثلاثاء", subject: "اللغة الإنجليزية", duration: "ساعتان" },
+          { id: "g7_4", date: "2026-12-23", day: "الأربعاء", subject: "الدراسات الاجتماعية", duration: "ساعة ونصف" },
+          { id: "g7_5", date: "2026-12-24", day: "الخميس", subject: "التربية الإسلامية", duration: "ساعتان" },
+          { id: "g7_6", date: "2026-12-27", day: "الأحد", subject: "اللغة العربية (لغتي الجميلة)", duration: "ساعتان" }
+        ],
+        "8": [
+          { id: "g8_1", date: "2026-12-20", day: "الأحد", subject: "الرياضيات", duration: "ساعة ونصف" },
+          { id: "g8_2", date: "2026-12-21", day: "الاثنين", subject: "العلوم", duration: "ساعة ونصف" },
+          { id: "g8_3", date: "2026-12-22", day: "الثلاثاء", subject: "اللغة الإنجليزية", duration: "ساعتان" },
+          { id: "g8_4", date: "2026-12-23", day: "الأربعاء", subject: "الدراسات الاجتماعية", duration: "ساعة ونصف" },
+          { id: "g8_5", date: "2026-12-24", day: "الخميس", subject: "التربية الإسلامية", duration: "ساعتان" },
+          { id: "g8_6", date: "2026-12-27", day: "الأحد", subject: "اللغة العربية (لغتي الجميلة)", duration: "ساعتان" }
+        ],
+        "9": [
+          { id: "g9_1", date: "2026-12-20", day: "الأحد", subject: "الرياضيات", duration: "ساعة ونصف" },
+          { id: "g9_2", date: "2026-12-21", day: "الاثنين", subject: "الدراسات الاجتماعية", duration: "ساعة ونصف" },
+          { id: "g9_3", date: "2026-12-22", day: "الثلاثاء", subject: "اللغة الإنجليزية", duration: "ساعتان" },
+          { id: "g9_4", date: "2026-12-23", day: "الأربعاء", subject: "الكيمياء", duration: "ساعة ونصف" },
+          { id: "g9_5", date: "2026-12-24", day: "الخميس", subject: "اللغة العربية (لغتي الجميلة)", duration: "ساعتان" },
+          { id: "g9_6", date: "2026-12-27", day: "الأحد", subject: "الفيزياء", duration: "ساعة ونصف" },
+          { id: "g9_7", date: "2026-12-28", day: "الاثنين", subject: "التربية الإسلامية", duration: "ساعتان" },
+          { id: "g9_8", date: "2026-12-29", day: "الثلاثاء", subject: "الأحياء", duration: "ساعة ونصف" }
+        ],
+        "10": [
+          { id: "g10_1", date: "2026-12-20", day: "الأحد", subject: "الرياضيات", duration: "ساعتان ونصف" },
+          { id: "g10_2", date: "2026-12-21", day: "الاثنين", subject: "الدراسات الاجتماعية", duration: "ساعتان" },
+          { id: "g10_3", date: "2026-12-22", day: "الثلاثاء", subject: "اللغة الإنجليزية", duration: "ساعتان ونصف" },
+          { id: "g10_4", date: "2026-12-23", day: "الأربعاء", subject: "الكيمياء", duration: "ساعتان" },
+          { id: "g10_5", date: "2026-12-24", day: "الخميس", subject: "اللغة العربية (لغتي الجميلة)", duration: "ثلاث ساعات" },
+          { id: "g10_6", date: "2026-12-27", day: "الأحد", subject: "الفيزياء", duration: "ساعتان" },
+          { id: "g10_7", date: "2026-12-28", day: "الاثنين", subject: "التربية الإسلامية", duration: "ساعتان" },
+          { id: "g10_8", date: "2026-12-29", day: "الثلاثاء", subject: "الأحياء", duration: "ساعتان" }
+        ],
+        "11_MASTER": [
+          { id: "g11_math_basic", date: "2026-12-20", day: "الأحد", subject: "الرياضيات الأساسية", duration: "حسب جدول الوزارة" },
+          { id: "g11_math_adv", date: "2026-12-20", day: "الأحد", subject: "الرياضيات المتقدمة", duration: "حسب جدول الوزارة" },
+          { id: "g11_eng_gen", date: "2026-12-21", day: "الاثنين", subject: "اللغة الإنجليزية", duration: "حسب جدول الوزارة" },
+          { id: "g11_eng_voc", date: "2026-12-21", day: "الاثنين", subject: "اللغة الإنجليزية (تخصصات السفر والسياحة وإدارة الأعمال)", duration: "حسب جدول الوزارة" },
+          { id: "g11_chem", date: "2026-12-22", day: "الثلاثاء", subject: "الكيمياء", duration: "حسب جدول الوزارة", elective: true },
+          { id: "g11_econ", date: "2026-12-22", day: "الثلاثاء", subject: "الجغرافيا الاقتصادية", duration: "حسب جدول الوزارة", elective: true },
+          { id: "g11_isl", date: "2026-12-23", day: "الأربعاء", subject: "التربية الإسلامية", duration: "حسب جدول الوزارة", core: true },
+          { id: "g11_arb", date: "2026-12-24", day: "الخميس", subject: "اللغة العربية (لغتي الجميلة)", duration: "حسب جدول الوزارة", core: true },
+          { id: "g11_phys", date: "2026-12-27", day: "الأحد", subject: "الفيزياء", duration: "حسب جدول الوزارة", elective: true },
+          { id: "g11_hist", date: "2026-12-27", day: "الأحد", subject: "تاريخ الحضارة الإسلامية", duration: "حسب جدول الوزارة", elective: true },
+          { id: "g11_soc", date: "2026-12-28", day: "الاثنين", subject: "هذا وطني", duration: "حسب جدول الوزارة", core: true },
+          { id: "g11_env", date: "2026-12-29", day: "الثلاثاء", subject: "العلوم البيئية", duration: "حسب جدول الوزارة", elective: true },
+          { id: "g11_bio", date: "2026-12-30", day: "الأربعاء", subject: "الأحياء", duration: "حسب جدول الوزارة", elective: true },
+          { id: "g11_final_rev", date: "2026-12-31", day: "الخميس", subject: "المواد التخصصية الختامية (الصف الحادي عشر)", duration: "حسب جدول الوزارة", elective: true }
+        ]
+      };
+
+      function buildInitialStagesBank() {
+        const bank = {};
+        Object.keys(GRADES_MAP).forEach(g => {
+          bank[g] = {};
+          const key = g === "11" ? "11_MASTER" : g;
+          (OFFICIAL_EXAMS[key] || []).forEach(ex => {
+            bank[g][ex.subject] = buildDefaultStagesForSubject(ex.subject);
+          });
+        });
+        return bank;
+      }
+
+      const QURAN_DUAAS = [
+        { text: "«رَبِّ اشْرَحْ لِي صَدْرِي وَيَسِّرْ لِي أَمْرِي»", source: "دعاء قرآني من سورة طه (الآيتان ٢٥–٢٦) — وليس حديثاً نبوياً." },
+        { text: "«رَبَّنَا آتِنَا مِن لَّدُنكَ رَحْمَةً وَهَيِّئْ لَنَا مِنْ أَمْرِنَا رَشَداً»", source: "دعاء قرآني من سورة الكهف (الآية ١٠) — وليس حديثاً نبوياً." },
+        { text: "«رَّبِّ زِدْنِي عِلْماً»", source: "دعاء قرآني من سورة طه (الآية ١١٤) — وليس حديثاً نبوياً." }
+      ];
+
+      const HADITH_DUAAS = [
+        { text: "«اللهم إني أسألك علماً نافعاً، ورزقاً طيباً، وعملاً متقبلاً»", source: "حديث نبوي ثابت رواه ابن ماجه (٩٢٥)." },
+        { text: "«اللهم لا سهل إلا ما جعلته سهلاً، وأنت تجعل الحَزْن إذا شئت سهلاً»", source: "حديث رواه ابن حبان وصححه عدد من أهل العلم." },
+        { text: "«احرص على ما ينفعك، واستعن بالله ولا تعجز»", source: "جزء من حديث صحيح رواه مسلم (٢٦٦٤)." }
+      ];
+
+      const QUOTES = [
+        "أنت أقوى من التسويف.",
+        "خطوة اليوم تصنع تفوق الغد.",
+        "لا تبحث عن الكمال، ابحث عن التقدم.",
+        "استعن بالله ثم ابذل جهدك.",
+        "كل مرحلة تنجزها تقربك من القمة."
+      ];
+
+      const COUNTDOWN_QUOTES = [
+        "الوقت كنزك الحقيقي.. استثمر كل فترة بثقة!",
+        "تركيزك اليوم هو سر تفوقك في قاعة الامتحان.",
+        "أنت قادر على تحقيق أعلى الدرجات بإذن الله.",
+        "مرحلة تلو مرحلة.. القمة تنتظرك يا بطل!",
+        "الهدوء والثقة والمراجعة المنظمة مفتاح التفوق."
+      ];
+
+      const PRINT_STICKERS = [
+        "نجم التفوق الساطع ★",
+        "بطل الإنجاز والانضباط",
+        "همّة تعانق السماء",
+        "خطوة واثقة نحو القمة",
+        "أنا قد التحدّي بإذن الله",
+        "تركيزي سر نجاحي"
+      ];
+
+      // تقويم مواقيت الصلاة في سلطنة عُمان – ديسمبر ٢٠٢٦ (مسقط كأساس قياسي بالدقائق)
+      const MUSCAT_PRAYERS_DEC2026 = {
+        "2026-12-11": { fajr: 322, sunrise: 402, dhuhr: 727, asr: 908, maghrib: 1048, isha: 1123 },
+        "2026-12-12": { fajr: 323, sunrise: 403, dhuhr: 728, asr: 908, maghrib: 1048, isha: 1123 },
+        "2026-12-13": { fajr: 323, sunrise: 403, dhuhr: 728, asr: 909, maghrib: 1049, isha: 1124 },
+        "2026-12-14": { fajr: 324, sunrise: 404, dhuhr: 729, asr: 909, maghrib: 1049, isha: 1124 },
+        "2026-12-15": { fajr: 325, sunrise: 404, dhuhr: 729, asr: 910, maghrib: 1050, isha: 1125 },
+        "2026-12-16": { fajr: 325, sunrise: 405, dhuhr: 730, asr: 910, maghrib: 1050, isha: 1125 },
+        "2026-12-17": { fajr: 326, sunrise: 405, dhuhr: 730, asr: 911, maghrib: 1051, isha: 1126 },
+        "2026-12-18": { fajr: 326, sunrise: 406, dhuhr: 731, asr: 911, maghrib: 1051, isha: 1126 },
+        "2026-12-19": { fajr: 327, sunrise: 406, dhuhr: 731, asr: 912, maghrib: 1052, isha: 1127 },
+        "2026-12-20": { fajr: 328, sunrise: 407, dhuhr: 732, asr: 912, maghrib: 1052, isha: 1127 },
+        "2026-12-21": { fajr: 328, sunrise: 407, dhuhr: 732, asr: 913, maghrib: 1053, isha: 1128 },
+        "2026-12-22": { fajr: 329, sunrise: 408, dhuhr: 733, asr: 913, maghrib: 1053, isha: 1128 },
+        "2026-12-23": { fajr: 329, sunrise: 408, dhuhr: 733, asr: 914, maghrib: 1054, isha: 1129 },
+        "2026-12-24": { fajr: 330, sunrise: 409, dhuhr: 734, asr: 914, maghrib: 1054, isha: 1129 },
+        "2026-12-25": { fajr: 330, sunrise: 409, dhuhr: 734, asr: 915, maghrib: 1055, isha: 1130 },
+        "2026-12-26": { fajr: 331, sunrise: 410, dhuhr: 735, asr: 915, maghrib: 1055, isha: 1130 },
+        "2026-12-27": { fajr: 331, sunrise: 410, dhuhr: 735, asr: 916, maghrib: 1056, isha: 1131 },
+        "2026-12-28": { fajr: 332, sunrise: 411, dhuhr: 736, asr: 916, maghrib: 1056, isha: 1131 },
+        "2026-12-29": { fajr: 332, sunrise: 411, dhuhr: 736, asr: 917, maghrib: 1057, isha: 1132 },
+        "2026-12-30": { fajr: 333, sunrise: 412, dhuhr: 737, asr: 917, maghrib: 1057, isha: 1132 },
+        "2026-12-31": { fajr: 333, sunrise: 412, dhuhr: 737, asr: 918, maghrib: 1058, isha: 1133 }
+      };
+
+      const WILAYATS = {
+        "مسقط (التوقيت القياسي)": { d: 0, lat: 23.588, lon: 58.383 },
+        "صحم": { d: 3, lat: 24.168, lon: 56.874 },
+        "صحار": { d: 4, lat: 24.348, lon: 56.729 },
+        "نزوى": { d: 5, lat: 22.933, lon: 57.533 },
+        "صلالة": { d: 24, lat: 17.015, lon: 54.092 },
+        "صور": { d: -5, lat: 22.567, lon: 59.529 },
+        "البريمي": { d: 8, lat: 24.251, lon: 55.793 },
+        "إبراء": { d: -1, lat: 22.690, lon: 58.533 },
+        "عبري": { d: 9, lat: 23.226, lon: 56.497 },
+        "الرستاق": { d: 4, lat: 23.391, lon: 57.424 },
+        "هيماء": { d: 13, lat: 19.963, lon: 56.276 },
+        "خصب": { d: 6, lat: 26.179, lon: 56.248 },
+        "السيب": { d: 2, lat: 23.670, lon: 58.189 },
+        "بوشر": { d: 1, lat: 23.550, lon: 58.400 },
+        "السويق": { d: 1, lat: 23.849, lon: 57.442 },
+        "الخابورة": { d: 2, lat: 23.972, lon: 57.095 },
+        "بركاء": { d: 2, lat: 23.678, lon: 57.886 },
+        "بهلاء": { d: 7, lat: 22.959, lon: 57.304 },
+        "سمائل": { d: 3, lat: 23.310, lon: 57.997 },
+        "الدقم": { d: 4, lat: 19.666, lon: 57.703 }
+      };
+
+      const ACHIEVEMENT_BADGES = [
+        { id: "b1", title: "بطل البداية", desc: "أنجزت أول مرحلة مراجعة", check: s => countCompletedStages(s) >= 1 },
+        { id: "b2", title: "نجم الالتزام", desc: "أكملت يوماً دراسياً بنسبة ١٠٠٪", check: s => countCompletedDays(s) >= 1 },
+        { id: "b3", title: "فارس المراجعة", desc: "أنجزت ٢٥ مرحلة مراجعة", check: s => countCompletedStages(s) >= 25 },
+        { id: "b4", title: "بطل الاختبارات", desc: "أتممت نصف امتحاناتك بنجاح", check: s => (s.completedExams || []).length >= 3 },
+        { id: "b5", title: "صاحب الهمة العالية", desc: "حققت ٢٠٠ نقطة إنجاز", check: s => (s.points || 0) >= 200 },
+        { id: "b6", title: "وسام التفوق الذهبي", desc: "أكملت ٣ أيام بنسبة ١٠٠٪", check: s => countCompletedDays(s) >= 3 }
+      ];
+
+      let state = {
+        profile: null,
+        grades: JSON.parse(JSON.stringify(GRADES_MAP)),
+        schedules: JSON.parse(JSON.stringify(OFFICIAL_EXAMS)),
+        stagesBank: buildInitialStagesBank(),
+        completedExams: [],
+        dailyPlans: {},
+        points: 0,
+        certificates: [],
+        alertsEnabled: true,
+        sleepAlertEnabled: true,
+        distractionAlertEnabled: true
+      };
+
+      let activeTab = "dashboard";
+      let selectedDate = "2026-12-12";
+      let selectedManageGrade = "5";
+      let focusTimer = null;
+      let focusSec = 40 * 60;
+      let focusRunning = false;
+      let cdTimer = null;
+      let notifyTimer = null;
+      let sentAlerts = {};
+      let cdQuoteIndex = 0;
+
+      function showToast(msg, type) {
+        try {
+          if (!state.alertsEnabled && type === "info") return;
+          const box = document.getElementById("toast-stack");
+          if (!box) return;
+          const el = document.createElement("div");
+          el.className = "toast-item";
+          if (type === "success") el.style.background = "#059669";
+          if (type === "warn") el.style.background = "#b45309";
+          el.textContent = msg;
+          box.appendChild(el);
+          setTimeout(() => { try { el.remove(); } catch (_) {} }, 4000);
+        } catch (_) {}
+      }
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORE_KEY);
+          if (!raw) return;
+          const data = JSON.parse(raw);
+          if (data && typeof data === "object") {
+            state.profile = data.profile || null;
+            state.grades = data.grades || JSON.parse(JSON.stringify(GRADES_MAP));
+            state.schedules = data.schedules || JSON.parse(JSON.stringify(OFFICIAL_EXAMS));
+            state.stagesBank = data.stagesBank || buildInitialStagesBank();
+            state.completedExams = Array.isArray(data.completedExams) ? data.completedExams : [];
+            state.dailyPlans = data.dailyPlans || {};
+            state.points = Number.isFinite(data.points) ? data.points : 0;
+            state.certificates = Array.isArray(data.certificates) ? data.certificates : [];
+            state.alertsEnabled = typeof data.alertsEnabled === "boolean" ? data.alertsEnabled : true;
+            state.sleepAlertEnabled = typeof data.sleepAlertEnabled === "boolean" ? data.sleepAlertEnabled : true;
+            state.distractionAlertEnabled = typeof data.distractionAlertEnabled === "boolean" ? data.distractionAlertEnabled : true;
+          }
+        } catch (_) {}
+      }
+
+      function saveState() {
+        try {
+          localStorage.setItem(STORE_KEY, JSON.stringify(state));
+        } catch (_) {}
+        updateTopBadges();
+      }
+
+      /* أدوات الوقت والتاريخ بتوقيت سلطنة عمان (+04:00) */
+      function getOmanNow() {
+        const d = new Date();
+        const utc = d.getTime() + d.getTimezoneOffset() * 60000;
+        return new Date(utc + 4 * 3600000);
+      }
+
+      function toISODate(dt) {
+        const y = dt.getFullYear();
+        const m = String(dt.getMonth() + 1).padStart(2, "0");
+        const d = String(dt.getDate()).padStart(2, "0");
+        return `${y}-${m}-${d}`;
+      }
+
+      function getInitialDate() {
+        const today = toISODate(getOmanNow());
+        return (today >= "2026-12-12" && today <= "2026-12-31") ? today : "2026-12-12";
+      }
+
+      function addDaysISO(iso, delta) {
+        const [y, m, d] = (iso || "2026-12-12").split("-").map(Number);
+        const dt = new Date(y || 2026, (m || 12) - 1, d || 12);
+        dt.setDate(dt.getDate() + delta);
+        return toISODate(dt);
+      }
+
+      function diffDaysISO(a, b) {
+        const [ya, ma, da] = a.split("-").map(Number);
+        const [yb, mb, db] = b.split("-").map(Number);
+        return Math.round((new Date(yb, mb - 1, db) - new Date(ya, ma - 1, da)) / 86400000);
+      }
+
+      function getArabicDay(iso) {
+        const days = ["الأحد", "الاثنين", "الثلاثاء", "الأربعاء", "الخميس", "الجمعة", "السبت"];
+        const [y, m, d] = (iso || "2026-12-12").split("-").map(Number);
+        return days[new Date(y, m - 1, d).getDay()] || "السبت";
+      }
+
+      function formatArabicDate(iso) {
+        const months = ["يناير", "فبراير", "مارس", "أبريل", "مايو", "يونيو", "يوليو", "أغسطس", "سبتمبر", "أكتوبر", "نوفمبر", "ديسمبر"];
+        const [y, m, d] = (iso || "2026-12-12").split("-").map(Number);
+        return `${getArabicDay(iso)}، ${d} ${months[(m || 12) - 1]} ${y}`;
+      }
+
+      function timeToMins(str) {
+        if (!str || !str.includes(":")) return 480;
+        const [h, m] = str.split(":").map(Number);
+        return (h || 0) * 60 + (m || 0);
+      }
+
+      function minsToArabic12(mins) {
+        const wrapped = ((mins % 1440) + 1440) % 1440;
+        const h24 = Math.floor(wrapped / 60);
+        const m = String(wrapped % 60).padStart(2, "0");
+        const suffix = h24 >= 12 ? "م" : "ص";
+        const h12 = h24 % 12 === 0 ? 12 : h24 % 12;
+        return `${h12}:${m} ${suffix}`;
+      }
+
+      function arabic12ToMins(label) {
+        const isPM = String(label).includes("م");
+        const clean = String(label).replace(/[صم]/g, "").trim();
+        const [hs, ms] = clean.split(":");
+        let h = parseInt(hs, 10) || 8;
+        const m = parseInt(ms, 10) || 0;
+        if (isPM && h < 12) h += 12;
+        if (!isPM && h === 12) h = 0;
+        return h * 60 + m;
+      }
+
+      /* مواقيت الصلاة لسلطنة عمان (مسقط افتراضياً وتحديث تلقائي حسب الموقع) */
+      function getPrayers(dateISO, wilayatName, extraOffset) {
+        const base = MUSCAT_PRAYERS_DEC2026[dateISO] || MUSCAT_PRAYERS_DEC2026["2026-12-12"];
+        const wDelta = (WILAYATS[wilayatName] ? WILAYATS[wilayatName].d : 0) + (parseInt(extraOffset, 10) || 0);
+
+        function makeSlot(key, name, rawMins) {
+          const adhan = rawMins + wDelta;
+          const start = adhan + 5; // بعد ٥ دقائق من الأذان
+          const end = start + 30;  // ولمدة ٣٠ دقيقة
+          return { key, name, adhan, start, end };
+        }
+
+        return {
+          fajr: base.fajr + wDelta,
+          sunrise: base.sunrise + wDelta,
+          slots: [
+            makeSlot("dhuhr", "صلاة الظهر وراحة ٣٠ دقيقة", base.dhuhr),
+            makeSlot("asr", "صلاة العصر وراحة ٣٠ دقيقة", base.asr),
+            makeSlot("maghrib", "صلاة المغرب وراحة ٣٠ دقيقة", base.maghrib),
+            makeSlot("isha", "صلاة العشاء وراحة ٣٠ دقيقة", base.isha)
+          ]
+        };
+      }
+
+      window.detectOmanLocation = function (selectId, silent) {
+        const hint = document.getElementById("gps-status");
+        if (!navigator.geolocation) {
+          if (hint) hint.textContent = "يُعتمد توقيت مسقط القياسي؛ يمكنك اختيار ولايتك يدوياً.";
+          if (!silent) showToast("اختر ولايتك يدوياً من القائمة", "info");
+          return;
+        }
+        if (hint && !silent) hint.textContent = "جاري تحديد المنطقة وتحديث مواقيت الصلاة تلقائياً...";
+        navigator.geolocation.getCurrentPosition(
+          pos => {
+            const { latitude, longitude } = pos.coords;
+            let best = "مسقط (التوقيت القياسي)";
+            let minD = Infinity;
+            Object.keys(WILAYATS).forEach(w => {
+              const item = WILAYATS[w];
+              const d = Math.hypot(item.lat - latitude, item.lon - longitude);
+              if (d < minD) { minD = d; best = w; }
+            });
+            const sel = selectId ? document.getElementById(selectId) : null;
+            if (sel) sel.value = best;
+            if (state.profile) {
+              state.profile.wilayat = best;
+              state.profile.autoLocated = true;
+              buildDayPlan(selectedDate, true);
+              saveState();
+              if (!selectId) renderTab();
+            }
+            if (hint) hint.textContent = `تم الضبط التلقائي حسب منطقتك: ${best}`;
+            if (!silent) showToast(`تم تحديث مواقيت الصلاة تلقائياً حسب منطقتك (${best})`, "success");
+          },
+          () => {
+            if (hint) hint.textContent = "معتمد على توقيت مسقط القياسي (يمكنك التعديل يدوياً).";
+            if (!silent) showToast("تعذر الوصول للموقع؛ تم اعتماد توقيت مسقط القياسي", "info");
+          },
+          { timeout: 6000 }
+        );
+      };
+
+      /* محرك الجدولة الذكي */
+      function getStudentExams() {
+        if (!state.profile) return [];
+        const g = state.profile.grade;
+        if (g !== "11") {
+          return (state.schedules[g] || []).slice().sort((a, b) => a.date.localeCompare(b.date));
+        }
+        const chosen = state.profile.g11Subjects || [];
+        return (state.schedules["11_MASTER"] || [])
+          .filter(ex => ex.core || chosen.includes(ex.id))
+          .sort((a, b) => a.date.localeCompare(b.date));
+      }
+
+      function getPreparationDates(exams) {
+        if (!exams.length) return [];
+        const firstDate = exams[0].date;
+        const start = "2026-12-12" < firstDate ? "2026-12-12" : addDaysISO(firstDate, -8);
+        const dates = [];
+        let cur = start;
+        let guard = 0;
+        while (cur < firstDate && guard < 40) {
+          dates.push(cur);
+          cur = addDaysISO(cur, 1);
+          guard++;
+        }
+        return dates;
+      }
+
+      function getTargetSubjectForDate(dateISO) {
+        const exams = getStudentExams();
+        if (!exams.length) return "مراجعة عامة";
+        const firstExam = exams[0];
+        const firstDays = state.profile?.firstDays === "3" ? 3 : 2;
+        const firstReviewStart = addDaysISO(firstExam.date, -firstDays);
+
+        if (dateISO < firstExam.date) {
+          if (diffDaysISO(dateISO, firstExam.date) <= firstDays) {
+            return firstExam.subject;
+          }
+          const prepDates = getPreparationDates(exams).filter(d => d < firstReviewStart);
+          const otherExams = exams.slice(1);
+          const diffSubs = state.profile?.difficultSubjects || [];
+          const ordered = otherExams.slice().sort((a, b) => {
+            return (diffSubs.includes(a.subject) ? 0 : 1) - (diffSubs.includes(b.subject) ? 0 : 1);
+          });
+          if (ordered.length > 0) {
+            const idx = Math.max(0, prepDates.indexOf(dateISO));
+            return ordered[idx % ordered.length].subject;
+          }
+          return firstExam.subject;
+        }
+
+        const upcoming = exams.find(e => e.date > dateISO && !state.completedExams.includes(e.id))
+          || exams.find(e => !state.completedExams.includes(e.id))
+          || exams[exams.length - 1];
+        return upcoming.subject;
+      }
+
+      function getSubjectStages(subj) {
+        const g = state.profile?.grade || "5";
+        const bank = state.stagesBank?.[g]?.[subj];
+        if (Array.isArray(bank) && bank.length > 0) return bank;
+        return buildDefaultStagesForSubject(subj);
+      }
+
+      /* توليد مراحل وفترات مراجعة مرقمة ومنظمة لكل فترة زمنية */
+      function generatePeriodStages(periodKey, subj) {
+        const sList = getSubjectStages(subj);
+        const st1 = sList[0] || `المرحلة الأولى: تأسيس وفهم المفاهيم الأساسية (${subj})`;
+        const st2 = sList[1] || `المرحلة الثانية: استكمال المحاور والوحدات المقررة (${subj})`;
+        const st3 = sList[2] || `المرحلة الثالثة: تطبيقات وتدريبات شاملة (${subj})`;
+        const st4 = sList[3] || `المرحلة الرابعة: مراجعة نهائية وتثبيت (${subj})`;
+
+        const map = {
+          prep: [`المرحلة التمهيدية: تجهيز كتاب وأدوات (${subj}) وترتيب الأولويات`],
+          m1: [st1],
+          m2: [st2],
+          noon: [st3],
+          e1: [st4],
+          e2: [`المرحلة الخامسة: حل نماذج أسئلة وتقويم ذاتي (${subj})`],
+          e3: [`المرحلة السادسة: مراجعة ختامية سريعة لما تم إنجازه اليوم (${subj})`],
+          exPrep: [`المرحلة التمهيدية: استراحة هادئة وتجهيز أدوات المادة التالية (${subj})`],
+          exNoon: [st1, st2],
+          exE1: [st3],
+          exE2: [st4],
+          exE3: [`المرحلة الخامسة: مراجعة ختامية مركّزة وتجهيز حقيبة الغد (${subj})`]
+        };
+
+        const items = map[periodKey] || [st1, st2];
+        return items.map((text, idx) => ({
+          sid: `st_${Date.now()}_${idx}_${Math.random().toString(36).slice(2, 6)}`,
+          text,
+          done: false
+        }));
+      }
+
+      function buildDayPlan(dateISO, force) {
+        if (!state.profile) return [];
+        if (!force && Array.isArray(state.dailyPlans[dateISO]) && state.dailyPlans[dateISO].length > 0) {
+          return state.dailyPlans[dateISO];
+        }
+
+        const exams = getStudentExams();
+        const firstExamDate = exams[0] ? exams[0].date : "2026-12-20";
+        const isExamPhase = dateISO >= firstExamDate;
+        const subject = getTargetSubjectForDate(dateISO);
+
+        const sleepMins = timeToMins(state.profile.sleepTime || "21:30");
+        const endOfDay = Math.min(20 * 60, sleepMins - 30); // حتى ٨:٠٠ مساءً
+        const prayers = getPrayers(dateISO, state.profile.wilayat || "مسقط (التوقيت القياسي)", state.profile.adhanOffset || 0);
+        const pSlots = prayers.slots;
+        const dhuhr = pSlots.find(s => s.key === "dhuhr");
+        const asr = pSlots.find(s => s.key === "asr");
+        const maghrib = pSlots.find(s => s.key === "maghrib");
+        const isha = pSlots.find(s => s.key === "isha");
+
+        // راحة وقيلولة الظهر ساعة كاملة (٦٠ دقيقة) بعد صلاة الظهر مباشرة
+        const defaultNapStart = dhuhr ? dhuhr.end : timeToMins(state.profile.napStart || "12:45");
+        const napStart = Math.max(defaultNapStart, timeToMins(state.profile.napStart || "12:45"));
+        const napEnd = Math.min(napStart + 60, endOfDay);
+
+        const blocks = [];
+        let counter = 1;
+
+        function insertPrayerIfHit(cur) {
+          let m = cur;
+          for (const sl of pSlots) {
+            if (m >= sl.start && m < sl.end && m < endOfDay) {
+              const pe = Math.min(sl.end, endOfDay);
+              blocks.push({
+                id: `${dateISO}_b${counter++}`,
+                timeStart: minsToArabic12(m),
+                timeEnd: minsToArabic12(pe),
+                subject: "صلاة وراحة",
+                title: `${sl.name} (الأذان ${minsToArabic12(sl.adhan)} – تبدأ بعد الأذان بـ ٥ د)`,
+                duration: pe - m,
+                isRest: true,
+                isPrayer: true,
+                subpoints: []
+              });
+              m = pe;
+            }
+          }
+          return m;
+        }
+
+        function addBlock(startM, durM, subj, title, isRest, stageKey) {
+          let cur = insertPrayerIfHit(startM);
+          let rem = durM;
+          let guard = 0;
+          while (rem > 0 && cur < endOfDay && guard < 12) {
+            guard++;
+            cur = insertPrayerIfHit(cur);
+            if (cur >= endOfDay) break;
+            const nextP = pSlots.find(sl => sl.start > cur && sl.start < endOfDay);
+            let step = rem;
+            if (nextP && cur + step > nextP.start) step = nextP.start - cur;
+            if (step <= 0 && nextP) {
+              cur = insertPrayerIfHit(nextP.start);
+              continue;
+            }
+            const endM = Math.min(cur + step, endOfDay);
+            blocks.push({
+              id: `${dateISO}_b${counter++}`,
+              timeStart: minsToArabic12(cur),
+              timeEnd: minsToArabic12(endM),
+              subject: subj,
+              title,
+              duration: endM - cur,
+              isRest: Boolean(isRest),
+              isPrayer: false,
+              subpoints: isRest ? [] : generatePeriodStages(stageKey, subj)
+            });
+            rem -= (endM - cur);
+            cur = insertPrayerIfHit(endM);
+          }
+          return cur;
+        }
+
+        if (!isExamPhase) {
+          let cur = Math.max(8 * 60, timeToMins(state.profile.morningStart || "08:00"));
+          cur = addBlock(cur, 15, "تهيئة", "فترة التهيئة الصباحية وتجهيز الكتاب", false, "prep");
+          const limitDhuhr = dhuhr ? dhuhr.start : napStart;
+          if (cur + 55 <= limitDhuhr) cur = addBlock(cur, 55, subject, `الفترة الصباحية الأولى – ${subject}`, false, "m1");
+          if (cur + 15 <= limitDhuhr) cur = addBlock(cur, 15, "استراحة", "استراحة صباحية قصيرة لتجديد النشاط", true, "");
+          if (cur + 50 <= limitDhuhr) cur = addBlock(cur, 50, subject, `الفترة الصباحية الثانية – ${subject}`, false, "m2");
+
+          // صلاة الظهر (بعد الأذان بـ ٥ دقائق ولمدة ٣٠ دقيقة)
+          if (dhuhr && cur < dhuhr.start) cur = dhuhr.start;
+          cur = insertPrayerIfHit(cur);
+
+          // ساعة كاملة (٦٠ دقيقة) لراحة وقيلولة الظهر بعد صلاة الظهر
+          const actualNapStart = Math.max(cur, napStart);
+          const actualNapEnd = Math.min(actualNapStart + 60, endOfDay);
+          if (actualNapStart < endOfDay && actualNapEnd > actualNapStart) {
+            blocks.push({
+              id: `${dateISO}_b${counter++}`,
+              timeStart: minsToArabic12(actualNapStart),
+              timeEnd: minsToArabic12(actualNapEnd),
+              subject: "راحة وقيلولة",
+              title: "راحة وقيلولة الظهر (ساعة كاملة – ٦٠ دقيقة)",
+              duration: actualNapEnd - actualNapStart,
+              isRest: true,
+              isPrayer: false,
+              subpoints: []
+            });
+            cur = actualNapEnd;
+          }
+
+          const limitAsr = Math.min(endOfDay, asr ? asr.start : endOfDay);
+          if (limitAsr - cur >= 20) cur = addBlock(cur, Math.min(60, limitAsr - cur), subject, `فترة ما بعد الظهر – ${subject}`, false, "noon");
+
+          if (asr && cur < asr.start) cur = asr.start;
+          cur = insertPrayerIfHit(cur);
+          const limitMaghrib = Math.min(endOfDay, maghrib ? maghrib.start : endOfDay);
+          if (limitMaghrib - cur >= 20) cur = addBlock(cur, Math.min(60, limitMaghrib - cur), subject, `الفترة المسائية الأولى (بعد العصر) – ${subject}`, false, "e1");
+
+          if (maghrib && cur < maghrib.start) cur = maghrib.start;
+          cur = insertPrayerIfHit(cur);
+          const limitIsha = Math.min(endOfDay, isha ? isha.start : endOfDay);
+          if (limitIsha - cur >= 15) cur = addBlock(cur, Math.min(45, limitIsha - cur), subject, `الفترة المسائية الثانية (بعد المغرب) – ${subject}`, false, "e2");
+
+          if (isha && cur < isha.start) cur = isha.start;
+          cur = insertPrayerIfHit(cur);
+          if (endOfDay - cur >= 15) cur = addBlock(cur, endOfDay - cur, subject, `الفترة المسائية الثالثة (بعد العشاء حتى ٨:٠٠ م) – ${subject}`, false, "e3");
+        } else {
+          // أيام الامتحانات: الفترة الصباحية للامتحان والراحة، وتبدأ المذاكرة من فترة الظهر بعد راحة وقيلولة الظهر
+          const examStartM = Math.max(napEnd, timeToMins(state.profile.examDayStart || "13:45"));
+          let cur = addBlock(examStartM, 20, "تهيئة", "فترة استراحة ما بعد الامتحان وتجهيز المادة التالية", false, "exPrep");
+
+          const limitAsr = Math.min(endOfDay, asr ? asr.start : endOfDay);
+          if (limitAsr - cur >= 20) cur = addBlock(cur, Math.min(60, limitAsr - cur), subject, `فترة الظهر (بعد القيلولة) – ${subject}`, false, "exNoon");
+
+          if (asr && cur < asr.start) cur = asr.start;
+          cur = insertPrayerIfHit(cur);
+          const limitMaghrib = Math.min(endOfDay, maghrib ? maghrib.start : endOfDay);
+          if (limitMaghrib - cur >= 20) cur = addBlock(cur, Math.min(60, limitMaghrib - cur), subject, `الفترة المسائية الأولى (بعد العصر) – ${subject}`, false, "exE1");
+
+          if (maghrib && cur < maghrib.start) cur = maghrib.start;
+          cur = insertPrayerIfHit(cur);
+          const limitIsha = Math.min(endOfDay, isha ? isha.start : endOfDay);
+          if (limitIsha - cur >= 15) cur = addBlock(cur, Math.min(45, limitIsha - cur), subject, `الفترة المسائية الثانية (بعد المغرب) – ${subject}`, false, "exE2");
+
+          if (isha && cur < isha.start) cur = isha.start;
+          cur = insertPrayerIfHit(cur);
+          if (endOfDay - cur >= 15) cur = addBlock(cur, endOfDay - cur, subject, `الفترة المسائية الثالثة (بعد العشاء حتى ٨:٠٠ م) – ${subject}`, false, "exE3");
+        }
+
+        state.dailyPlans[dateISO] = blocks;
+        saveState();
+        return blocks;
+      }
+
+      /* حساب المراحل والإنجاز والنقاط */
+      function getStages(block) {
+        if (!block || block.isRest) return [];
+        if (!Array.isArray(block.subpoints) || !block.subpoints.length) {
+          block.subpoints = [{ sid: `${block.id}_1`, text: block.title, done: Boolean(block.done) }];
+        }
+        return block.subpoints;
+      }
+
+      function countCompletedStages(st = state) {
+        let c = 0;
+        Object.values(st.dailyPlans || {}).forEach(list => {
+          (list || []).forEach(b => {
+            if (!b.isRest) c += getStages(b).filter(sp => sp.done).length;
+          });
+        });
+        return c;
+      }
+
+      function countAllStages(st = state) {
+        let c = 0;
+        Object.values(st.dailyPlans || {}).forEach(list => {
+          (list || []).forEach(b => {
+            if (!b.isRest) c += getStages(b).length;
+          });
+        });
+        return c;
+      }
+
+      function countCompletedDays(st = state) {
+        let d = 0;
+        Object.keys(st.dailyPlans || {}).forEach(iso => {
+          const study = (st.dailyPlans[iso] || []).filter(b => !b.isRest);
+          if (study.length && study.every(b => getStages(b).every(sp => sp.done))) d++;
+        });
+        return d;
+      }
+
+      function getDayStats(dateISO) {
+        const study = (state.dailyPlans[dateISO] || []).filter(b => !b.isRest);
+        let total = 0;
+        let done = 0;
+        study.forEach(b => {
+          const sps = getStages(b);
+          total += sps.length;
+          done += sps.filter(sp => sp.done).length;
+        });
+        return { total, done, percent: total ? Math.round((done / total) * 100) : 0 };
+      }
+
+      function getRankTitle(pts) {
+        if (pts >= 600) return "بطل التحدي";
+        if (pts >= 350) return "المتفوق";
+        if (pts >= 180) return "المتميز";
+        if (pts >= 75) return "المجتهد";
+        return "المبتدئ";
+      }
+
+      function updateTopBadges() {
+        const p = document.getElementById("lbl-points");
+        const r = document.getElementById("lbl-rank");
+        const a = document.getElementById("lbl-alerts");
+        if (p) p.textContent = state.points || 0;
+        if (r) r.textContent = getRankTitle(state.points || 0);
+        if (a) a.textContent = state.alertsEnabled ? "مفعلة" : "متوقفة";
+      }
+
+      function checkDailyCertificate(dateISO) {
+        const stats = getDayStats(dateISO);
+        if (stats.total > 0 && stats.percent === 100) {
+          if (!state.certificates.some(c => c.date === dateISO)) {
+            const earned = ACHIEVEMENT_BADGES.filter(b => b.check(state));
+            const badgeTitle = earned.length ? earned[earned.length - 1].title : "وسام التفوق اليومي";
+            state.certificates.push({ date: dateISO, pointsCount: stats.done, badge: badgeTitle });
+            state.points += 50;
+            showToast("مبارك! أكملت ١٠٠٪ من مراحل اليوم وصدرت لك شهادة إنجاز يومية (+٥٠ نقطة)", "success");
+          }
+        }
+      }
+
+      /* التبويبات والعرض */
+      window.switchTab = function (tab) {
+        activeTab = tab;
+        document.querySelectorAll(".nav-tab[data-tab]").forEach(btn => {
+          btn.classList.toggle("active", btn.dataset.tab === tab);
+        });
+        renderTab();
+      };
+
+      function renderTab() {
+        const root = document.getElementById("app-main");
+        if (!root) return;
+
+        if (!state.profile) {
+          root.innerHTML = `
+            <div class="card" style="max-width:540px; margin:28px auto; text-align:center;">
+              <h2 style="margin:0 0 8px; font-size:21px; font-weight:900; color:var(--navy-deep);">مرحباً بك في منصة تحدّي التفوق</h2>
+              <p style="margin:0 0 16px; color:var(--ink-muted);">أدخل بياناتك واختر صفك الدراسي لتوليد خطة مذاكرتك الذكية من ٨:٠٠ صباحاً حتى ٨:٠٠ مساءً مقسمة إلى مراحل وفترات واضحة.</p>
+              <button type="button" onclick="openProfileModal(false)" class="btn btn-navy" style="padding:11px 22px;">ابدأ إعداد ملفك الآن</button>
+            </div>
+          `;
+          return;
+        }
+
+        if (activeTab === "dashboard") renderDashboard(root);
+        else if (activeTab === "settings") renderSettings(root);
+        else if (activeTab === "prayercal") renderPrayerAndCalTab(root);
+        else if (activeTab === "allplans") renderAllPlans(root);
+        else if (activeTab === "duaa") renderDuaa(root);
+        else if (activeTab === "achievements") renderAchievements(root);
+      }
+
+      function countOverdueStages() {
+        const today = getInitialDate();
+        let cnt = 0;
+        Object.keys(state.dailyPlans).forEach(d => {
+          if (d < today) {
+            (state.dailyPlans[d] || []).forEach(b => {
+              if (!b.isRest) cnt += getStages(b).filter(sp => !sp.done).length;
+            });
+          }
+        });
+        return cnt;
+      }
+
+      function isMidExamPeriod(dateISO) {
+        return dateISO >= "2026-12-24" && dateISO <= "2026-12-26";
+      }
+
+      function renderDashboard(root) {
+        const prof = state.profile;
+        const blocks = buildDayPlan(selectedDate, false);
+        const stats = getDayStats(selectedDate);
+        const overallDone = countCompletedStages();
+        const overallAll = countAllStages();
+        const overallPct = overallAll ? Math.round((overallDone / overallAll) * 100) : 0;
+        const exams = getStudentExams();
+        const nextExam = exams.find(e => !state.completedExams.includes(e.id));
+        const overdue = countOverdueStages();
+        const prayers = getPrayers(selectedDate, prof.wilayat || "مسقط (التوقيت القياسي)", prof.adhanOffset || 0);
+        const showMidBanner = isMidExamPeriod(selectedDate);
+
+        const fm = String(Math.floor(focusSec / 60)).padStart(2, "0");
+        const fs = String(focusSec % 60).padStart(2, "0");
+
+        root.innerHTML = `
+          <div class="hero-banner">
+            <div>
+              <span style="display:inline-block; background:rgba(255,255,255,0.16); padding:4px 12px; border-radius:999px; font-size:12px; font-weight:800;">${formatArabicDate(selectedDate)}</span>
+              <h1 style="margin:8px 0 4px; font-size:23px; font-weight:900;">مركز قيادة التفوق: <span style="color:#fbbf24;">${prof.name}</span></h1>
+              <div style="font-size:13px; color:#e2e8f0; font-weight:700;">${state.grades[prof.grade] || prof.grade} • ٨:٠٠ ص – ٨:٠٠ م • التوقيت: ${prof.wilayat || "مسقط (التوقيت القياسي)"}</div>
+              <div style="font-size:12px; color:#bae6fd; font-weight:800; margin-top:4px;">نسبة التقدم الإجمالية في الخطة: ${overallPct}% (${overallDone} من ${overallAll} مرحلة)</div>
+            </div>
+
+            ${nextExam ? `
+              <div class="countdown-box">
+                <div style="display:flex; justify-content:space-between; font-size:12px; font-weight:800; color:#fde68a;">
+                  <span>الامتحان القادم</span>
+                  <span>${nextExam.day} ${nextExam.date.split("-").reverse().join("/")}</span>
+                </div>
+                <div style="font-size:17px; font-weight:900; margin-top:2px;">${nextExam.subject}</div>
+                <div style="font-size:11.5px; color:#cbd5e1;">زمن الامتحان: ${nextExam.duration}</div>
+                <div id="live-cd" data-date="${nextExam.date}" class="cd-grid">
+                  <div class="cd-cell"><div class="cd-num cd-d">--</div><div class="cd-txt">يوم</div></div>
+                  <div class="cd-cell"><div class="cd-num cd-h">--</div><div class="cd-txt">ساعة</div></div>
+                  <div class="cd-cell"><div class="cd-num cd-m">--</div><div class="cd-txt">دقيقة</div></div>
+                  <div class="cd-cell"><div class="cd-num cd-s">--</div><div class="cd-txt">ثانية</div></div>
+                </div>
+                <div id="cd-dynamic-quote" class="cd-quote-bar">«${COUNTDOWN_QUOTES[cdQuoteIndex]}»</div>
+              </div>
+            ` : `
+              <div class="countdown-box" style="text-align:center;">
+                <div style="font-size:16px; font-weight:900; color:#fbbf24;">أتممت جميع امتحاناتك بنجاح!</div>
+                <div style="font-size:12px; color:#e2e8f0; margin-top:4px;">راجع جواز سفر التفوق في تبويب إنجازاتي</div>
+              </div>
+            `}
+          </div>
+
+          ${showMidBanner ? `
+            <div style="background:linear-gradient(120deg, #fffbeb, #fef3c7); border:2px solid var(--gold-bright); border-radius:16px; padding:14px 18px; margin-top:14px; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px;">
+              <div>
+                <div style="font-size:12px; font-weight:900; color:var(--gold-main);">🔥 دفعة حماس منتصف فترة الاختبارات (٢٤–٢٦ ديسمبر) – النصف الثاني الحاسم!</div>
+                <div style="font-size:15px; font-weight:900; color:var(--navy-deep); margin-top:2px;">«لقد قطعت شوطاً رائعاً يا ${prof.name}! النصف الثاني هو مرحلة الحصاد.. جدد طاقتك، ابتعد عن الملهيات، وانطلق نحو القمة بثقة!»</div>
+              </div>
+              <span class="tag-gold" style="font-size:12.5px; padding:6px 12px;">أنت قد التحدّي ★</span>
+            </div>
+          ` : ""}
+
+          ${overdue > 0 ? `
+            <div style="background:var(--gold-soft); border:1px solid #fcd34d; border-right:5px solid var(--gold-main); border-radius:14px; padding:12px 15px; margin-top:14px; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px;">
+              <div style="font-size:13px; font-weight:800; color:#78350f;">لديك ${overdue} مراحل لم تكتمل في أيام سابقة — «لا تدع يوماً يضيع»</div>
+              <button type="button" onclick="openRescueModal()" class="btn btn-gold">تشغيل المنقذ الذكي</button>
+            </div>
+          ` : ""}
+
+          <div class="split-grid">
+            <div class="card">
+              <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px; padding-bottom:12px; border-bottom:1px solid var(--border-subtle); margin-bottom:12px;">
+                <div style="display:flex; flex-wrap:wrap; align-items:center; gap:6px;">
+                  <button type="button" onclick="changeDay(-1)" class="btn btn-light">السابق</button>
+                  <input type="date" value="${selectedDate}" onchange="pickDate(this.value)" class="input-ctrl" style="width:auto; padding:6px 10px;" />
+                  <button type="button" onclick="changeDay(1)" class="btn btn-light">التالي</button>
+                </div>
+                <div style="display:flex; flex-wrap:wrap; gap:6px;">
+                  <button type="button" onclick="rebuildToday()" class="btn btn-light">إعادة توليد اليوم</button>
+                  <button type="button" onclick="printSingleDayA4('${selectedDate}')" class="btn btn-dark">طباعة اليوم (A4)</button>
+                </div>
+              </div>
+
+              <!-- شريط المزامنة السريعة مع تقويم الهاتف -->
+              <div style="background:var(--sky-soft); border:1px solid #bae6fd; border-radius:14px; padding:12px 14px; margin-bottom:12px; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px;">
+                <div>
+                  <div style="font-size:13px; font-weight:900; color:var(--navy-main);">إضافة الفترات ومواعيد الصلاة في تقويم الهاتف (+04:00)</div>
+                  <div style="font-size:11.5px; color:var(--ink-muted); font-weight:700;">يشمل مراحل المراجعة وساعة راحة/قيلولة الظهر ومواعيد الصلاة (الأذان + ٥ د لمدة ٣٠ د)</div>
+                </div>
+                <div style="display:flex; flex-wrap:wrap; gap:6px;">
+                  <button type="button" onclick="autoSyncCalendarAll()" class="btn btn-navy" style="font-size:12px;">⚡ الخطة الكاملة (.ics)</button>
+                  <button type="button" onclick="exportSingleDayICS('${selectedDate}')" class="btn btn-sky" style="font-size:12px;">تقويم اليوم (.ics)</button>
+                  <button type="button" onclick="openGoogleCal('${selectedDate}')" class="btn btn-light" style="font-size:12px;">Google Calendar</button>
+                  <button type="button" onclick="openCalendarGuide()" class="btn btn-light" style="font-size:12px;">دليل الهاتف</button>
+                </div>
+              </div>
+
+              <!-- نسبة الإنجاز اليومية -->
+              <div class="progress-wrap">
+                <div style="display:flex; justify-content:space-between; font-size:13px; font-weight:800;">
+                  <span>نسبة إنجاز مراحل اليوم — ${formatArabicDate(selectedDate)}</span>
+                  <span style="color:var(--sky-main); font-weight:900;">${stats.percent}% (${stats.done} من ${stats.total} مرحلة)</span>
+                </div>
+                <div class="progress-track"><div class="progress-fill" style="width:${stats.percent}%;"></div></div>
+              </div>
+
+              <!-- مواقيت الصلاة التلقائية -->
+              <div style="background:var(--emerald-soft); border:1px solid #a7f3d0; border-radius:14px; padding:12px 14px; margin-bottom:14px;">
+                <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px;">
+                  <span style="font-size:13px; font-weight:900; color:#065f46;">مواقيت الصلاة التلقائية – سلطنة عُمان</span>
+                  <div style="display:flex; gap:6px;">
+                    <select onchange="quickWilayatChange(this.value)" class="input-ctrl" style="width:auto; padding:5px 8px; font-size:12px;">
+                      ${Object.keys(WILAYATS).map(w => `<option value="${w}" ${w === (prof.wilayat || "مسقط (التوقيت القياسي)") ? "selected" : ""}>${w}</option>`).join("")}
+                    </select>
+                    <button type="button" onclick="detectOmanLocation()" class="btn btn-emerald" style="padding:5px 10px; font-size:11.5px;">كشف الموقع</button>
+                  </div>
+                </div>
+                <div style="font-size:11.5px; color:#047857; font-weight:800; margin-top:4px;">قاعدة الصلاة والراحة: تبدأ بعد الأذان بـ ٥ دقائق وتستمر لمدة ٣٠ دقيقة + ساعة كاملة لراحة وقيلولة الظهر</div>
+                <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(175px, 1fr)); gap:7px; margin-top:8px;">
+                  ${prayers.slots.map(sl => `
+                    <div style="background:#ffffff; border:1px solid #d1fae5; border-radius:10px; padding:7px 10px; font-size:12px;">
+                      <div style="font-weight:900; color:#065f46;">${sl.name.replace(" وراحة ٣٠ دقيقة", "")} (الأذان ${minsToArabic12(sl.adhan)})</div>
+                      <div style="color:var(--navy-main); font-weight:800;">الصلاة والراحة: ${minsToArabic12(sl.start)} – ${minsToArabic12(sl.end)}</div>
+                    </div>
+                  `).join("")}
+                </div>
+              </div>
+
+              <!-- إضافة فترة يدوية -->
+              <form onsubmit="addCustomBlock(event)" style="display:flex; flex-wrap:wrap; gap:8px; margin-bottom:14px;">
+                <input type="text" id="new-blk-title" required placeholder="أضف فترة مراجعة جديدة (مثال: فترة مراجعة إضافية)..." class="input-ctrl" style="flex:1; min-width:170px;" />
+                <select id="new-blk-subj" class="input-ctrl" style="width:auto;">
+                  ${exams.map(e => `<option value="${e.subject}">${e.subject}</option>`).join("")}
+                  <option value="مراجعة عامة">مراجعة عامة</option>
+                </select>
+                <button type="submit" class="btn btn-sky">+ إضافة فترة</button>
+              </form>
+
+              <!-- الفترات مقسمة إلى مراحل وفترات مراجعة -->
+              <div>
+                ${blocks.map(blk => renderBlockHTML(selectedDate, blk)).join("")}
+              </div>
+
+              ${stats.total > 0 && stats.percent === 100 ? `
+                <div style="background:var(--gold-soft); border:2px solid var(--gold-bright); border-radius:14px; padding:13px; margin-top:12px; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px;">
+                  <div>
+                    <div style="font-size:14.5px; font-weight:900; color:var(--navy-deep);">شهادة إنجاز يومية معتمدة!</div>
+                    <div style="font-size:12px; color:var(--ink-muted);">أتممت جميع مراحل اليوم بنسبة ١٠٠٪.</div>
+                  </div>
+                  <button type="button" onclick="printCertA4('${selectedDate}')" class="btn btn-dark">طباعة الشهادة (A4)</button>
+                </div>
+              ` : ""}
+            </div>
+
+            <!-- العمود الجانبي -->
+            <div class="stack">
+              <!-- وضع التركيز الذهبي -->
+              <div class="card" style="background:linear-gradient(135deg, var(--navy-deep), var(--sky-main)); color:#ffffff; text-align:center;">
+                <div style="font-size:12.5px; font-weight:800; color:#fde68a;">وضع التركيز الذهبي</div>
+                <div id="focus-clock" style="font-size:38px; font-weight:900; font-family:monospace; color:#fbbf24; margin:8px 0;">${fm}:${fs}</div>
+                <div style="display:flex; justify-content:center; gap:6px; margin-bottom:10px;">
+                  <button type="button" onclick="setFocusMins(25)" class="btn btn-light" style="padding:5px 10px;">٢٥ د</button>
+                  <button type="button" onclick="setFocusMins(40)" class="btn btn-gold" style="padding:5px 10px;">٤٠ د</button>
+                  <button type="button" onclick="setFocusMins(10)" class="btn btn-sky" style="padding:5px 10px;">راحة ١٠ د</button>
+                </div>
+                <div style="display:flex; gap:8px;">
+                  <button type="button" onclick="toggleFocus()" class="btn btn-gold" style="flex:1;">${focusRunning ? "إيقاف مؤقت" : "ابدأ المذاكرة"}</button>
+                  <button type="button" onclick="finishFocus()" class="btn btn-emerald">أنجزت (+٢٠)</button>
+                </div>
+              </div>
+
+              <!-- بطاقة التذكير بالنوم المبكر وتجنب الملهيات -->
+              <div class="card" style="background:var(--gold-soft); border-color:#fde68a;">
+                <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:6px;">
+                  <h3 style="margin:0; font-size:15px; font-weight:900; color:var(--navy-deep);">تذكير الانضباط والنوم المبكر</h3>
+                  <span class="tag-gold">نومك: ${minsToArabic12(timeToMins(prof.sleepTime || "21:30"))}</span>
+                </div>
+                <ul style="margin:0; padding-right:18px; font-size:12.5px; font-weight:700; color:var(--ink-dark);">
+                  <li>أغلق الهاتف والألعاب ووسائل التواصل أثناء فترات المذاكرة.</li>
+                  <li>ابتعد عن الشاشات قبل ٨:٠٠ م وعند اقتراب موعد النوم لترسيخ المعلومات.</li>
+                  <li>النوم المبكر يمنح عقلك صفاءً وتركيزاً عالياً في قاعة الامتحان.</li>
+                </ul>
+              </div>
+
+              <!-- روابط مرجعية للكتب الدراسية العمانية لمن أراد الرجوع لكتابه -->
+              <div class="card" style="background:var(--sky-soft); border-color:#bae6fd;">
+                <div style="font-size:13px; font-weight:900; color:var(--navy-main); margin-bottom:4px;">روابط مرجعية للكتب المدرسية (سلطنة عُمان)</div>
+                <div style="font-size:11.5px; color:var(--ink-muted); font-weight:700; margin-bottom:8px;">للرجوع السريع إلى كتابك المدرسي أثناء تنفيذ مراحل المراجعة:</div>
+                <div style="display:flex; flex-wrap:wrap; gap:6px;">
+                  <a href="https://ict.moe.gov.om/book/" target="_blank" rel="noopener noreferrer" class="btn btn-sky" style="font-size:11.5px; padding:6px 10px;">بوابة الكتب الرقمية (ict.moe.gov.om/book)</a>
+                  <a href="https://home.moe.gov.om/ar/manaheg" target="_blank" rel="noopener noreferrer" class="btn btn-light" style="font-size:11.5px; padding:6px 10px;">مكتبة المناهج</a>
+                </div>
+              </div>
+
+              <!-- جدول الامتحانات الرسمي -->
+              <div class="card">
+                <div style="display:flex; justify-content:space-between; align-items:center; padding-bottom:10px; border-bottom:1px solid var(--border-subtle); margin-bottom:10px;">
+                  <h3 style="margin:0; font-size:16px; font-weight:900;">جدول اختبارات ديسمبر ٢٠٢٦</h3>
+                  <span style="background:var(--navy-deep); color:#fde68a; font-size:12px; font-weight:800; padding:3px 9px; border-radius:8px;">${exams.length} مواد</span>
+                </div>
+                <div style="display:flex; flex-direction:column; gap:8px; max-height:420px; overflow-y:auto;">
+                  ${exams.map(ex => {
+                    const done = state.completedExams.includes(ex.id);
+                    const isNext = nextExam && nextExam.id === ex.id;
+                    return `
+                      <div style="padding:10px 12px; border-radius:12px; border:1px solid ${done ? "#86efac" : isNext ? "#0284c7" : "#e2e8f0"}; background:${done ? "#ecfdf5" : isNext ? "#f0f9ff" : "#f8fafc"}; display:flex; align-items:center; justify-content:space-between; gap:8px;">
+                        <div>
+                          <div style="font-size:13.5px; font-weight:900; ${done ? "text-decoration:line-through; color:#64748b;" : ""}">${ex.subject}</div>
+                          <div style="font-size:11.5px; color:var(--ink-muted); font-weight:700;">${ex.day} ${ex.date.split("-").reverse().join("/")} • ${ex.duration}</div>
+                        </div>
+                        <button type="button" onclick="toggleExamDone('${ex.id}')" class="btn ${done ? "btn-emerald" : "btn-light"}" style="padding:6px 10px; font-size:11.5px;">${done ? "✓ تم الإنجاز" : "أنهيت الامتحان"}</button>
+                      </div>
+                    `;
+                  }).join("")}
+                </div>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      function renderBlockHTML(dateISO, blk) {
+        if (blk.isRest) {
+          return `
+            <div class="period-card ${blk.isPrayer ? "is-prayer" : "is-rest"}">
+              <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px;">
+                <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px;">
+                  <span class="time-pill" style="background:${blk.isPrayer ? "#d1fae5" : "#e2e8f0"}; border-color:${blk.isPrayer ? "#6ee7b7" : "#cbd5e1"}; color:${blk.isPrayer ? "#065f46" : "#334155"};">${blk.timeStart} – ${blk.timeEnd}</span>
+                  <span class="tag-gold">${blk.duration} دقيقة</span>
+                  <strong style="font-size:14px;">${blk.title}</strong>
+                </div>
+              </div>
+            </div>
+          `;
+        }
+
+        const stages = getStages(blk);
+        const doneCnt = stages.filter(s => s.done).length;
+        const allDone = stages.length > 0 && doneCnt === stages.length;
+
+        return `
+          <div class="period-card ${allDone ? "is-done" : ""}">
+            <div class="period-head">
+              <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px;">
+                <span class="time-pill">من ${blk.timeStart} إلى ${blk.timeEnd}</span>
+                <span class="tag-subj">${blk.subject}</span>
+                <span class="tag-gold">${doneCnt} / ${stages.length} مراحل</span>
+              </div>
+              <div style="display:flex; align-items:center; gap:6px;">
+                <button type="button" onclick="toggleAllStages('${dateISO}', '${blk.id}')" class="btn ${allDone ? "btn-emerald" : "btn-light"}" style="padding:5px 10px; font-size:11.5px;">
+                  ${allDone ? "✓ اكتملت الفترة" : "إتمام جميع مراحل الفترة"}
+                </button>
+                <button type="button" onclick="removeBlock('${dateISO}', '${blk.id}')" title="حذف الفترة" style="background:none; border:none; color:#94a3b8; font-size:18px; font-weight:900;">×</button>
+              </div>
+            </div>
+
+            <div style="font-size:14.5px; font-weight:900; margin-bottom:9px; color:var(--navy-deep);">${blk.title}</div>
+
+            <div>
+              ${stages.map(st => `
+                <div class="stage-row ${st.done ? "checked-row" : ""}">
+                  <button type="button" onclick="toggleSingleStage('${dateISO}', '${blk.id}', '${st.sid}')" class="chk-box ${st.done ? "on" : ""}" aria-label="تأشير المرحلة">${st.done ? "✓" : ""}</button>
+                  <div class="stage-txt">${st.text}</div>
+                  <button type="button" onclick="openEditStageModal('${dateISO}', '${blk.id}', '${st.sid}')" title="تعديل اسم المرحلة" style="background:#e2e8f0; border:none; border-radius:7px; padding:3px 8px; font-size:11px; font-weight:800;">تعديل</button>
+                  <button type="button" onclick="removeStage('${dateISO}', '${blk.id}', '${st.sid}')" title="حذف المرحلة" style="background:none; border:none; color:#94a3b8; font-size:16px; font-weight:900;">×</button>
+                </div>
+              `).join("")}
+            </div>
+
+            <form onsubmit="addCustomStage(event, '${dateISO}', '${blk.id}')" style="display:flex; gap:6px; margin-top:8px;">
+              <input type="text" id="inp-sp-${blk.id}" placeholder="+ أضف مرحلة أو فترة مراجعة جديدة بسطر واحد..." class="input-ctrl" style="padding:6px 10px; font-size:12.5px;" />
+              <button type="submit" class="btn btn-light" style="padding:6px 11px; font-size:12px; white-space:nowrap;">إضافة مرحلة</button>
+            </form>
+          </div>
+        `;
+      }
+
+      /* تبويب مواقيت الصلاة والتقويم */
+      function renderPrayerAndCalTab(root) {
+        const prof = state.profile;
+        const prayers = getPrayers(selectedDate, prof.wilayat || "مسقط (التوقيت القياسي)", prof.adhanOffset || 0);
+
+        root.innerHTML = `
+          <div class="stack">
+            <div class="hero-banner" style="padding:18px 20px;">
+              <div>
+                <h2 style="margin:0; font-size:20px; font-weight:900; color:#fbbf24;">مواقيت الصلاة في سلطنة عُمان والمزامنة مع تقويم الهاتف</h2>
+                <p style="margin:4px 0 0; font-size:12.5px; color:#e2e8f0;">قاعدة الصلاة والراحة: تبدأ بعد الأذان بـ ٥ دقائق وتستمر لمدة ٣٠ دقيقة + ساعة كاملة لراحة وقيلولة الظهر</p>
+              </div>
+              <div style="display:flex; flex-wrap:wrap; gap:8px;">
+                <button type="button" onclick="autoSyncCalendarAll()" class="btn btn-gold">⚡ تنزيل الخطة الكاملة للتقويم (.ics)</button>
+                <button type="button" onclick="openCalendarGuide()" class="btn btn-light">دليل الإضافة للهاتف</button>
+              </div>
+            </div>
+
+            <div class="split-grid" style="margin-top:0;">
+              <div class="card stack">
+                <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px;">
+                  <h3 style="margin:0; font-size:16px; font-weight:900; color:var(--navy-deep);">تحديد الولاية / المحافظة (سلطنة عُمان)</h3>
+                  <button type="button" onclick="detectOmanLocation()" class="btn btn-emerald" style="font-size:12px;">تحديد موقعي تلقائياً</button>
+                </div>
+                <div class="grid-2">
+                  <div>
+                    <label class="form-lbl">الولاية / المحافظة:</label>
+                    <select onchange="quickWilayatChange(this.value)" class="input-ctrl">
+                      ${Object.keys(WILAYATS).map(w => `<option value="${w}" ${w === (prof.wilayat || "مسقط (التوقيت القياسي)") ? "selected" : ""}>${w}</option>`).join("")}
+                    </select>
+                  </div>
+                  <div>
+                    <label class="form-lbl">التاريخ المعروض:</label>
+                    <input type="date" value="${selectedDate}" onchange="pickDate(this.value)" class="input-ctrl" />
+                  </div>
+                </div>
+
+                <table class="clean-table">
+                  <thead>
+                    <tr>
+                      <th>الصلاة</th>
+                      <th>وقت الأذان</th>
+                      <th>بداية الصلاة والراحة (+٥ د)</th>
+                      <th>نهاية الصلاة والراحة (٣٠ د)</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    ${prayers.slots.map(sl => `
+                      <tr>
+                        <td style="font-weight:900; color:var(--navy-deep);">${sl.name.replace(" وراحة ٣٠ دقيقة", "")}</td>
+                        <td style="font-weight:800;">${minsToArabic12(sl.adhan)}</td>
+                        <td style="font-weight:800; color:var(--emerald-main);">${minsToArabic12(sl.start)}</td>
+                        <td style="font-weight:800; color:var(--sky-main);">${minsToArabic12(sl.end)}</td>
+                      </tr>
+                    `).join("")}
+                  </tbody>
+                </table>
+              </div>
+
+              <div class="card stack">
+                <h3 style="margin:0; font-size:16px; font-weight:900; color:var(--navy-deep);">خيارات المزامنة مع التقويم (+04:00)</h3>
+                <p style="margin:0; font-size:13px; color:var(--ink-muted); font-weight:700;">تتضمن ملفات التقويم (.ics) جميع فترات المذاكرة ومراحل المراجعة وساعة راحة/قيلولة الظهر ومواقيت الصلاة وجدول الامتحانات مع تنبيهات مسبقة.</p>
+                <div style="display:flex; flex-direction:column; gap:8px;">
+                  <button type="button" onclick="autoSyncCalendarAll()" class="btn btn-navy" style="padding:11px;">١. تصدير الخطة الشاملة (جميع أيام الاستعداد والامتحانات .ics)</button>
+                  <button type="button" onclick="exportSingleDayICS('${selectedDate}')" class="btn btn-sky" style="padding:11px;">٢. تصدير جدول اليوم المحدد فقط (${selectedDate} .ics)</button>
+                  <button type="button" onclick="openGoogleCal('${selectedDate}')" class="btn btn-light" style="padding:11px;">٣. إضافة سريعة إلى تقويم جوجل (Google Calendar)</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      /* تبويب بطاقة التحفيز وجداول الأيام والطباعة A4 */
+      function renderAllPlans(root) {
+        const exams = getStudentExams();
+        const prep = getPreparationDates(exams);
+        const firstD = exams[0] ? exams[0].date : "2026-12-20";
+        const lastD = exams[exams.length - 1] ? exams[exams.length - 1].date : "2026-12-27";
+        const examDates = [];
+        let cur = firstD;
+        let g = 0;
+        while (cur <= lastD && g < 40) {
+          examDates.push(cur);
+          cur = addDaysISO(cur, 1);
+          g++;
+        }
+        const allDates = [...prep, ...examDates];
+
+        root.innerHTML = `
+          <div class="stack">
+            <!-- بطاقة تحفيزية لمنتصف فترة الاختبارات (٢٤–٢٦ ديسمبر) -->
+            <div style="background:linear-gradient(125deg, #fffbeb 0%, #fef3c7 100%); border:2px solid var(--gold-bright); border-radius:18px; padding:16px 20px; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px;">
+              <div>
+                <div style="font-size:12.5px; font-weight:900; color:var(--gold-main);">★ بطاقة تحفيز منتصف فترة الاختبارات (٢٤ – ٢٦ ديسمبر ٢٠٢٦) ★</div>
+                <div style="font-size:16px; font-weight:900; color:var(--navy-deep); margin-top:3px;">«أنت في منتصف الطريق نحو القمة يا ${state.profile.name}! اجعل عطلة نهاية الأسبوع (٢٥–٢٦ ديسمبر) نقطة انطلاق قوية لختام الاختبارات بأعلى الدرجات.»</div>
+              </div>
+              <button type="button" onclick="printAllDaysCompactA4()" class="btn btn-dark">طباعة الخطة الكاملة (A4)</button>
+            </div>
+
+            <div class="card" style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px;">
+              <div>
+                <h2 style="margin:0; font-size:19px; font-weight:900; color:var(--navy-deep);">جداول الأيام المستقلة والطباعة الفنية (A4)</h2>
+                <p style="margin:3px 0 0; font-size:12.5px; color:var(--ink-muted);">إخراج طباعي فاخر بحجم A4 مزين بإطارات هندسية ونجوم SVG وملصقات تحفيزية خالٍ تماماً من أي مسميات مدارس أو إدارات</p>
+              </div>
+              <div style="display:flex; flex-wrap:wrap; gap:8px;">
+                <button type="button" onclick="printSingleDayA4('${selectedDate}')" class="btn btn-sky">طباعة اليوم المحدد (A4)</button>
+                <button type="button" onclick="printAllDaysCompactA4()" class="btn btn-navy">طباعة جميع الأيام (A4)</button>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="days-grid-2">
+                ${allDates.map(d => {
+                  const list = buildDayPlan(d, false);
+                  const dayEx = exams.filter(e => e.date === d);
+                  const isEx = dayEx.length > 0;
+                  return `
+                    <div class="day-box">
+                      <div class="day-box-head" style="${isEx ? "background:var(--sky-main);" : ""}">
+                        <span>${getArabicDay(d)} (${d.split("-").reverse().join("/")})</span>
+                        <span>${isEx ? `امتحان: ${dayEx.map(e => e.subject).join(" / ")}` : "يوم استعداد"}</span>
+                      </div>
+                      <div style="padding:7px;">
+                        <table class="clean-table">
+                          <thead>
+                            <tr>
+                              <th style="width:27%;">الوقت</th>
+                              <th style="width:22%;">المادة</th>
+                              <th>الفترة ومراحل المراجعة</th>
+                            </tr>
+                          </thead>
+                          <tbody>
+                            ${list.map(b => {
+                              const sps = b.isRest ? [] : getStages(b);
+                              return `
+                                <tr style="${b.isRest ? "background:#f8fafc; color:#475569;" : ""}">
+                                  <td style="font-weight:800; white-space:nowrap;">${b.timeStart} – ${b.timeEnd}</td>
+                                  <td style="font-weight:900; color:${b.isRest ? "#475569" : "var(--navy-main)"};">${b.subject}</td>
+                                  <td>
+                                    <div style="font-weight:800;">${b.title}</div>
+                                    ${sps.length ? `<div style="font-size:11px; color:var(--ink-muted); margin-top:2px;">• ${sps.map(s => s.text).join("<br>• ")}</div>` : ""}
+                                  </td>
+                                </tr>
+                              `;
+                            }).join("")}
+                          </tbody>
+                        </table>
+                      </div>
+                    </div>
+                  `;
+                }).join("")}
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      /* تبويب الأدعية والتحفيز */
+      function renderDuaa(root) {
+        root.innerHTML = `
+          <div class="stack">
+            <div class="hero-banner" style="padding:18px 20px;">
+              <div>
+                <h2 style="margin:0; font-size:20px; font-weight:900; color:#fbbf24;">ركن أدعية المذاكرة والاختبار والتحفيز</h2>
+                <p style="margin:3px 0 0; font-size:12.5px; color:#e2e8f0;">أدعية صحيحة موثقة المصادر مع التمييز الدقيق بين الأدعية القرآنية والأحاديث النبوية</p>
+              </div>
+              <button type="button" onclick="reopenWelcomeCard()" class="btn btn-gold">إظهار بطاقة الترحيب</button>
+            </div>
+
+            <div class="split-grid" style="margin-top:0;">
+              <div class="card">
+                <h3 style="margin:0 0 10px; font-size:16px; font-weight:900; color:var(--sky-main);">أدعية من القرآن الكريم</h3>
+                <div class="stack" style="gap:10px;">
+                  ${QURAN_DUAAS.map(item => `
+                    <div style="background:var(--sky-soft); border:1px solid #bae6fd; border-radius:12px; padding:12px;">
+                      <div style="font-size:15px; font-weight:900;">${item.text}</div>
+                      <div style="font-size:11.5px; font-weight:700; color:var(--sky-main); margin-top:3px;">${item.source}</div>
+                    </div>
+                  `).join("")}
+                </div>
+              </div>
+
+              <div class="card">
+                <h3 style="margin:0 0 10px; font-size:16px; font-weight:900; color:var(--navy-deep);">أدعية نبوية صحيحة</h3>
+                <div class="stack" style="gap:10px;">
+                  ${HADITH_DUAAS.map(item => `
+                    <div style="background:var(--emerald-soft); border:1px solid #a7f3d0; border-radius:12px; padding:12px;">
+                      <div style="font-size:15px; font-weight:900;">${item.text}</div>
+                      <div style="font-size:11.5px; font-weight:700; color:#047857; margin-top:3px;">${item.source}</div>
+                    </div>
+                  `).join("")}
+                </div>
+              </div>
+            </div>
+
+            <div class="card">
+              <h3 style="margin:0 0 10px; font-size:16px; font-weight:900;">عبارات تحفيزية</h3>
+              <div class="grid-2">
+                ${QUOTES.map(q => `<div style="background:var(--gold-soft); border:1px solid #fde68a; border-radius:12px; padding:11px 14px; font-weight:800;">«${q}»</div>`).join("")}
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      /* تبويب إنجازاتي */
+      function renderAchievements(root) {
+        const exams = getStudentExams();
+        const doneStages = countCompletedStages();
+        const allStages = countAllStages();
+        const doneDays = countCompletedDays();
+        const pct = allStages ? Math.round((doneStages / allStages) * 100) : 0;
+
+        root.innerHTML = `
+          <div class="stack">
+            <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(170px, 1fr)); gap:12px;">
+              <div class="card" style="text-align:center;"><div style="font-size:22px; font-weight:900;">${doneDays}</div><div style="font-size:12px; color:var(--ink-muted); font-weight:800;">الأيام المكتملة ١٠٠٪</div></div>
+              <div class="card" style="text-align:center;"><div style="font-size:22px; font-weight:900; color:var(--sky-main);">${doneStages} / ${allStages}</div><div style="font-size:12px; color:var(--ink-muted); font-weight:800;">مراحل المراجعة المنجزة</div></div>
+              <div class="card" style="text-align:center;"><div style="font-size:22px; font-weight:900; color:var(--emerald-main);">${pct}%</div><div style="font-size:12px; color:var(--ink-muted); font-weight:800;">نسبة التقدم الإجمالية</div></div>
+              <div class="card" style="text-align:center;"><div style="font-size:22px; font-weight:900; color:var(--gold-main);">${state.points}</div><div style="font-size:12px; color:var(--ink-muted); font-weight:800;">رصيد الإنجاز</div></div>
+            </div>
+
+            <div class="card" style="background:var(--navy-deep); color:#ffffff;">
+              <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px; margin-bottom:12px;">
+                <div>
+                  <h3 style="margin:0; font-size:17px; font-weight:900; color:#fbbf24;">جواز سفر التفوق وخريطة الرحلة</h3>
+                  <div style="font-size:12.5px; color:#e2e8f0;">الطالب: ${state.profile.name} • ${state.grades[state.profile.grade] || state.profile.grade}</div>
+                </div>
+                <span style="background:#fbbf24; color:var(--navy-deep); font-size:12px; font-weight:900; padding:4px 12px; border-radius:999px;">الأختام: ${state.completedExams.length} / ${exams.length}</span>
+              </div>
+              <div style="display:grid; grid-template-columns:repeat(auto-fill, minmax(175px, 1fr)); gap:10px;">
+                ${exams.map((ex, idx) => {
+                  const ok = state.completedExams.includes(ex.id);
+                  return `
+                    <div style="padding:11px; border-radius:13px; border:1px solid ${ok ? "#34d399" : "rgba(255,255,255,0.2)"}; background:${ok ? "rgba(5,150,105,0.35)" : "rgba(255,255,255,0.06)"}; text-align:center;">
+                      <div style="font-size:11px; color:#fde68a; font-weight:800;">محطة ${idx + 1}</div>
+                      <div style="font-size:13.5px; font-weight:900; margin:2px 0;">${ex.subject}</div>
+                      <div style="font-size:11.5px; font-weight:800; color:${ok ? "#86efac" : "#cbd5e1"};">${ok ? "✓ مختوم ومكتمل" : ex.date.split("-").reverse().join("/")}</div>
+                    </div>
+                  `;
+                }).join("")}
+              </div>
+            </div>
+
+            <div class="split-grid" style="margin-top:0;">
+              <div class="card">
+                <h3 style="margin:0 0 10px; font-size:16px; font-weight:900;">أوسمة الإنجاز</h3>
+                <div style="display:grid; grid-template-columns:repeat(auto-fill, minmax(140px, 1fr)); gap:8px;">
+                  ${ACHIEVEMENT_BADGES.map(b => {
+                    const earned = b.check(state);
+                    return `
+                      <div style="padding:10px; border-radius:12px; border:1px solid ${earned ? "#fcd34d" : "#e2e8f0"}; background:${earned ? "var(--gold-soft)" : "#f8fafc"}; opacity:${earned ? "1" : "0.6"}; text-align:center;">
+                        <div style="font-size:18px;">${earned ? "🏅" : "🔒"}</div>
+                        <div style="font-size:12.5px; font-weight:900;">${b.title}</div>
+                        <div style="font-size:11px; color:var(--ink-muted);">${b.desc}</div>
+                      </div>
+                    `;
+                  }).join("")}
+                </div>
+              </div>
+
+              <div class="card">
+                <h3 style="margin:0 0 10px; font-size:16px; font-weight:900;">سجل الشهادات اليومية</h3>
+                ${state.certificates.length ? `
+                  <div class="stack" style="gap:8px;">
+                    ${state.certificates.map(c => `
+                      <div style="padding:10px 12px; border-radius:12px; border:1px solid #fcd34d; background:var(--gold-soft); display:flex; align-items:center; justify-content:space-between; gap:8px;">
+                        <div>
+                          <div style="font-size:13px; font-weight:900;">${formatArabicDate(c.date)}</div>
+                          <div style="font-size:11.5px; color:var(--ink-muted); font-weight:700;">${c.badge} • ${c.pointsCount} مراحل</div>
+                        </div>
+                        <button type="button" onclick="printCertA4('${c.date}')" class="btn btn-dark" style="padding:6px 11px; font-size:12px;">طباعة A4</button>
+                      </div>
+                    `).join("")}
+                  </div>
+                ` : `<div style="font-size:13px; color:var(--ink-muted);">أكمل ١٠٠٪ من مراحل أي يوم وستظهر شهادتك اليومية هنا تلقائياً.</div>`}
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      /* تبويب إدارة المواد والمراحل */
+      function renderSettings(root) {
+        if (!state.grades[selectedManageGrade]) selectedManageGrade = Object.keys(state.grades)[0] || "5";
+        const schedKey = selectedManageGrade === "11" ? "11_MASTER" : selectedManageGrade;
+        const rows = state.schedules[schedKey] || [];
+        if (!state.stagesBank[selectedManageGrade]) state.stagesBank[selectedManageGrade] = {};
+        const bankForGrade = state.stagesBank[selectedManageGrade];
+        rows.forEach(r => {
+          if (!bankForGrade[r.subject]) bankForGrade[r.subject] = buildDefaultStagesForSubject(r.subject);
+        });
+        const subjectNames = Object.keys(bankForGrade);
+        const firstSubj = subjectNames[0] || "الرياضيات";
+        const activeSubj = (state._editSubj && bankForGrade[state._editSubj]) ? state._editSubj : firstSubj;
+        const activeStages = bankForGrade[activeSubj] || [];
+
+        root.innerHTML = `
+          <div class="stack">
+            <div class="card" style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px;">
+              <div>
+                <h2 style="margin:0; font-size:18px; font-weight:900;">ملف الطالب والنسخ الاحتياطي</h2>
+                <div style="font-size:13px; color:var(--ink-muted); font-weight:700;">الطالب: <strong>${state.profile.name}</strong> • ${state.grades[state.profile.grade] || state.profile.grade}</div>
+              </div>
+              <div style="display:flex; flex-wrap:wrap; gap:8px;">
+                <button type="button" onclick="openProfileModal(true)" class="btn btn-dark">تعديل بياناتي وأوقاتي</button>
+                <button type="button" onclick="exportBackup()" class="btn btn-emerald">تصدير نسخة (JSON)</button>
+                <label class="btn btn-sky">
+                  استيراد نسخة (JSON)
+                  <input type="file" accept=".json" onchange="importBackup(event)" style="display:none;" />
+                </label>
+              </div>
+            </div>
+
+            <!-- لوحة التحكم في التنبيهات الذكية والنوم المبكر والملهيات -->
+            <div class="card" style="background:var(--sky-soft); border-color:#bae6fd;">
+              <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px; margin-bottom:10px;">
+                <h3 style="margin:0; font-size:16px; font-weight:900; color:var(--navy-deep);">إعدادات التنبيهات الذكية والنوم المبكر وترك الملهيات</h3>
+                <button type="button" onclick="testSmartNotification()" class="btn btn-sky" style="font-size:12px;">تجربة إشعار فوري</button>
+              </div>
+              <div class="grid-2" style="gap:10px;">
+                <label style="display:flex; align-items:center; gap:8px; background:#ffffff; border:1px solid #cbd5e1; border-radius:11px; padding:10px 12px; font-weight:800;">
+                  <input type="checkbox" ${state.sleepAlertEnabled ? "checked" : ""} onchange="toggleSubAlert('sleepAlertEnabled', this.checked)" />
+                  <span>التذكير بالنوم المبكر (قبل وقت النوم بـ ٣٠ دقيقة وعند حلوله)</span>
+                </label>
+                <label style="display:flex; align-items:center; gap:8px; background:#ffffff; border:1px solid #cbd5e1; border-radius:11px; padding:10px 12px; font-weight:800;">
+                  <input type="checkbox" ${state.distractionAlertEnabled ? "checked" : ""} onchange="toggleSubAlert('distractionAlertEnabled', this.checked)" />
+                  <span>التذكير بترك الأجهزة والملهيات أثناء المذاكرة وعند اقتراب ٨:٠٠ م</span>
+                </label>
+              </div>
+            </div>
+
+            <div class="split-grid" style="margin-top:0;">
+              <div class="card stack">
+                <div>
+                  <h3 style="margin:0 0 8px; font-size:16px; font-weight:900;">إضافة صف أو مرحلة دراسية جديدة</h3>
+                  <form onsubmit="createNewStage(event)" style="display:flex; flex-direction:column; gap:8px;">
+                    <input type="text" id="new-stage-name" required placeholder="مثال: الصف الثاني عشر - الفصل الأول" class="input-ctrl" />
+                    <button type="submit" class="btn btn-navy">+ إنشاء الصف</button>
+                  </form>
+                </div>
+
+                <div style="border-top:1px solid var(--border-subtle); padding-top:10px;">
+                  <div style="font-size:12.5px; font-weight:800; margin-bottom:6px;">اختر صفاً لتعديل مواده ومراحل المراجعة:</div>
+                  <div style="display:flex; flex-direction:column; gap:6px;">
+                    ${Object.keys(state.grades).map(k => `
+                      <button type="button" onclick="selectManageStage('${k}')" class="btn ${selectedManageGrade === k ? "btn-sky" : "btn-light"}" style="justify-content:space-between;">
+                        <span>${state.grades[k]}</span>
+                        ${state.profile.grade === k ? `<span style="background:#fbbf24; color:#0b1f3a; padding:1px 8px; border-radius:999px; font-size:11px;">نشط</span>` : ""}
+                      </button>
+                    `).join("")}
+                  </div>
+                </div>
+
+                <button type="button" onclick="restoreDefaultExams()" class="btn btn-light">استعادة الجداول والمراحل الافتراضية</button>
+              </div>
+
+              <div class="card stack">
+                <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px; padding-bottom:10px; border-bottom:1px solid var(--border-subtle);">
+                  <h3 style="margin:0; font-size:16px; font-weight:900;">مواد وجدول امتحانات: ${state.grades[selectedManageGrade]}</h3>
+                  <button type="button" onclick="activateStageForUser('${selectedManageGrade}')" class="btn btn-emerald">تفعيل هذا الصف لحسابي</button>
+                </div>
+
+                <form onsubmit="addExamRow(event)" class="grid-2" style="background:#f8fafc; padding:12px; border-radius:12px; border:1px solid var(--border-subtle);">
+                  <input type="text" id="ex-new-subj" required placeholder="اسم المادة (مثال: اللغة العربية (لغتي الجميلة))" class="input-ctrl" />
+                  <input type="date" id="ex-new-date" required value="2026-12-20" class="input-ctrl" />
+                  <input type="text" id="ex-new-dur" required value="ساعتان" placeholder="مدة الامتحان" class="input-ctrl" />
+                  <button type="submit" class="btn btn-sky">إضافة مادة للجدول</button>
+                </form>
+
+                <div style="display:flex; flex-direction:column; gap:7px; max-height:240px; overflow-y:auto;">
+                  ${rows.map(ex => `
+                    <div style="padding:9px 11px; border-radius:10px; border:1px solid var(--border-subtle); background:#f8fafc; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px;">
+                      <div style="display:flex; flex-wrap:wrap; gap:6px; align-items:center;">
+                        <input type="text" value="${ex.subject}" onchange="updateExamRow('${schedKey}', '${ex.id}', 'subject', this.value)" class="input-ctrl" style="width:auto; padding:5px 8px;" />
+                        <input type="date" value="${ex.date}" onchange="updateExamRow('${schedKey}', '${ex.id}', 'date', this.value)" class="input-ctrl" style="width:auto; padding:5px 8px;" />
+                        <input type="text" value="${ex.duration}" onchange="updateExamRow('${schedKey}', '${ex.id}', 'duration', this.value)" class="input-ctrl" style="width:110px; padding:5px 8px;" />
+                      </div>
+                      <button type="button" onclick="deleteExamRow('${schedKey}', '${ex.id}')" style="background:none; border:none; color:#dc2626; font-weight:900;">حذف</button>
+                    </div>
+                  `).join("")}
+                </div>
+
+                <!-- إدارة وتعديل وحذف مراحل وفترات المراجعة لكل مادة -->
+                <div style="border-top:1px solid var(--border-subtle); padding-top:12px;">
+                  <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px; margin-bottom:6px;">
+                    <h4 style="margin:0; font-size:14.5px; font-weight:900; color:var(--navy-deep);">مراحل وفترات المراجعة لكل مادة (${state.grades[selectedManageGrade]})</h4>
+                    <select onchange="selectEditSubject(this.value)" class="input-ctrl" style="width:auto; padding:5px 10px; font-size:12.5px;">
+                      ${subjectNames.map(sn => `<option value="${sn}" ${sn === activeSubj ? "selected" : ""}>${sn}</option>`).join("")}
+                    </select>
+                  </div>
+                  <div style="font-size:11.5px; color:var(--ink-muted); font-weight:700; margin-bottom:8px;">
+                    عدّل أسماء المراحل أو أضف مراحل جديدة، ويمكنك الرجوع لكتابك في <a href="https://ict.moe.gov.om/book/" target="_blank" rel="noopener noreferrer" style="color:var(--sky-main); font-weight:800;">ict.moe.gov.om/book</a>.
+                  </div>
+
+                  <form onsubmit="addStageToSubject(event, '${selectedManageGrade}', '${activeSubj}')" style="display:flex; gap:6px; margin-bottom:8px;">
+                    <input type="text" id="new-stage-item-txt" required placeholder="أضف مرحلة مراجعة جديدة بسطر واحد..." class="input-ctrl" style="padding:6px 10px; font-size:12.5px;" />
+                    <button type="submit" class="btn btn-navy" style="padding:6px 12px; font-size:12px; white-space:nowrap;">+ إضافة مرحلة</button>
+                  </form>
+
+                  <div style="display:flex; flex-direction:column; gap:6px; max-height:200px; overflow-y:auto; margin-bottom:10px;">
+                    ${activeStages.map((stTxt, idx) => `
+                      <div style="display:flex; gap:6px; align-items:center; background:#f8fafc; padding:6px 8px; border-radius:9px; border:1px solid #e2e8f0;">
+                        <input type="text" value="${stTxt}" onchange="updateStageInSubject('${selectedManageGrade}', '${activeSubj}', ${idx}, this.value)" class="input-ctrl" style="padding:5px 8px; font-size:12.5px;" />
+                        <button type="button" onclick="deleteStageInSubject('${selectedManageGrade}', '${activeSubj}', ${idx})" style="background:none; border:none; color:#dc2626; font-weight:900;">حذف</button>
+                      </div>
+                    `).join("")}
+                  </div>
+
+                  <!-- لصق قائمة مراحل دفعة واحدة -->
+                  <div style="background:#f8fafc; border:1px solid #cbd5e1; border-radius:11px; padding:10px;">
+                    <label class="form-lbl">لصق قائمة مراحل أو فترات دفعة واحدة (سطر لكل مرحلة):</label>
+                    <textarea id="bulk-stages-txt" rows="3" placeholder="مثال:&#10;المرحلة الأولى: تأسيس وفهم المفاهيم&#10;المرحلة الثانية: استكمال المحاور" class="input-ctrl" style="font-size:12.5px;"></textarea>
+                    <div style="display:flex; justify-content:flex-end; margin-top:6px;">
+                      <button type="button" onclick="importBulkStages('${selectedManageGrade}', '${activeSubj}')" class="btn btn-sky" style="font-size:12px; padding:6px 12px;">اعتماد وتوزيع المراحل</button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      /* تفاعلات النماذج والمراحل */
+      window.openProfileModal = function (canClose) {
+        const gSel = document.getElementById("f-grade");
+        gSel.innerHTML = Object.keys(state.grades).map(k => `<option value="${k}">${state.grades[k]}</option>`).join("");
+
+        const wSel = document.getElementById("f-wilayat");
+        const curW = state.profile?.wilayat || "مسقط (التوقيت القياسي)";
+        wSel.innerHTML = Object.keys(WILAYATS).map(w => `<option value="${w}" ${w === curW ? "selected" : ""}>${w}</option>`).join("");
+
+        const closeBtn = document.getElementById("btn-cancel-profile");
+        if (closeBtn) closeBtn.style.display = (canClose && state.profile) ? "inline-block" : "none";
+
+        if (state.profile) {
+          document.getElementById("f-name").value = state.profile.name || "";
+          document.getElementById("f-grade").value = state.profile.grade || "5";
+          document.getElementById("f-shift").value = state.profile.shift || "morning";
+          document.getElementById("f-morning-start").value = state.profile.morningStart || "08:00";
+          document.getElementById("f-adhan-offset").value = state.profile.adhanOffset || 0;
+          document.getElementById("f-nap-start").value = state.profile.napStart || "12:45";
+          document.getElementById("f-examday-start").value = state.profile.examDayStart || "13:45";
+          document.getElementById("f-wake").value = state.profile.wakeTime || "06:30";
+          document.getElementById("f-sleep").value = state.profile.sleepTime || "21:30";
+          document.getElementById("f-first-days").value = state.profile.firstDays || "2";
+        } else {
+          detectOmanLocation("f-wilayat", true);
+        }
+
+        handleGradeSelectChange();
+        document.getElementById("profile-modal").classList.add("open");
+      };
+
+      window.closeProfileModal = function () {
+        document.getElementById("profile-modal").classList.remove("open");
+      };
+
+      window.applyG11TrackPreset = function (track) {
+        const mathSel = document.getElementById("f-g11-math");
+        const engSel = document.getElementById("f-g11-eng");
+        const chks = document.querySelectorAll(".g11-chk");
+        if (track === "sci") {
+          mathSel.value = "g11_math_adv";
+          engSel.value = "g11_eng_gen";
+          chks.forEach(c => {
+            c.checked = ["g11_chem", "g11_phys", "g11_bio", "g11_env"].includes(c.value);
+          });
+        } else if (track === "lit") {
+          mathSel.value = "g11_math_basic";
+          engSel.value = "g11_eng_gen";
+          chks.forEach(c => {
+            c.checked = ["g11_econ", "g11_hist", "g11_final_rev"].includes(c.value);
+          });
+        }
+        renderDiffCheckboxes();
+      };
+
+      window.handleGradeSelectChange = function () {
+        const g = document.getElementById("f-grade").value;
+        const box = document.getElementById("g11-box");
+        if (g === "11") {
+          box.style.display = "block";
+          const saved = state.profile?.g11Subjects || ["g11_chem", "g11_phys", "g11_bio", "g11_env"];
+          if (saved.includes("g11_math_adv")) document.getElementById("f-g11-math").value = "g11_math_adv";
+          if (saved.includes("g11_eng_voc")) document.getElementById("f-g11-eng").value = "g11_eng_voc";
+          const electives = (state.schedules["11_MASTER"] || []).filter(e => e.elective);
+          document.getElementById("f-g11-electives").innerHTML = electives.map(ex => `
+            <label style="display:flex; align-items:center; gap:6px; padding:6px; background:#ffffff; border:1px solid #cbd5e1; border-radius:8px; font-size:12px; font-weight:700;">
+              <input type="checkbox" value="${ex.id}" onchange="renderDiffCheckboxes()" class="g11-chk" ${saved.includes(ex.id) ? "checked" : ""} />
+              <span>${ex.subject}</span>
+            </label>
+          `).join("");
+        } else {
+          box.style.display = "none";
+        }
+        renderDiffCheckboxes();
+      };
+
+      window.renderDiffCheckboxes = function () {
+        const g = document.getElementById("f-grade").value;
+        let subs = [];
+        if (g !== "11") {
+          subs = (state.schedules[g] || []).map(e => e.subject);
+        } else {
+          const chosen = [document.getElementById("f-g11-math").value, document.getElementById("f-g11-eng").value];
+          document.querySelectorAll(".g11-chk:checked").forEach(c => chosen.push(c.value));
+          subs = (state.schedules["11_MASTER"] || []).filter(ex => ex.core || chosen.includes(ex.id)).map(ex => ex.subject);
+        }
+        const savedDiff = state.profile?.difficultSubjects || [];
+        document.getElementById("f-diff-list").innerHTML = subs.map(s => `
+          <label style="display:inline-flex; align-items:center; gap:5px; padding:6px 11px; border-radius:10px; border:1px solid var(--gold-main); background:#ffffff; font-size:12.5px; font-weight:700;">
+            <input type="checkbox" value="${s}" class="diff-chk" ${savedDiff.includes(s) ? "checked" : ""} />
+            <span>${s}</span>
+          </label>
+        `).join("");
+      };
+
+      window.handleSaveProfile = function (ev) {
+        ev.preventDefault();
+        const grade = document.getElementById("f-grade").value;
+        const diff = [];
+        document.querySelectorAll(".diff-chk:checked").forEach(c => diff.push(c.value));
+        const g11Subs = [];
+        if (grade === "11") {
+          g11Subs.push(document.getElementById("f-g11-math").value);
+          g11Subs.push(document.getElementById("f-g11-eng").value);
+          document.querySelectorAll(".g11-chk:checked").forEach(c => g11Subs.push(c.value));
+        }
+
+        state.profile = {
+          name: document.getElementById("f-name").value.trim(),
+          grade,
+          shift: document.getElementById("f-shift").value,
+          wilayat: document.getElementById("f-wilayat").value || "مسقط (التوقيت القياسي)",
+          morningStart: document.getElementById("f-morning-start").value,
+          adhanOffset: parseInt(document.getElementById("f-adhan-offset").value, 10) || 0,
+          napStart: document.getElementById("f-nap-start").value,
+          examDayStart: document.getElementById("f-examday-start").value,
+          wakeTime: document.getElementById("f-wake").value,
+          sleepTime: document.getElementById("f-sleep").value,
+          firstDays: document.getElementById("f-first-days").value,
+          difficultSubjects: diff,
+          g11Subjects: g11Subs
+        };
+
+        state.dailyPlans = {};
+        selectedDate = getInitialDate();
+        buildDayPlan(selectedDate, true);
+        saveState();
+        closeProfileModal();
+        initWelcomeCard();
+        switchTab("dashboard");
+        showToast("تم حفظ بياناتك وتوليد خطة المراحل الذكية بنجاح!", "success");
+      };
+
+      window.toggleSingleStage = function (dateISO, blkId, spId) {
+        const blk = (state.dailyPlans[dateISO] || []).find(b => b.id === blkId);
+        if (!blk) return;
+        const sps = getStages(blk);
+        const sp = sps.find(s => s.sid === spId);
+        if (!sp) return;
+        sp.done = !sp.done;
+        state.points = sp.done ? (state.points + 5) : Math.max(0, state.points - 5);
+        if (sp.done) showToast("أحسنت! تم إنجاز المرحلة (+٥ نقاط)", "success");
+        checkDailyCertificate(dateISO);
+        saveState();
+        renderTab();
+      };
+
+      window.toggleAllStages = function (dateISO, blkId) {
+        const blk = (state.dailyPlans[dateISO] || []).find(b => b.id === blkId);
+        if (!blk) return;
+        const sps = getStages(blk);
+        const target = !sps.every(s => s.done);
+        let delta = 0;
+        sps.forEach(s => {
+          if (s.done !== target) { s.done = target; delta++; }
+        });
+        state.points = target ? (state.points + delta * 5) : Math.max(0, state.points - delta * 5);
+        if (target && delta > 0) showToast(`رائع! اكتملت جميع مراحل الفترة (+${delta * 5} نقطة)`, "success");
+        checkDailyCertificate(dateISO);
+        saveState();
+        renderTab();
+      };
+
+      window.addCustomStage = function (ev, dateISO, blkId) {
+        ev.preventDefault();
+        const inp = document.getElementById(`inp-sp-${blkId}`);
+        const txt = (inp?.value || "").trim();
+        if (!txt) return;
+        const blk = (state.dailyPlans[dateISO] || []).find(b => b.id === blkId);
+        if (!blk) return;
+        getStages(blk).push({ sid: `st_${Date.now()}`, text: txt, done: false });
+        saveState();
+        renderTab();
+      };
+
+      window.openEditStageModal = function (dateISO, blkId, sid) {
+        const blk = (state.dailyPlans[dateISO] || []).find(b => b.id === blkId);
+        if (!blk) return;
+        const st = getStages(blk).find(s => s.sid === sid);
+        if (!st) return;
+        document.getElementById("es-date").value = dateISO;
+        document.getElementById("es-blk").value = blkId;
+        document.getElementById("es-sid").value = sid;
+        document.getElementById("es-text").value = st.text;
+        document.getElementById("edit-stage-modal").classList.add("open");
+      };
+
+      window.closeEditStageModal = function () {
+        document.getElementById("edit-stage-modal").classList.remove("open");
+      };
+
+      window.saveEditedStage = function (ev) {
+        ev.preventDefault();
+        const dateISO = document.getElementById("es-date").value;
+        const blkId = document.getElementById("es-blk").value;
+        const sid = document.getElementById("es-sid").value;
+        const txt = document.getElementById("es-text").value.trim();
+        const blk = (state.dailyPlans[dateISO] || []).find(b => b.id === blkId);
+        if (blk && txt) {
+          const st = getStages(blk).find(s => s.sid === sid);
+          if (st) st.text = txt;
+          saveState();
+        }
+        closeEditStageModal();
+        renderTab();
+      };
+
+      window.removeStage = function (dateISO, blkId, spId) {
+        const blk = (state.dailyPlans[dateISO] || []).find(b => b.id === blkId);
+        if (!blk) return;
+        const sps = getStages(blk);
+        if (sps.length <= 1) {
+          showToast("يجب أن تبقى مرحلة واحدة على الأقل في الفترة", "info");
+          return;
+        }
+        blk.subpoints = sps.filter(s => s.sid !== spId);
+        saveState();
+        renderTab();
+      };
+
+      window.addCustomBlock = function (ev) {
+        ev.preventDefault();
+        const title = (document.getElementById("new-blk-title")?.value || "").trim();
+        const subject = document.getElementById("new-blk-subj")?.value || "مراجعة عامة";
+        if (!title) return;
+        const list = state.dailyPlans[selectedDate] || [];
+        const last = list[list.length - 1];
+        list.push({
+          id: `${selectedDate}_c_${Date.now()}`,
+          timeStart: last ? last.timeEnd : "٦:٠٠ م",
+          timeEnd: "٧:٠٠ م",
+          subject,
+          title,
+          duration: 60,
+          isRest: false,
+          subpoints: [
+            { sid: `st_${Date.now()}_1`, text: `المرحلة الأولى: ${title} (${subject})`, done: false },
+            { sid: `st_${Date.now()}_2`, text: `المرحلة الثانية: تطبيقات وتدريبات شاملة (${subject})`, done: false }
+          ]
+        });
+        state.dailyPlans[selectedDate] = list;
+        saveState();
+        renderTab();
+        showToast("تمت إضافة الفترة بنجاح", "success");
+      };
+
+      window.removeBlock = function (dateISO, blkId) {
+        state.dailyPlans[dateISO] = (state.dailyPlans[dateISO] || []).filter(b => b.id !== blkId);
+        saveState();
+        renderTab();
+      };
+
+      window.changeDay = function (delta) {
+        selectedDate = addDaysISO(selectedDate, delta);
+        buildDayPlan(selectedDate, false);
+        renderTab();
+      };
+
+      window.pickDate = function (val) {
+        if (!val) return;
+        selectedDate = val;
+        buildDayPlan(selectedDate, false);
+        renderTab();
+      };
+
+      window.rebuildToday = function () {
+        buildDayPlan(selectedDate, true);
+        renderTab();
+        showToast("تمت إعادة توليد جدول اليوم", "info");
+      };
+
+      window.quickWilayatChange = function (w) {
+        if (!state.profile) return;
+        state.profile.wilayat = w;
+        buildDayPlan(selectedDate, true);
+        saveState();
+        renderTab();
+        showToast(`تم اعتماد مواقيت: ${w}`, "success");
+      };
+
+      window.toggleExamDone = function (examId) {
+        const idx = state.completedExams.indexOf(examId);
+        if (idx === -1) {
+          state.completedExams.push(examId);
+          state.points += 40;
+          showToast("مبارك! تم تسجيل إتمام الامتحان (+٤٠ نقطة)", "success");
+        } else {
+          state.completedExams.splice(idx, 1);
+          state.points = Math.max(0, state.points - 40);
+        }
+        buildDayPlan(selectedDate, true);
+        saveState();
+        renderTab();
+      };
+
+      window.toggleAlertsState = function () {
+        state.alertsEnabled = !state.alertsEnabled;
+        saveState();
+        showToast(state.alertsEnabled ? "تم تفعيل التنبيهات" : "تم إيقاف التنبيهات", "info");
+      };
+
+      window.toggleSubAlert = function (key, val) {
+        state[key] = Boolean(val);
+        saveState();
+      };
+
+      window.testSmartNotification = function () {
+        const msg = "تذكير ذكي: أغلق الملهيات والهاتف أثناء المذاكرة، واستعد للنوم المبكر قبل موعد نومك!";
+        showToast(msg, "warn");
+        try {
+          if ("Notification" in window) {
+            if (Notification.permission === "granted") {
+              new Notification("تحدّي التفوق – تذكير الانضباط", { body: msg });
+            } else if (Notification.permission === "default") {
+              Notification.requestPermission();
+            }
+          }
+        } catch (_) {}
+      };
+
+      window.openCalendarGuide = function () {
+        document.getElementById("calendar-guide-modal").classList.add("open");
+      };
+
+      window.closeCalendarGuide = function () {
+        document.getElementById("calendar-guide-modal").classList.remove("open");
+      };
+
+      /* المنقذ الذكي */
+      window.openRescueModal = function () {
+        const overdue = countOverdueStages();
+        document.getElementById("rescue-content").innerHTML = `
+          <p style="margin:0 0 12px; font-size:13.5px; font-weight:700;">لديك <strong>${overdue}</strong> مراحل متأخرة من أيام سابقة. اختر طريقة الإنقاذ المناسبة:</p>
+          <button type="button" onclick="executeRescue('pull')" class="btn btn-navy" style="width:100%; justify-content:flex-start; padding:12px; margin-bottom:8px;">١. دمج أهم المراحل المتأخرة في جدول اليوم بمرونة دون ضغط</button>
+          <button type="button" onclick="executeRescue('push')" class="btn btn-light" style="width:100%; justify-content:flex-start; padding:12px;">٢. ترحيل المراحل المتبقية من اليوم إلى الغد</button>
+        `;
+        document.getElementById("rescue-modal").classList.add("open");
+      };
+
+      window.closeRescueModal = function () {
+        document.getElementById("rescue-modal").classList.remove("open");
+      };
+
+      window.executeRescue = function (mode) {
+        const today = selectedDate || getInitialDate();
+        if (mode === "pull") {
+          const collected = [];
+          Object.keys(state.dailyPlans).forEach(d => {
+            if (d < today) {
+              (state.dailyPlans[d] || []).forEach(b => {
+                if (!b.isRest) {
+                  getStages(b).forEach(sp => {
+                    if (!sp.done) { collected.push(sp.text); sp.done = true; }
+                  });
+                }
+              });
+            }
+          });
+          const curList = buildDayPlan(today, false);
+          if (collected.length) {
+            curList.push({
+              id: `${today}_rescue_${Date.now()}`,
+              timeStart: "مرن",
+              timeEnd: "٣٠ د",
+              subject: "المنقذ الذكي",
+              title: "خطة الإنقاذ للمراحل المتأخرة",
+              duration: 30,
+              isRest: false,
+              subpoints: collected.slice(0, 4).map((t, i) => ({ sid: `rsp_${Date.now()}_${i}`, text: t, done: false }))
+            });
+          }
+          state.dailyPlans[today] = curList;
+        } else {
+          const tom = addDaysISO(today, 1);
+          const tomList = buildDayPlan(tom, false);
+          const rem = [];
+          (state.dailyPlans[today] || []).forEach(b => {
+            if (!b.isRest) {
+              getStages(b).forEach(sp => {
+                if (!sp.done) { rem.push(sp.text); sp.done = true; }
+              });
+            }
+          });
+          if (rem.length) {
+            tomList.unshift({
+              id: `${tom}_shift_${Date.now()}`,
+              timeStart: "مرن",
+              timeEnd: "٣٠ د",
+              subject: "مرحّل بذكاء",
+              title: "مراحل مرحّلة من الأمس",
+              duration: 30,
+              isRest: false,
+              subpoints: rem.slice(0, 4).map((t, i) => ({ sid: `ssp_${Date.now()}_${i}`, text: t, done: false }))
+            });
+          }
+          state.dailyPlans[tom] = tomList;
+        }
+        saveState();
+        closeRescueModal();
+        renderTab();
+        showToast("تم إنقاذ خطتك وإعادة ترتيبها بنجاح", "success");
+      };
+
+      /* المؤقت والعد التنازلي بعباراته المتجددة */
+      window.setFocusMins = function (m) {
+        focusRunning = false;
+        if (focusTimer) clearInterval(focusTimer);
+        focusSec = m * 60;
+        renderTab();
+      };
+
+      window.toggleFocus = function () {
+        focusRunning = !focusRunning;
+        if (focusTimer) clearInterval(focusTimer);
+        if (focusRunning) {
+          if (state.distractionAlertEnabled) {
+            showToast("ضع هاتفك بعيداً وأغلق الملهيات.. بدأت جلسة التركيز الذهبي!", "info");
+          }
+          focusTimer = setInterval(() => {
+            if (focusSec > 0) {
+              focusSec--;
+              const el = document.getElementById("focus-clock");
+              if (el) el.textContent = `${String(Math.floor(focusSec / 60)).padStart(2, "0")}:${String(focusSec % 60).padStart(2, "0")}`;
+            } else {
+              focusRunning = false;
+              clearInterval(focusTimer);
+              finishFocus();
+            }
+          }, 1000);
+        }
+        renderTab();
+      };
+
+      window.finishFocus = function () {
+        focusRunning = false;
+        if (focusTimer) clearInterval(focusTimer);
+        focusSec = 40 * 60;
+        state.points += 20;
+        saveState();
+        renderTab();
+        showToast("أحسنت! أتممت جلسة تركيز (+٢٠ نقطة)", "success");
+      };
+
+      function startCountdown() {
+        if (cdTimer) clearInterval(cdTimer);
+        let tickCount = 0;
+        function updateCD() {
+          tickCount++;
+          if (tickCount % 8 === 0) {
+            cdQuoteIndex = (cdQuoteIndex + 1) % COUNTDOWN_QUOTES.length;
+            const qEl = document.getElementById("cd-dynamic-quote");
+            if (qEl) qEl.textContent = `«${COUNTDOWN_QUOTES[cdQuoteIndex]}»`;
+          }
+          const exams = getStudentExams();
+          const nextEx = exams.find(e => !state.completedExams.includes(e.id));
+          const dStr = nextEx ? nextEx.date : "2026-12-20";
+          const [y, m, d] = dStr.split("-").map(Number);
+          const target = Date.UTC(y, (m || 12) - 1, d || 20, 5, 0, 0); // 9:00 AM Muscat (+04:00)
+          const diff = Math.max(0, target - Date.now());
+          const days = Math.floor(diff / 86400000);
+          const hrs = Math.floor((diff % 86400000) / 3600000);
+          const mins = Math.floor((diff % 3600000) / 60000);
+          const secs = Math.floor((diff % 60000) / 1000);
+
+          const hdrEl = document.getElementById("hdr-cd-text");
+          if (hdrEl) {
+            hdrEl.textContent = nextEx
+              ? `${nextEx.subject}: ${days}ي ${hrs}س ${mins}د ${secs}ث`
+              : "امتحانات ديسمبر ٢٠٢٦";
+          }
+
+          const box = document.getElementById("live-cd");
+          if (!box) return;
+          if (box.querySelector(".cd-d")) box.querySelector(".cd-d").textContent = String(days).padStart(2, "0");
+          if (box.querySelector(".cd-h")) box.querySelector(".cd-h").textContent = String(hrs).padStart(2, "0");
+          if (box.querySelector(".cd-m")) box.querySelector(".cd-m").textContent = String(mins).padStart(2, "0");
+          if (box.querySelector(".cd-s")) box.querySelector(".cd-s").textContent = String(secs).padStart(2, "0");
+        }
+        updateCD();
+        cdTimer = setInterval(updateCD, 1000);
+      }
+
+      /* الإضافة التلقائية لتقويم الهاتف (.ics و Google Calendar) */
+      function escICS(s) {
+        return String(s || "").replace(/\\/g, "\\\\").replace(/;/g, "\\;").replace(/,/g, "\\,").replace(/\n/g, "\\n");
+      }
+
+      function stampICS(dateISO, mins) {
+        const [y, m, d] = dateISO.split("-").map(Number);
+        const safe = Math.max(0, Math.min(1439, mins));
+        return `${y}${String(m).padStart(2, "0")}${String(d).padStart(2, "0")}T${String(Math.floor(safe / 60)).padStart(2, "0")}${String(safe % 60).padStart(2, "0")}00`;
+      }
+
+      function eventsForDayICS(dateISO) {
+        const list = buildDayPlan(dateISO, false);
+        const evs = [];
+        list.forEach((b, i) => {
+          const sm = arabic12ToMins(b.timeStart);
+          const em = Math.max(sm + (b.duration || 30), arabic12ToMins(b.timeEnd));
+          const pts = b.isRest ? b.title : getStages(b).map(s => s.text).join(" | ");
+          evs.push([
+            "BEGIN:VEVENT",
+            `UID:tahaddi-${dateISO}-${i}-${b.id}@oman`,
+            "DTSTAMP:20261212T080000Z",
+            `DTSTART;TZID=Asia/Muscat:${stampICS(dateISO, sm)}`,
+            `DTEND;TZID=Asia/Muscat:${stampICS(dateISO, em)}`,
+            `SUMMARY:${escICS(`${b.subject} – ${b.title}`)}`,
+            `DESCRIPTION:${escICS(b.isRest ? b.title : `مراحل المراجعة: ${pts}`)}`,
+            "BEGIN:VALARM",
+            "TRIGGER:-PT10M",
+            "ACTION:DISPLAY",
+            `DESCRIPTION:${escICS(`تذكير بعد ١٠ دقائق: ${b.title}`)}`,
+            "END:VALARM",
+            "END:VEVENT"
+          ].join("\r\n"));
+        });
+
+        getStudentExams().filter(e => e.date === dateISO).forEach((ex, i) => {
+          evs.push([
+            "BEGIN:VEVENT",
+            `UID:tahaddi-ex-${dateISO}-${i}@oman`,
+            "DTSTAMP:20261212T080000Z",
+            `DTSTART;TZID=Asia/Muscat:${stampICS(dateISO, 540)}`,
+            `DTEND;TZID=Asia/Muscat:${stampICS(dateISO, 660)}`,
+            `SUMMARY:${escICS(`امتحان: ${ex.subject}`)}`,
+            `DESCRIPTION:${escICS(`مدة الامتحان: ${ex.duration}`)}`,
+            "BEGIN:VALARM",
+            "TRIGGER:-PT60M",
+            "ACTION:DISPLAY",
+            `DESCRIPTION:${escICS(`تذكير بامتحان ${ex.subject}`)}`,
+            "END:VALARM",
+            "END:VEVENT"
+          ].join("\r\n"));
+        });
+        return evs;
+      }
+
+      function downloadICS(events, filename) {
+        const body = [
+          "BEGIN:VCALENDAR",
+          "VERSION:2.0",
+          "PRODID:-//Tahaddi Al-Tafawuq//Oman//AR",
+          "CALSCALE:GREGORIAN",
+          "METHOD:PUBLISH",
+          ...events,
+          "END:VCALENDAR"
+        ].join("\r\n");
+        try {
+          const blob = new Blob([body], { type: "text/calendar;charset=utf-8" });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement("a");
+          a.href = url;
+          a.download = filename;
+          document.body.appendChild(a);
+          a.click();
+          a.remove();
+          setTimeout(() => URL.revokeObjectURL(url), 1200);
+          showToast("تم تحميل ملف التقويم (.ics) — افتحه لإضافة جميع المواعيد لهاتفك", "success");
+        } catch (_) {
+          showToast("تعذر تحميل ملف التقويم", "warn");
+        }
+      }
+
+      window.exportSingleDayICS = function (dateISO) {
+        const evs = eventsForDayICS(dateISO);
+        if (!evs.length) return;
+        downloadICS(evs, `tahaddi_${dateISO}.ics`);
+      };
+
+      window.autoSyncCalendarAll = function () {
+        const exams = getStudentExams();
+        const prep = getPreparationDates(exams);
+        const firstD = exams[0] ? exams[0].date : "2026-12-20";
+        const lastD = exams[exams.length - 1] ? exams[exams.length - 1].date : "2026-12-27";
+        const allDates = [...prep];
+        let cur = firstD;
+        let g = 0;
+        while (cur <= lastD && g < 40) {
+          if (!allDates.includes(cur)) allDates.push(cur);
+          cur = addDaysISO(cur, 1);
+          g++;
+        }
+        const events = [];
+        allDates.forEach(d => events.push(...eventsForDayICS(d)));
+        if (!events.length) return;
+        downloadICS(events, "tahaddi_full_calendar_2026.ics");
+
+        try {
+          if ("Notification" in window && Notification.permission === "default") {
+            Notification.requestPermission();
+          }
+        } catch (_) {}
+      };
+
+      window.openGoogleCal = function (dateISO) {
+        const first = buildDayPlan(dateISO, false).find(b => !b.isRest);
+        if (!first) return;
+        const sm = arabic12ToMins(first.timeStart);
+        const em = Math.max(sm + 40, arabic12ToMins(first.timeEnd));
+        const url = `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(first.subject + " - " + first.title)}&dates=${stampICS(dateISO, sm)}/${stampICS(dateISO, em)}&ctz=Asia/Muscat`;
+        window.open(url, "_blank", "noopener,noreferrer");
+      };
+
+      /* الطباعة الاحترافية بحجم A4 (ملصقات ونجوم SVG وعبارات محفزة - خالية تماماً من أي مسميات مدارس أو إدارات) */
+      function artisticHeaderSVG(title, subtitle) {
+        return `
+          <div style="display:flex; align-items:center; justify-content:space-between; border-bottom:2.5px solid #0b1f3a; padding:7px 10px; margin-bottom:8px; background:linear-gradient(90deg, #f0f9ff, #fffbeb, #f0f9ff); border-radius:10px;">
+            <svg width="44" height="44" viewBox="0 0 60 60" fill="none">
+              <circle cx="30" cy="30" r="27" stroke="#0b1f3a" stroke-width="2" fill="#fffbeb"/>
+              <path d="M30 10L35.2 21.5L47.8 23.1L38.5 31.8L40.9 44.3L30 38.2L19.1 44.3L21.5 31.8L12.2 23.1L24.8 21.5L30 10Z" fill="#f59e0b" stroke="#0b1f3a" stroke-width="1.6"/>
+              <circle cx="11" cy="12" r="2.5" fill="#0284c7"/>
+              <circle cx="49" cy="12" r="2.5" fill="#0284c7"/>
+            </svg>
+            <div style="text-align:center; flex:1; padding:0 8px;">
+              <div style="font-size:9px; font-weight:900; color:#d97706;">★ ★ ★ منصة تحدّي التفوق – رحلتي نحو القمة ★ ★ ★</div>
+              <h1 style="font-size:17px; font-weight:900; margin:1px 0; color:#0b1f3a;">${title}</h1>
+              <div style="font-size:10px; color:#0284c7; font-weight:800;">${subtitle}</div>
+            </div>
+            <svg width="44" height="44" viewBox="0 0 60 60" fill="none">
+              <rect x="8" y="10" width="44" height="40" rx="10" stroke="#0284c7" stroke-width="2.2" fill="#e0f2fe"/>
+              <path d="M19 31L26.5 38.5L41 22" stroke="#0b1f3a" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M46 8L47.5 11.5L51 13L47.5 14.5L46 18L44.5 14.5L41 13L44.5 11.5L46 8Z" fill="#f59e0b"/>
+            </svg>
+          </div>
+        `;
+      }
+
+      function stickersRowHTML() {
+        return `
+          <div style="display:flex; flex-wrap:wrap; justify-content:space-between; gap:5px; margin:7px 0;">
+            ${PRINT_STICKERS.slice(0, 4).map((st, idx) => `
+              <div style="flex:1; border:1.5px dashed ${idx % 2 === 0 ? "#d97706" : "#0284c7"}; background:${idx % 2 === 0 ? "#fffbeb" : "#f0f9ff"}; border-radius:999px; padding:3px 7px; text-align:center; font-size:8.8px; font-weight:900; color:#0b1f3a;">
+                ✦ ${st} ✦
+              </div>
+            `).join("")}
+          </div>
+        `;
+      }
+
+      window.printSingleDayA4 = function (dateISO) {
+        const prof = state.profile;
+        if (!prof) return;
+        const list = buildDayPlan(dateISO, false);
+        const stats = getDayStats(dateISO);
+        const isDone = stats.total > 0 && stats.percent === 100;
+
+        document.getElementById("print-area").innerHTML = `
+          <div style="border:3px double #0b1f3a; border-radius:14px; padding:10px; font-size:10.5px; position:relative;">
+            ${artisticHeaderSVG("خطة رحلتي نحو التفوق", "«خطّط بذكاء، ذاكر بإتقان، وأنجز بثقة»")}
+            <table style="width:100%; border-collapse:collapse; margin-bottom:6px;">
+              <tr>
+                <td style="border:1.5px solid #0b1f3a; padding:5px 8px; width:50%; background:#f8fafc;"><strong>اسم الطالب:</strong> ${prof.name}</td>
+                <td style="border:1.5px solid #0b1f3a; padding:5px 8px; width:50%; background:#f8fafc;"><strong>الصف الدراسي:</strong> ${state.grades[prof.grade] || prof.grade}</td>
+              </tr>
+              <tr>
+                <td style="border:1.5px solid #0b1f3a; padding:5px 8px;"><strong>اليوم والتاريخ:</strong> ${formatArabicDate(dateISO)}</td>
+                <td style="border:1.5px solid #0b1f3a; padding:5px 8px;"><strong>توقيت الصلاة:</strong> ${prof.wilayat || "مسقط (التوقيت القياسي)"}</td>
+              </tr>
+            </table>
+            ${stickersRowHTML()}
+            <table style="width:100%; border-collapse:collapse; margin-bottom:8px; font-size:9.8px;">
+              <thead>
+                <tr style="background:#e0f2fe; color:#0b1f3a;">
+                  <th style="border:1.5px solid #0b1f3a; padding:4px; width:19%;">الوقت</th>
+                  <th style="border:1.5px solid #0b1f3a; padding:4px; width:16%;">المادة</th>
+                  <th style="border:1.5px solid #0b1f3a; padding:4px; width:55%;">الفترة ومراحل المراجعة</th>
+                  <th style="border:1.5px solid #0b1f3a; padding:4px; width:10%;">الإنجاز</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${list.map(b => {
+                  const sps = b.isRest ? [] : getStages(b);
+                  return `
+                    <tr style="${b.isRest ? "background:#f8fafc;" : ""}">
+                      <td style="border:1px solid #0b1f3a; padding:4px; text-align:center; font-weight:bold;">${b.timeStart} – ${b.timeEnd}</td>
+                      <td style="border:1px solid #0b1f3a; padding:4px; text-align:center; font-weight:bold; color:#0b1f3a;">${b.subject}</td>
+                      <td style="border:1px solid #0b1f3a; padding:4px 6px;">
+                        <div style="font-weight:900;">${b.title}</div>
+                        ${sps.length ? `<div style="font-size:8.8px; margin-top:2px;">${sps.map(s => `${s.done ? "☑" : "☐"} ${s.text}`).join("<br>")}</div>` : ""}
+                      </td>
+                      <td style="border:1px solid #0b1f3a; padding:4px; text-align:center; font-size:13px; font-weight:bold;">${b.isRest ? "★" : "☐"}</td>
+                    </tr>
+                  `;
+                }).join("")}
+              </tbody>
+            </table>
+            <div style="display:flex; gap:8px; margin-bottom:7px;">
+              <div style="flex:1; border:1.5px solid #0b1f3a; padding:5px 8px; border-radius:8px; background:#f0f9ff;"><strong>مؤشر الإنجاز:</strong> ${stats.done} من ${stats.total} مرحلة (${stats.percent}%)</div>
+              <div style="flex:1; border:1.5px solid #0b1f3a; padding:5px 8px; border-radius:8px;"><strong>ملاحظات البطل:</strong></div>
+            </div>
+            ${isDone
+              ? `<div style="border:2px solid #d97706; background:#fffbeb; padding:7px; text-align:center; border-radius:10px; font-weight:900; color:#0b1f3a;">★ ★ شهادة إنجاز يومية ★ ★ — أتمّ ${prof.name} جميع مراحل اليوم بنسبة ١٠٠٪!</div>`
+              : `<div style="border:1.5px dashed #0284c7; background:#f0f9ff; padding:6px; text-align:center; border-radius:10px; font-weight:900; color:#0b1f3a;">★ ما زلت في طريق التفوق ★ — ضع علامة صح أمام كل مرحلة تنجزها واستعد للنوم المبكر!</div>`
+            }
+          </div>
+        `;
+        setTimeout(() => window.print(), 100);
+      };
+
+      window.printAllDaysCompactA4 = function () {
+        const prof = state.profile;
+        if (!prof) return;
+        const exams = getStudentExams();
+        const prep = getPreparationDates(exams);
+        const firstD = exams[0] ? exams[0].date : "2026-12-20";
+        const lastD = exams[exams.length - 1] ? exams[exams.length - 1].date : "2026-12-27";
+        const examDates = [];
+        let cur = firstD;
+        let g = 0;
+        while (cur <= lastD && g < 40) {
+          examDates.push(cur);
+          cur = addDaysISO(cur, 1);
+          g++;
+        }
+        const allDates = [...prep, ...examDates];
+
+        document.getElementById("print-area").innerHTML = `
+          <div style="padding:2px;">
+            ${artisticHeaderSVG("الخطة الشاملة – جداول الأيام المجمعة", `الطالب: ${prof.name} | ${state.grades[prof.grade] || prof.grade} | «خطّط بذكاء، ذاكر بإتقان، وأنجز بثقة»`)}
+            ${stickersRowHTML()}
+            <div style="display:grid; grid-template-columns:repeat(2, 1fr); gap:6px;">
+              ${allDates.map(d => {
+                const list = buildDayPlan(d, false).filter(b => !b.isRest);
+                const dayEx = exams.filter(e => e.date === d);
+                const badge = dayEx.length ? `★ امتحان: ${dayEx.map(e => e.subject).join(" / ")}` : "✦ يوم استعداد";
+                return `
+                  <div class="avoid-break" style="border:1.5px solid #0b1f3a; border-radius:8px; overflow:hidden;">
+                    <div style="background:${dayEx.length ? "#e0f2fe" : "#fffbeb"}; border-bottom:1.5px solid #0b1f3a; padding:3px 6px; display:flex; justify-content:space-between; font-weight:900; font-size:8.6px; color:#0b1f3a;">
+                      <span>${getArabicDay(d)} ${d.split("-").reverse().join("/")}</span>
+                      <span>${badge}</span>
+                    </div>
+                    <table style="width:100%; border-collapse:collapse; font-size:7.8px;">
+                      <tbody>
+                        ${list.map(b => {
+                          const pts = getStages(b).map(s => s.text).join(" • ");
+                          return `
+                            <tr>
+                              <td style="border-bottom:1px solid #cbd5e1; padding:2px 4px; width:26%; font-weight:bold; white-space:nowrap;">${b.timeStart}-${b.timeEnd}</td>
+                              <td style="border-bottom:1px solid #cbd5e1; padding:2px 4px; width:21%; font-weight:900;">${b.subject}</td>
+                              <td style="border-bottom:1px solid #cbd5e1; padding:2px 4px;">${pts}</td>
+                              <td style="border-bottom:1px solid #cbd5e1; padding:2px 3px; width:7%; text-align:center;">☐</td>
+                            </tr>
+                          `;
+                        }).join("")}
+                      </tbody>
+                    </table>
+                  </div>
+                `;
+              }).join("")}
+            </div>
+          </div>
+        `;
+        setTimeout(() => window.print(), 100);
+      };
+
+      window.printCertA4 = function (dateISO) {
+        const prof = state.profile;
+        if (!prof) return;
+        const cert = state.certificates.find(c => c.date === dateISO) || { badge: "وسام التفوق اليومي", pointsCount: getDayStats(dateISO).done };
+        document.getElementById("print-area").innerHTML = `
+          <div style="border:5px double #0b1f3a; border-radius:18px; padding:26px; text-align:center; background:linear-gradient(180deg, #f0f9ff 0%, #ffffff 45%, #fffbeb 100%);">
+            ${artisticHeaderSVG("شهادة إنجاز يومية", "منصة تحدّي التفوق – رحلتي نحو القمة")}
+            ${stickersRowHTML()}
+            <p style="font-size:15px; margin:18px 0 8px; font-weight:800;">تُمنح هذه الشهادة التقديرية للطالب المتميز:</p>
+            <div style="font-size:25px; font-weight:900; color:#0b1f3a; border-bottom:3px solid #f59e0b; display:inline-block; padding:4px 30px; margin-bottom:12px;">${prof.name}</div>
+            <p style="font-size:14px; font-weight:700;">الصف الدراسي: <strong>${state.grades[prof.grade] || prof.grade}</strong></p>
+            <p style="font-size:14px; max-width:520px; margin:14px auto; line-height:1.8;">لإتمامه جميع مراحل المراجعة في خطته الدراسية ليوم <strong>${formatArabicDate(dateISO)}</strong> بنسبة إنجاز <strong>١٠٠٪</strong> (${cert.pointsCount} مراحل منجزة)، واستحقاقه <strong>${cert.badge}</strong>.</p>
+            <div style="margin-top:18px; font-size:16px; color:#d97706;">★ ★ ★ ★ ★</div>
+            <div style="margin-top:6px; font-weight:900; color:#0284c7;">«خطّط بذكاء، ذاكر بإتقان، وأنجز بثقة»</div>
+          </div>
+        `;
+        setTimeout(() => window.print(), 100);
+      };
+
+      /* إدارة المواد ومراحل المراجعة والنسخ الاحتياطي */
+      window.selectManageStage = function (k) { selectedManageGrade = k; state._editSubj = null; renderTab(); };
+      window.selectEditSubject = function (s) { state._editSubj = s; renderTab(); };
+
+      window.createNewStage = function (ev) {
+        ev.preventDefault();
+        const name = (document.getElementById("new-stage-name")?.value || "").trim();
+        if (!name) return;
+        const key = "stage_" + Date.now();
+        state.grades[key] = name;
+        state.schedules[key] = [{ id: `${key}_1`, date: "2026-12-20", day: "الأحد", subject: "اللغة العربية (لغتي الجميلة)", duration: "ساعتان" }];
+        state.stagesBank[key] = { "اللغة العربية (لغتي الجميلة)": buildDefaultStagesForSubject("اللغة العربية (لغتي الجميلة)") };
+        selectedManageGrade = key;
+        saveState();
+        renderTab();
+        showToast("تم إنشاء الصف الجديد بنجاح", "success");
+      };
+
+      window.activateStageForUser = function (k) {
+        if (!state.profile) return;
+        state.profile.grade = k;
+        state.completedExams = [];
+        state.dailyPlans = {};
+        buildDayPlan(selectedDate, true);
+        saveState();
+        renderTab();
+        showToast(`تم تفعيل ${state.grades[k]} لحسابك`, "success");
+      };
+
+      window.addExamRow = function (ev) {
+        ev.preventDefault();
+        const subj = (document.getElementById("ex-new-subj")?.value || "").trim();
+        const date = document.getElementById("ex-new-date")?.value || "2026-12-20";
+        const dur = (document.getElementById("ex-new-dur")?.value || "ساعتان").trim();
+        if (!subj) return;
+        const key = selectedManageGrade === "11" ? "11_MASTER" : selectedManageGrade;
+        if (!Array.isArray(state.schedules[key])) state.schedules[key] = [];
+        state.schedules[key].push({ id: `${key}_${Date.now()}`, date, day: getArabicDay(date), subject: subj, duration: dur });
+        if (!state.stagesBank[selectedManageGrade]) state.stagesBank[selectedManageGrade] = {};
+        if (!state.stagesBank[selectedManageGrade][subj]) {
+          state.stagesBank[selectedManageGrade][subj] = buildDefaultStagesForSubject(subj);
+        }
+        saveState();
+        renderTab();
+        showToast("تمت إضافة المادة وتوليد مراحلها الأربعة", "success");
+      };
+
+      window.updateExamRow = function (key, id, field, val) {
+        const item = (state.schedules[key] || []).find(x => x.id === id);
+        if (!item) return;
+        const oldSubj = item.subject;
+        item[field] = val;
+        if (field === "date") item.day = getArabicDay(val);
+        if (field === "subject" && oldSubj !== val && state.stagesBank[selectedManageGrade]?.[oldSubj]) {
+          state.stagesBank[selectedManageGrade][val] = buildDefaultStagesForSubject(val);
+          delete state.stagesBank[selectedManageGrade][oldSubj];
+        }
+        saveState();
+      };
+
+      window.deleteExamRow = function (key, id) {
+        const item = (state.schedules[key] || []).find(x => x.id === id);
+        state.schedules[key] = (state.schedules[key] || []).filter(x => x.id !== id);
+        if (item && state.stagesBank[selectedManageGrade]?.[item.subject]) {
+          delete state.stagesBank[selectedManageGrade][item.subject];
+        }
+        saveState();
+        renderTab();
+      };
+
+      window.addStageToSubject = function (ev, gradeKey, subj) {
+        ev.preventDefault();
+        const txt = (document.getElementById("new-stage-item-txt")?.value || "").trim();
+        if (!txt) return;
+        if (!state.stagesBank[gradeKey]) state.stagesBank[gradeKey] = {};
+        if (!Array.isArray(state.stagesBank[gradeKey][subj])) state.stagesBank[gradeKey][subj] = [];
+        state.stagesBank[gradeKey][subj].push(txt);
+        saveState();
+        renderTab();
+        showToast("تمت إضافة المرحلة بنجاح", "success");
+      };
+
+      window.updateStageInSubject = function (gradeKey, subj, idx, val) {
+        if (!state.stagesBank[gradeKey]?.[subj]) return;
+        state.stagesBank[gradeKey][subj][idx] = val;
+        saveState();
+      };
+
+      window.deleteStageInSubject = function (gradeKey, subj, idx) {
+        if (!state.stagesBank[gradeKey]?.[subj]) return;
+        state.stagesBank[gradeKey][subj].splice(idx, 1);
+        saveState();
+        renderTab();
+      };
+
+      window.importBulkStages = function (gradeKey, subj) {
+        const raw = document.getElementById("bulk-stages-txt")?.value || "";
+        const lines = raw.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
+        if (!lines.length) {
+          showToast("أدخل سطراً واحداً على الأقل لتوزيعه", "info");
+          return;
+        }
+        if (!state.stagesBank[gradeKey]) state.stagesBank[gradeKey] = {};
+        state.stagesBank[gradeKey][subj] = lines;
+        saveState();
+        renderTab();
+        showToast(`تم اعتماد وتوزيع ${lines.length} مرحلة لمادة ${subj}`, "success");
+      };
+
+      window.restoreDefaultExams = function () {
+        state.grades = JSON.parse(JSON.stringify(GRADES_MAP));
+        state.schedules = JSON.parse(JSON.stringify(OFFICIAL_EXAMS));
+        state.stagesBank = buildInitialStagesBank();
+        selectedManageGrade = "5";
+        state._editSubj = null;
+        saveState();
+        renderTab();
+        showToast("تمت استعادة الجداول والمراحل الافتراضية", "success");
+      };
+
+      window.exportBackup = function () {
+        const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = `tahaddi_backup_${toISODate(getOmanNow())}.json`;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+        showToast("تم تصدير النسخة الاحتياطية (JSON)", "success");
+      };
+
+      window.importBackup = function (ev) {
+        const file = ev.target?.files?.[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = e => {
+          try {
+            const parsed = JSON.parse(String(e.target.result || "{}"));
+            if (parsed && typeof parsed === "object") {
+              state = Object.assign(state, parsed);
+              saveState();
+              renderTab();
+              showToast("تم استيراد النسخة الاحتياطية بنجاح", "success");
+            }
+          } catch (_) {
+            showToast("ملف غير صالح", "warn");
+          }
+        };
+        reader.readAsText(file);
+      };
+
+      /* بطاقة الترحيب والمراقب الذكي للتنبيهات والنوم المبكر والملهيات */
+      function initWelcomeCard() {
+        const card = document.getElementById("welcome-card");
+        if (!card) return;
+        if (state.profile && !sessionStorage.getItem(BANNER_SESSION_KEY)) {
+          document.getElementById("wc-quote").textContent = `«${QUOTES[0]}»`;
+          document.getElementById("wc-duaa").textContent = HADITH_DUAAS[0].text;
+          document.getElementById("wc-source").textContent = HADITH_DUAAS[0].source;
+          card.style.display = "block";
+        } else {
+          card.style.display = "none";
+        }
+      }
+
+      window.hideWelcomeCard = function () {
+        sessionStorage.setItem(BANNER_SESSION_KEY, "1");
+        document.getElementById("welcome-card").style.display = "none";
+      };
+
+      window.reopenWelcomeCard = function () {
+        sessionStorage.removeItem(BANNER_SESSION_KEY);
+        initWelcomeCard();
+        switchTab("dashboard");
+      };
+
+      function startAutoNotifier() {
+        if (notifyTimer) clearInterval(notifyTimer);
+        notifyTimer = setInterval(() => {
+          if (!state.profile || !state.alertsEnabled) return;
+          const now = getOmanNow();
+          const today = toISODate(now);
+          const curMins = now.getHours() * 60 + now.getMinutes();
+
+          (state.dailyPlans[today] || []).forEach(b => {
+            if (b.isRest) return;
+            const sm = arabic12ToMins(b.timeStart);
+            const key = `${today}_${b.id}`;
+            if (!sentAlerts[key] && (sm - curMins === 5 || sm === curMins)) {
+              sentAlerts[key] = true;
+              const extra = state.distractionAlertEnabled ? " — أغلق الهاتف والملهيات وابدأ بتركيز!" : "";
+              const msg = (sm === curMins ? `حان الآن موعد: ${b.title}` : `بعد ٥ دقائق تبدأ فترة: ${b.title}`) + extra;
+              showToast(msg, "info");
+              try {
+                if ("Notification" in window && Notification.permission === "granted") {
+                  new Notification("تحدّي التفوق", { body: msg });
+                }
+              } catch (_) {}
+            }
+          });
+
+          if (state.distractionAlertEnabled && curMins === 19 * 60 + 45) {
+            const windDownKey = `${today}_winddown_8pm`;
+            if (!sentAlerts[windDownKey]) {
+              sentAlerts[windDownKey] = true;
+              showToast("يقترب موعد ٨:٠٠ مساءً.. ابدأ بإنهاء الجلسات وترك الأجهزة والملهيات.", "warn");
+            }
+          }
+
+          if (state.sleepAlertEnabled && state.profile.sleepTime) {
+            const sleepM = timeToMins(state.profile.sleepTime);
+            const preSleepKey = `${today}_presleep`;
+            const sleepKey = `${today}_sleep`;
+            if (!sentAlerts[preSleepKey] && sleepM - curMins === 30) {
+              sentAlerts[preSleepKey] = true;
+              const msg = "تذكير النوم المبكر: تبقى ٣٠ دقيقة على موعد نومك.. أطفئ الأجهزة الذكية والملهيات واسترخِ.";
+              showToast(msg, "warn");
+              try {
+                if ("Notification" in window && Notification.permission === "granted") {
+                  new Notification("تحدّي التفوق – النوم المبكر", { body: msg });
+                }
+              } catch (_) {}
+            }
+            if (!sentAlerts[sleepKey] && curMins === sleepM) {
+              sentAlerts[sleepKey] = true;
+              const msg = "حان الآن وقت النوم المبكر! نَمْ مطمئناً لتستيقظ بنشاط وتركيز عالٍ.";
+              showToast(msg, "warn");
+              try {
+                if ("Notification" in window && Notification.permission === "granted") {
+                  new Notification("تحدّي التفوق – وقت النوم", { body: msg });
+                }
+              } catch (_) {}
+            }
+          }
+        }, 30000);
+      }
+
+      function initApp() {
+        loadState();
+        selectedDate = getInitialDate();
+        updateTopBadges();
+        if (!state.profile) {
+          renderTab();
+          openProfileModal(false);
+        } else {
+          buildDayPlan(selectedDate, false);
+          initWelcomeCard();
+          renderTab();
+          if (!state.profile.autoLocated) {
+            detectOmanLocation(null, true);
+          }
+        }
+        startCountdown();
+        startAutoNotifier();
+      }
+
+      if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", initApp);
+      } else {
+        initApp();
+      }
+    })();
+  </script>
+</body>
+</html>
