@@ -679,6 +679,51 @@
         break-inside: avoid !important;
       }
     }
+  
+    /* Mobile readability: keep text visible rather than clipping the page. */
+    html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+    body { overflow-wrap: anywhere; }
+    img, video, svg, iframe { max-width: 100%; }
+    .topbar-inner, .page, .container, .card, .panel, .modal-box, .modal-body,
+    .period-card, .day-box, .split-grid, .stack { min-width: 0; }
+    .stage-txt, .period-card, .day-box, .modal-body, .card, .panel {
+      overflow-wrap: anywhere; word-break: normal;
+    }
+    .day-strip { -webkit-overflow-scrolling: touch; scrollbar-width: thin; }
+    @media (max-width: 640px) {
+      html, body { width: 100%; max-width: 100%; font-size: 14px; }
+      .topbar-inner { flex-wrap: wrap; gap: 8px; padding: 10px 12px; }
+      .topbar-inner > * { min-width: 0; max-width: 100%; }
+      h1 { font-size: clamp(18px, 5.5vw, 25px); line-height: 1.5; }
+      h2 { font-size: clamp(16px, 4.8vw, 22px); line-height: 1.5; }
+      h3 { font-size: clamp(15px, 4.4vw, 19px); line-height: 1.5; }
+      p, label, small, .stage-txt { max-width: 100%; white-space: normal; }
+      .grid-2, .days-grid-2, .split-grid { grid-template-columns: minmax(0, 1fr); }
+      .period-card { padding: 12px; }
+      .modal-bg { padding: 8px; align-items: center; }
+      .modal-box { width: min(100%, 540px); max-width: 100%; max-height: 94dvh; overflow-y: auto; }
+      .modal-body { padding: 14px 12px; }
+      .modal-header { padding: 12px; }
+      .input-ctrl { font-size: 16px; max-width: 100%; }
+      .btn { white-space: normal; text-align: center; min-height: 40px; max-width: 100%; line-height: 1.5; }
+      .day-box-head { flex-wrap: wrap; gap: 6px; }
+      .stage-row { min-width: 0; }
+      .stage-txt { min-width: 0; }
+      table.clean-table { font-size: 12px; table-layout: auto; }
+      table.clean-table th, table.clean-table td { overflow-wrap: anywhere; white-space: normal; padding: 6px 4px; }
+      .day-strip { max-width: 100%; }
+      [style*="min-width:170px"] { min-width: 0 !important; }
+      [style*="min-width: 170px"] { min-width: 0 !important; }
+      [style*="white-space:nowrap"]:not(.day-chip),
+      [style*="white-space: nowrap"]:not(.day-chip) { white-space: normal !important; }
+    }
+    @media (max-width: 380px) {
+      .period-card { padding: 9px; }
+      .btn { padding: 8px 9px; font-size: 12px; }
+      .modal-body { padding: 10px; }
+      .day-box-head { font-size: 12px; }
+    }
+
   </style>
 </head>
 <body>
@@ -759,8 +804,14 @@
       <form onsubmit="handleSaveProfile(event)" class="modal-body">
         <div class="grid-2">
           <div>
-            <label class="form-lbl">اسم الطالب *</label>
-            <input type="text" id="f-name" required placeholder="اكتب اسم الطالب" class="input-ctrl" />
+              <label class="form-lbl" for="f-gender">الطالب أم الطالبة؟ *</label>
+              <select id="f-gender" class="input-ctrl" required onchange="updateGenderLabels()">
+                <option value="" disabled selected>اختر: طالب أو طالبة</option>
+                <option value="male">طالب</option>
+                <option value="female">طالبة</option>
+              </select>
+              <label class="form-lbl" for="f-name" id="f-name-label" style="margin-top:9px;">اسم الطالب / الطالبة *</label>
+            <input type="text" id="f-name" required placeholder="اكتب الاسم" class="input-ctrl" />
           </div>
           <div>
             <label class="form-lbl">الصف الدراسي *</label>
@@ -1134,27 +1185,27 @@
         ],
         "6": [
           { id: "g6_1", date: "2026-12-20", day: "الأحد", subject: "الرياضيات", duration: "ساعة ونصف" },
-          { id: "g6_2", date: "2026-12-21", day: "الاثنين", subject: "العلوم", duration: "ساعة ونصف" },
-          { id: "g6_3", date: "2026-12-22", day: "الثلاثاء", subject: "الدراسات الاجتماعية", duration: "ساعة ونصف" },
-          { id: "g6_4", date: "2026-12-23", day: "الأربعاء", subject: "التربية الإسلامية", duration: "ساعتان" },
-          { id: "g6_5", date: "2026-12-24", day: "الخميس", subject: "اللغة الإنجليزية", duration: "ساعة ونصف" },
-          { id: "g6_6", date: "2026-12-27", day: "الأحد", subject: "اللغة العربية (لغتي الجميلة)", duration: "ساعتان" }
+          { id: "g6_2", date: "2026-12-21", day: "الاثنين", subject: "الدراسات الاجتماعية", duration: "ساعة ونصف" },
+          { id: "g6_3", date: "2026-12-22", day: "الثلاثاء", subject: "التربية الإسلامية", duration: "ساعتان" },
+          { id: "g6_4", date: "2026-12-23", day: "الأربعاء", subject: "اللغة الإنجليزية", duration: "ساعة ونصف" },
+          { id: "g6_5", date: "2026-12-24", day: "الخميس", subject: "اللغة العربية (لغتي الجميلة)", duration: "ساعتان" },
+          { id: "g6_6", date: "2026-12-27", day: "الأحد", subject: "العلوم", duration: "ساعة ونصف" }
         ],
         "7": [
           { id: "g7_1", date: "2026-12-20", day: "الأحد", subject: "الرياضيات", duration: "ساعة ونصف" },
-          { id: "g7_2", date: "2026-12-21", day: "الاثنين", subject: "العلوم", duration: "ساعة ونصف" },
-          { id: "g7_3", date: "2026-12-22", day: "الثلاثاء", subject: "اللغة الإنجليزية", duration: "ساعتان" },
-          { id: "g7_4", date: "2026-12-23", day: "الأربعاء", subject: "الدراسات الاجتماعية", duration: "ساعة ونصف" },
-          { id: "g7_5", date: "2026-12-24", day: "الخميس", subject: "التربية الإسلامية", duration: "ساعتان" },
-          { id: "g7_6", date: "2026-12-27", day: "الأحد", subject: "اللغة العربية (لغتي الجميلة)", duration: "ساعتان" }
+          { id: "g7_2", date: "2026-12-21", day: "الاثنين", subject: "الدراسات الاجتماعية", duration: "ساعة ونصف" },
+          { id: "g7_3", date: "2026-12-22", day: "الثلاثاء", subject: "التربية الإسلامية", duration: "ساعتان" },
+          { id: "g7_4", date: "2026-12-23", day: "الأربعاء", subject: "اللغة الإنجليزية", duration: "ساعتان" },
+          { id: "g7_5", date: "2026-12-24", day: "الخميس", subject: "اللغة العربية (لغتي الجميلة)", duration: "ساعتان" },
+          { id: "g7_6", date: "2026-12-27", day: "الأحد", subject: "العلوم", duration: "ساعة ونصف" }
         ],
         "8": [
           { id: "g8_1", date: "2026-12-20", day: "الأحد", subject: "الرياضيات", duration: "ساعة ونصف" },
-          { id: "g8_2", date: "2026-12-21", day: "الاثنين", subject: "العلوم", duration: "ساعة ونصف" },
-          { id: "g8_3", date: "2026-12-22", day: "الثلاثاء", subject: "اللغة الإنجليزية", duration: "ساعتان" },
-          { id: "g8_4", date: "2026-12-23", day: "الأربعاء", subject: "الدراسات الاجتماعية", duration: "ساعة ونصف" },
-          { id: "g8_5", date: "2026-12-24", day: "الخميس", subject: "التربية الإسلامية", duration: "ساعتان" },
-          { id: "g8_6", date: "2026-12-27", day: "الأحد", subject: "اللغة العربية (لغتي الجميلة)", duration: "ساعتان" }
+          { id: "g8_2", date: "2026-12-21", day: "الاثنين", subject: "الدراسات الاجتماعية", duration: "ساعة ونصف" },
+          { id: "g8_3", date: "2026-12-22", day: "الثلاثاء", subject: "التربية الإسلامية", duration: "ساعتان" },
+          { id: "g8_4", date: "2026-12-23", day: "الأربعاء", subject: "اللغة الإنجليزية", duration: "ساعتان" },
+          { id: "g8_5", date: "2026-12-24", day: "الخميس", subject: "اللغة العربية (لغتي الجميلة)", duration: "ساعتان" },
+          { id: "g8_6", date: "2026-12-27", day: "الأحد", subject: "العلوم", duration: "ساعة ونصف" }
         ],
         "9": [
           { id: "g9_1", date: "2026-12-20", day: "الأحد", subject: "الرياضيات", duration: "ساعة ونصف" },
@@ -1177,20 +1228,24 @@
           { id: "g10_8", date: "2026-12-29", day: "الثلاثاء", subject: "الأحياء", duration: "ساعتان" }
         ],
         "11_MASTER": [
-          { id: "g11_math_basic", date: "2026-12-20", day: "الأحد", subject: "الرياضيات الأساسية", duration: "حسب جدول الوزارة" },
-          { id: "g11_math_adv", date: "2026-12-20", day: "الأحد", subject: "الرياضيات المتقدمة", duration: "حسب جدول الوزارة" },
-          { id: "g11_eng_gen", date: "2026-12-21", day: "الاثنين", subject: "اللغة الإنجليزية", duration: "حسب جدول الوزارة" },
-          { id: "g11_eng_voc", date: "2026-12-21", day: "الاثنين", subject: "اللغة الإنجليزية (تخصصات السفر والسياحة وإدارة الأعمال)", duration: "حسب جدول الوزارة" },
-          { id: "g11_chem", date: "2026-12-22", day: "الثلاثاء", subject: "الكيمياء", duration: "حسب جدول الوزارة", elective: true },
-          { id: "g11_econ", date: "2026-12-22", day: "الثلاثاء", subject: "الجغرافيا الاقتصادية", duration: "حسب جدول الوزارة", elective: true },
-          { id: "g11_isl", date: "2026-12-23", day: "الأربعاء", subject: "التربية الإسلامية", duration: "حسب جدول الوزارة", core: true },
-          { id: "g11_arb", date: "2026-12-24", day: "الخميس", subject: "اللغة العربية (لغتي الجميلة)", duration: "حسب جدول الوزارة", core: true },
-          { id: "g11_phys", date: "2026-12-27", day: "الأحد", subject: "الفيزياء", duration: "حسب جدول الوزارة", elective: true },
-          { id: "g11_hist", date: "2026-12-27", day: "الأحد", subject: "تاريخ الحضارة الإسلامية", duration: "حسب جدول الوزارة", elective: true },
-          { id: "g11_soc", date: "2026-12-28", day: "الاثنين", subject: "هذا وطني", duration: "حسب جدول الوزارة", core: true },
-          { id: "g11_env", date: "2026-12-29", day: "الثلاثاء", subject: "العلوم البيئية", duration: "حسب جدول الوزارة", elective: true },
-          { id: "g11_bio", date: "2026-12-30", day: "الأربعاء", subject: "الأحياء", duration: "حسب جدول الوزارة", elective: true },
-          { id: "g11_final_rev", date: "2026-12-31", day: "الخميس", subject: "المواد التخصصية الختامية (الصف الحادي عشر)", duration: "حسب جدول الوزارة", elective: true }
+          { id: "g11_math_basic", date: "2026-12-20", day: "الأحد", subject: "الرياضيات الأساسية", duration: "ساعتان ونصف" },
+          { id: "g11_math_adv", date: "2026-12-20", day: "الأحد", subject: "الرياضيات المتقدمة", duration: "ساعتان ونصف" },
+          { id: "g11_eng_gen", date: "2026-12-21", day: "الاثنين", subject: "اللغة الإنجليزية", duration: "ساعتان ونصف" },
+          { id: "g11_eng_voc", date: "2026-12-21", day: "الاثنين", subject: "اللغة الإنجليزية (تخصصات السفر والسياحة وإدارة الأعمال)", duration: "ساعتان ونصف" },
+          { id: "g11_chem", date: "2026-12-22", day: "الثلاثاء", subject: "الكيمياء", duration: "ساعتان ونصف", elective: true },
+          { id: "g11_econ", date: "2026-12-22", day: "الثلاثاء", subject: "الجغرافيا الاقتصادية", duration: "ساعتان", elective: true },
+          { id: "g11_isl", date: "2026-12-23", day: "الأربعاء", subject: "التربية الإسلامية", duration: "ساعتان", core: true },
+          { id: "g11_arb", date: "2026-12-24", day: "الخميس", subject: "اللغة العربية (لغتي الجميلة)", duration: "ثلاث ساعات", core: true },
+          { id: "g11_phys", date: "2026-12-27", day: "الأحد", subject: "الفيزياء", duration: "ساعتان ونصف", elective: true },
+          { id: "g11_hist", date: "2026-12-27", day: "الأحد", subject: "تاريخ الحضارة الإسلامية", duration: "ساعتان", elective: true },
+          { id: "g11_soc", date: "2026-12-28", day: "الاثنين", subject: "هذا وطني", duration: "ساعتان", core: true },
+          { id: "g11_env", date: "2026-12-29", day: "الثلاثاء", subject: "العلوم البيئية", duration: "ساعتان ونصف", elective: true },
+          { id: "g11_bio", date: "2026-12-30", day: "الأربعاء", subject: "الأحياء", duration: "ساعتان ونصف", elective: true },
+                      { id: "g11_arts", date: "2026-12-21", day: "الاثنين", subject: "الرياضة المدرسية / الفنون التشكيلية / المهارات الموسيقية", duration: "ساعتان", elective: true },
+            { id: "g11_languages", date: "2026-12-23", day: "الأربعاء", subject: "اللغة الفرنسية / الألمانية / الصينية", duration: "ساعة ونصف", elective: true },
+            { id: "g11_it", date: "2026-12-28", day: "الاثنين", subject: "تقنية المعلومات", duration: "ساعتان", elective: true },
+            { id: "g11_english_skills", date: "2026-12-30", day: "الأربعاء", subject: "مهارات اللغة الإنجليزية", duration: "ساعتان ونصف", elective: true },
+{ id: "g11_final_rev", date: "2026-12-31", day: "الخميس", subject: "مواد التخصصات الهندسية والصناعية", duration: "ساعتان", elective: true }
         ]
       };
 
@@ -1356,6 +1411,30 @@
             state.profile = data.profile || null;
             state.grades = data.grades || JSON.parse(JSON.stringify(GRADES_MAP));
             state.schedules = data.schedules || JSON.parse(JSON.stringify(OFFICIAL_EXAMS));
+              // Upgrade schedules from older versions without overwriting customized rows.
+              const oldDefaults = {
+                "6": ["الرياضيات", "العلوم", "الدراسات الاجتماعية", "التربية الإسلامية", "اللغة الإنجليزية", "اللغة العربية (لغتي الجميلة)"],
+                "7": ["الرياضيات", "العلوم", "اللغة الإنجليزية", "الدراسات الاجتماعية", "التربية الإسلامية", "اللغة العربية (لغتي الجميلة)"],
+                "8": ["الرياضيات", "العلوم", "اللغة الإنجليزية", "الدراسات الاجتماعية", "التربية الإسلامية", "اللغة العربية (لغتي الجميلة)"]
+              };
+              Object.keys(oldDefaults).forEach(g => {
+                const rows = state.schedules[g];
+                if (Array.isArray(rows) && rows.length === 6 && rows.every((r, i) => r.subject === oldDefaults[g][i] && r.id === `g${g}_${i+1}`)) {
+                  state.schedules[g] = JSON.parse(JSON.stringify(OFFICIAL_EXAMS[g]));
+                  state.dailyPlans = {};
+                }
+              });
+              const eleven = state.schedules["11_MASTER"];
+              if (Array.isArray(eleven) && !eleven.some(e => e.id === "g11_arts") && eleven.some(e => e.id === "g11_final_rev")) {
+                const defaults = OFFICIAL_EXAMS["11_MASTER"];
+                eleven.forEach(row => {
+                  const def = defaults.find(e => e.id === row.id);
+                  if (def && row.duration === "حسب جدول الوزارة") row.duration = def.duration;
+                  if (row.id === "g11_final_rev" && row.subject === "المواد التخصصية الختامية (الصف الحادي عشر)") row.subject = "مواد التخصصات الهندسية والصناعية";
+                });
+                defaults.filter(e => !eleven.some(row => row.id === e.id)).forEach(e => eleven.push({...e}));
+                state.dailyPlans = {};
+              }
             state.stagesBank = data.stagesBank || buildInitialStagesBank();
             state.completedExams = Array.isArray(data.completedExams) ? data.completedExams : [];
             state.dailyPlans = data.dailyPlans || {};
@@ -1513,7 +1592,7 @@
         if (!state.profile) return [];
         const g = state.profile.grade;
         if (g !== "11") {
-          return (state.schedules[g] || []).slice().sort((a, b) => a.date.localeCompare(b.date));
+          return (state.schedules[g] || []).map(ex => ({ ...ex, day: getArabicDay(ex.date) })).sort((a, b) => a.date.localeCompare(b.date));
         }
         const chosen = state.profile.g11Subjects || [];
         return (state.schedules["11_MASTER"] || [])
@@ -1549,7 +1628,7 @@
       }
 
       function getVacationCelebrationMessage(name) {
-        const studentName = name || state.profile?.name || "البطل";
+        const studentName = name || state.profile?.name || "المتفوق";
         return `مبارك لك يا ${studentName} ختام امتحانات الفصل الدراسي الأول بنجاح وتفوق! لقد بذلت جهداً رائعاً واستحققت هذه اللحظة المبهجة. استمتع بإجازة منتصف العام الدراسي ببهجة وراحة بال، واستثمرها في القراءة وتنمية مهاراتك وهواياتك المفيدة وصلة الرحم، استعداداً لانطلاقة متجددة وقوية مع بداية الفصل الدراسي الثاني بإذن الله.`;
       }
 
@@ -1800,7 +1879,7 @@
         } else {
           // أيام الامتحانات (قبل يوم آخر امتحان): تبدأ المذاكرة من فترة الظهر بعد راحة وقيلولة الظهر
           const examStartM = Math.max(napEnd, timeToMins(state.profile.examDayStart || "13:45"));
-          let cur = addBlock(examStartM, 20, "تهيئة", "فترة استراحة ما بعد الامتحان وتجهيز المادة التالية", false, "exPrep");
+          let cur = addBlock(examStartM, 20, subject, `تهيئة بعد الامتحان لمادة الاختبار القادم – ${subject}`, false, "exPrep");
 
           const limitAsr = Math.min(endOfDay, asr ? asr.start : endOfDay);
           if (limitAsr - cur >= 20) cur = addBlock(cur, Math.min(60, limitAsr - cur), subject, `فترة الظهر (بعد القيلولة) – ${subject}`, false, "exNoon");
@@ -2231,7 +2310,7 @@
                 </div>
               </div>
 
-              <!-- جدول الامتحانات الرسمي -->
+              <!-- جدول الامتحانات وفق الجداول المنشورة -->
               <div class="card">
                 <div style="display:flex; justify-content:space-between; align-items:center; padding-bottom:10px; border-bottom:1px solid var(--border-subtle); margin-bottom:10px;">
                   <h3 style="margin:0; font-size:16px; font-weight:900;">جدول اختبارات ديسمبر ٢٠٢٦</h3>
@@ -2549,7 +2628,7 @@
               <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px; margin-bottom:12px;">
                 <div>
                   <h3 style="margin:0; font-size:17px; font-weight:900; color:#fbbf24;">جواز سفر التفوق وخريطة الرحلة</h3>
-                  <div style="font-size:12.5px; color:#e2e8f0;">الطالب: ${state.profile.name} • ${state.grades[state.profile.grade] || state.profile.grade}</div>
+                  <div style="font-size:12.5px; color:#e2e8f0;">${studentTitle()}: ${state.profile.name} • ${state.grades[state.profile.grade] || state.profile.grade}</div>
                 </div>
                 <span style="background:#fbbf24; color:var(--navy-deep); font-size:12px; font-weight:900; padding:4px 12px; border-radius:999px;">الأختام: ${state.completedExams.length} / ${exams.length}</span>
               </div>
@@ -2625,7 +2704,7 @@
             <div class="card" style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px;">
               <div>
                 <h2 style="margin:0; font-size:18px; font-weight:900;">ملف الطالب والنسخ الاحتياطي</h2>
-                <div style="font-size:13px; color:var(--ink-muted); font-weight:700;">الطالب: <strong>${state.profile.name}</strong> • ${state.grades[state.profile.grade] || state.profile.grade}</div>
+                <div style="font-size:13px; color:var(--ink-muted); font-weight:700;">${studentTitle()}: <strong>${state.profile.name}</strong> • ${state.grades[state.profile.grade] || state.profile.grade}</div>
               </div>
               <div style="display:flex; flex-wrap:wrap; gap:8px;">
                 <button type="button" onclick="openProfileModal(true)" class="btn btn-dark">تعديل بياناتي وأوقاتي</button>
@@ -2748,6 +2827,13 @@
       }
 
       /* تفاعلات النماذج والمراحل */
+        window.updateGenderLabels = function () {
+          const gender = document.getElementById("f-gender")?.value;
+          const label = document.getElementById("f-name-label");
+          if (label) label.textContent = gender === "female" ? "اسم الطالبة *" : gender === "male" ? "اسم الطالب *" : "اسم الطالب / الطالبة *";
+        };
+        function studentTitle() { return state.profile?.gender === "female" ? "الطالبة" : "الطالب"; }
+        function studentAddress() { return state.profile?.gender === "female" ? "يا بطلة" : "يا بطل"; }
       window.openProfileModal = function (canClose) {
         const gSel = document.getElementById("f-grade");
         gSel.innerHTML = Object.keys(state.grades).map(k => `<option value="${k}">${state.grades[k]}</option>`).join("");
@@ -2796,7 +2882,7 @@
           mathSel.value = "g11_math_basic";
           engSel.value = "g11_eng_gen";
           chks.forEach(c => {
-            c.checked = ["g11_econ", "g11_hist", "g11_final_rev"].includes(c.value);
+            c.checked = ["g11_econ", "g11_hist"].includes(c.value);
           });
         }
         renderDiffCheckboxes();
@@ -3298,8 +3384,8 @@
             "BEGIN:VEVENT",
             `UID:tahaddi-ex-${dateISO}-${i}@oman`,
             "DTSTAMP:20261212T080000Z",
-            `DTSTART;TZID=Asia/Muscat:${stampICS(dateISO, 540)}`,
-            `DTEND;TZID=Asia/Muscat:${stampICS(dateISO, 660)}`,
+            `DTSTART;TZID=Asia/Muscat:${stampICS(dateISO, examStart)}`,
+            `DTEND;TZID=Asia/Muscat:${stampICS(dateISO, examStart + examDuration)}`,
             `SUMMARY:${escICS(isLastEx ? `🏁 آخر امتحان: ${ex.subject}` : `امتحان: ${ex.subject}`)}`,
             `DESCRIPTION:${escICS(isLastEx ? `مدة الامتحان: ${ex.duration} — وبعده تبدأ الإجازة السعيدة!` : `مدة الامتحان: ${ex.duration}`)}`,
             "BEGIN:VALARM",
@@ -3452,7 +3538,7 @@
             ${artisticHeaderSVG(isFinishedPhase ? "بطاقة تهنئة بختام الاختبارات والإجازة" : "خطة رحلتي نحو التفوق", "«خطّط بذكاء، ذاكر بإتقان، وأنجز بثقة»")}
             <table style="width:100%; border-collapse:collapse; margin-bottom:6px;">
               <tr>
-                <td style="border:1.5px solid #0f172a; padding:5px 8px; width:50%; background:#f8fafc;"><strong>اسم الطالب:</strong> ${prof.name}</td>
+                <td style="border:1.5px solid #0f172a; padding:5px 8px; width:50%; background:#f8fafc;"><strong>اسم ${studentTitle()}:</strong> ${prof.name}</td>
                 <td style="border:1.5px solid #0f172a; padding:5px 8px; width:50%; background:#f8fafc;"><strong>الصف الدراسي:</strong> ${state.grades[prof.grade] || prof.grade}</td>
               </tr>
               <tr>
@@ -3490,7 +3576,7 @@
               </table>
               <div style="display:flex; gap:8px; margin-bottom:7px;">
                 <div style="flex:1; border:1.5px solid #0f172a; padding:5px 8px; border-radius:8px; background:#f0f9ff;"><strong>مؤشر الإنجاز:</strong> ${stats.done} من ${stats.total} مرحلة (${stats.percent}%)</div>
-                <div style="flex:1; border:1.5px solid #0f172a; padding:5px 8px; border-radius:8px;"><strong>ملاحظات البطل:</strong></div>
+                <div style="flex:1; border:1.5px solid #0f172a; padding:5px 8px; border-radius:8px;"><strong>ملاحظات ${prof.gender === "female" ? "البطلة" : "البطل"}:</strong></div>
               </div>
               ${isDone ? `<div style="border:2px solid #d97706; background:#fffbeb; padding:7px; text-align:center; border-radius:10px; font-weight:900; color:#0f172a;">★ ★ شهادة إنجاز يومية ★ ★ — أتمّ ${prof.name} جميع مراحل اليوم بنسبة ١٠٠٪!</div>` : ""}
             `}
@@ -3511,7 +3597,7 @@
 
         document.getElementById("print-area").innerHTML = `
           <div style="padding:2px;">
-            ${artisticHeaderSVG("الخطة الشاملة – جداول الأيام المجمعة", `الطالب: ${prof.name} | ${state.grades[prof.grade] || prof.grade} | تنتهي بختام آخر امتحان (${lastExamDate.split("-").reverse().join("/")})`)}
+            ${artisticHeaderSVG("الخطة الشاملة – جداول الأيام المجمعة", `${studentTitle()}: ${prof.name} | ${state.grades[prof.grade] || prof.grade} | تنتهي بختام آخر امتحان (${lastExamDate.split("-").reverse().join("/")})`)}
             ${stickersRowHTML()}
             <div style="display:grid; grid-template-columns:repeat(2, 1fr); gap:6px;">
               ${allDates.map(d => {
@@ -3564,10 +3650,10 @@
           <div style="border:5px double #0f172a; border-radius:18px; padding:26px; text-align:center; background:linear-gradient(180deg, #f0f9ff 0%, #ffffff 45%, #fffbeb 100%);">
             ${artisticHeaderSVG("شهادة إنجاز يومية", "منصة تحدّي التفوق – رحلتي نحو القمة")}
             ${stickersRowHTML()}
-            <p style="font-size:15px; margin:18px 0 8px; font-weight:800;">تُمنح هذه الشهادة التقديرية للطالب المتميز:</p>
+            <p style="font-size:15px; margin:18px 0 8px; font-weight:800;">تُمنح هذه الشهادة التقديرية ${studentTitle() === "الطالبة" ? "للطالبة المتميزة" : "للطالب المتميز"}:</p>
             <div style="font-size:25px; font-weight:900; color:#0f172a; border-bottom:3px solid #f59e0b; display:inline-block; padding:4px 30px; margin-bottom:12px;">${prof.name}</div>
             <p style="font-size:14px; font-weight:700;">الصف الدراسي: <strong>${state.grades[prof.grade] || prof.grade}</strong></p>
-            <p style="font-size:14px; max-width:520px; margin:14px auto; line-height:1.8;">لإتمامه جميع مراحل المراجعة في خطته الدراسية ليوم <strong>${formatArabicDate(dateISO)}</strong> بنسبة إنجاز <strong>١٠٠٪</strong> (${cert.pointsCount} مراحل منجزة)، واستحقاقه <strong>${cert.badge}</strong>.</p>
+            <p style="font-size:14px; max-width:520px; margin:14px auto; line-height:1.8;">${prof.gender === "female" ? "لإتمامها" : "لإتمامه"} جميع مراحل المراجعة في خطته الدراسية ليوم <strong>${formatArabicDate(dateISO)}</strong> بنسبة إنجاز <strong>١٠٠٪</strong> (${cert.pointsCount} مراحل منجزة)، و${prof.gender === "female" ? "استحقاقها" : "استحقاقه"} <strong>${cert.badge}</strong>.</p>
             <div style="margin-top:18px; font-size:16px; color:#d97706;">★ ★ ★ ★ ★</div>
             <div style="margin-top:6px; font-weight:900; color:#0284c7;">«خطّط بذكاء، ذاكر بإتقان، وأنجز بثقة»</div>
           </div>
