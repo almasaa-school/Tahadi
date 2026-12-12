@@ -304,6 +304,30 @@
     .btn-gold { background: var(--gold-bright); color: #0f172a; }
     .btn-light { background: #e2e8f0; color: var(--ink-dark); }
 
+    .zawity-nav-btn {
+      background: linear-gradient(135deg, #fef3c7, #fbbf24);
+      color: var(--navy-deep);
+      border: 1.5px solid #fde68a;
+      font-weight: 900;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      box-shadow: 0 2px 10px rgba(245, 158, 11, 0.35);
+    }
+
+    .zawity-nav-btn:hover {
+      background: linear-gradient(135deg, #fde68a, #f59e0b);
+      opacity: 1;
+    }
+
+    .zawity-preview-frame {
+      width: 100%;
+      height: 290px;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 13px;
+      background: #f8fafc;
+    }
+
     .input-ctrl {
       width: 100%;
       border: 1px solid #cbd5e1;
@@ -686,6 +710,12 @@
         <button type="button" data-tab="allplans" onclick="switchTab('allplans')" class="nav-tab">بطاقة التحفيز والطباعة A4</button>
         <button type="button" data-tab="duaa" onclick="switchTab('duaa')" class="nav-tab">الأدعية والتحفيز</button>
         <button type="button" data-tab="achievements" onclick="switchTab('achievements')" class="nav-tab">إنجازاتي</button>
+        <button type="button" onclick="openZawityModal()" class="nav-tab zawity-nav-btn" title="زاويتي – نماذج الامتحانات">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+          </svg>
+          <span>زاويتي</span>
+        </button>
       </nav>
 
       <div class="status-group">
@@ -913,6 +943,59 @@
     </div>
   </div>
 
+  <!-- نافذة زاويتي – نماذج الامتحانات -->
+  <div id="zawity-modal" class="modal-bg" role="dialog" aria-modal="true" aria-labelledby="zawity-modal-title">
+    <div class="modal-box" style="max-width:680px;">
+      <div class="modal-header">
+        <div style="display:flex; align-items:center; gap:10px;">
+          <div style="width:38px; height:38px; border-radius:11px; background:#fbbf24; color:#0f172a; display:flex; align-items:center; justify-content:center; font-weight:900;">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+            </svg>
+          </div>
+          <div>
+            <div style="font-size:11px; color:#fde68a; font-weight:800;">المرجع الرسمي لنماذج الامتحانات – وزارة التعليم</div>
+            <h3 id="zawity-modal-title" style="margin:0; font-size:17px; font-weight:900;">زاويتي – نماذج الامتحانات</h3>
+          </div>
+        </div>
+        <button type="button" onclick="closeZawityModal()" style="background:rgba(255,255,255,0.2); color:#fff; border:none; border-radius:8px; padding:4px 10px; font-weight:900;">×</button>
+      </div>
+      <div class="modal-body" style="font-size:13.5px;">
+        <div style="background:var(--sky-soft); border:1px solid #bae6fd; border-radius:13px; padding:12px 14px; margin-bottom:12px;">
+          <div style="font-weight:900; color:var(--navy-main); margin-bottom:4px;">ما هي بوابة «زاويتي»؟</div>
+          <div style="font-weight:700; color:var(--ink-dark); line-height:1.7;">
+            منصة رسمية تابعة لوزارة التعليم في سلطنة عُمان تتيح للطلبة الاطلاع على نماذج الامتحانات والتدرب على نمط الأسئلة وتوزيع الدرجات وإدارة الوقت قبل دخول قاعة الاختبار.
+          </div>
+          <div style="margin-top:8px; font-size:12px; font-weight:800; color:#0369a1; direction:ltr; text-align:left;">
+            https://zawity.moe.gov.om/
+          </div>
+        </div>
+
+        <div style="display:flex; flex-wrap:wrap; gap:8px; margin-bottom:12px;">
+          <a href="https://zawity.moe.gov.om/" target="_blank" rel="noopener noreferrer" class="btn btn-navy">فتح «زاويتي» في نافذة جديدة ↗</a>
+          <button type="button" onclick="copyZawityLink()" class="btn btn-gold">نسخ رابط زاويتي</button>
+          <button type="button" onclick="toggleZawityEmbed()" class="btn btn-light">معاينة / إخفاء التضمين</button>
+        </div>
+
+        <div id="zawity-embed-wrap" style="margin-bottom:12px;">
+          <iframe id="zawity-iframe" src="https://zawity.moe.gov.om/" title="معاينة منصة زاويتي" class="zawity-preview-frame" loading="lazy"></iframe>
+          <div style="background:var(--gold-soft); border:1px solid #fde68a; border-radius:11px; padding:9px 12px; margin-top:8px; font-size:12px; font-weight:800; color:#78350f;">
+            في حال لم تظهر الصفحة داخل الإطار بسبب قيود أمان المتصفح أو الخادم، اضغط مباشرة على زر <strong>«فتح «زاويتي» في نافذة جديدة»</strong> أعلاه للوصول الكامل الفوري.
+          </div>
+        </div>
+
+        <div style="background:#f8fafc; border:1px solid #e2e8f0; border-radius:13px; padding:12px;">
+          <div style="font-weight:900; color:var(--navy-deep); margin-bottom:6px;">نصائح سريعة للاستفادة من نماذج الامتحانات في «زاويتي»:</div>
+          <ul style="margin:0; padding-right:18px; font-size:12.5px; font-weight:700; color:var(--ink-dark); display:flex; flex-direction:column; gap:4px;">
+            <li>اختر صفك الدراسي والمادة المرتبطة بيوم مذاكرتك، ثم حل النموذج في زمن مقارب لزمن الاختبار الفعلي.</li>
+            <li>خصّص الفترة المسائية (بعد استكمال المراحل الأساسية وقبل ٨:٠٠ م) لتدريب عملي على نماذج الأسئلة.</li>
+            <li>دوّن الأفكار والأسئلة التي استصعبتها لمراجعتها في المرحلة الختامية قبل الامتحان.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <!-- منطقة الطباعة المستقلة A4 -->
   <div id="print-area"></div>
 
@@ -920,7 +1003,7 @@
     (function () {
       "use strict";
 
-      /* تسجيل PWA Manifest و Service Worker خفيف ديناميكياً */
+      /* تسجيل PWA Manifest ديناميكياً */
       try {
         const manifestObj = {
           name: "تحدّي التفوق – رحلتي نحو القمة",
@@ -949,6 +1032,59 @@
         document.getElementById("install-guide-modal").classList.add("open");
       };
 
+      window.openZawityModal = function () {
+        const modal = document.getElementById("zawity-modal");
+        const wrap = document.getElementById("zawity-embed-wrap");
+        const iframe = document.getElementById("zawity-iframe");
+        if (wrap) wrap.style.display = "block";
+        if (iframe && !iframe.getAttribute("src")) {
+          iframe.setAttribute("src", "https://zawity.moe.gov.om/");
+        }
+        if (modal) modal.classList.add("open");
+      };
+
+      window.closeZawityModal = function () {
+        const modal = document.getElementById("zawity-modal");
+        if (modal) modal.classList.remove("open");
+      };
+
+      window.toggleZawityEmbed = function () {
+        const wrap = document.getElementById("zawity-embed-wrap");
+        if (!wrap) return;
+        wrap.style.display = wrap.style.display === "none" ? "block" : "none";
+      };
+
+      window.copyZawityLink = function () {
+        const url = "https://zawity.moe.gov.om/";
+        try {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(url).then(() => {
+              showToast("تم نسخ رابط زاويتي: https://zawity.moe.gov.om/", "success");
+            }).catch(() => {
+              fallbackCopyText(url);
+            });
+          } else {
+            fallbackCopyText(url);
+          }
+        } catch (_) {
+          fallbackCopyText(url);
+        }
+      };
+
+      function fallbackCopyText(text) {
+        try {
+          const ta = document.createElement("textarea");
+          ta.value = text;
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand("copy");
+          ta.remove();
+          showToast("تم نسخ رابط زاويتي: https://zawity.moe.gov.om/", "success");
+        } catch (_) {
+          showToast("الرابط: https://zawity.moe.gov.om/", "info");
+        }
+      }
+
       window.closeInstallGuideModal = function () {
         document.getElementById("install-guide-modal").classList.remove("open");
       };
@@ -964,8 +1100,8 @@
         }
       };
 
-      const STORE_KEY = "tahaddi_oman_2026_v5";
-      const BANNER_SESSION_KEY = "tahaddi_banner_closed_v5";
+      const STORE_KEY = "tahaddi_oman_2026_final";
+      const BANNER_SESSION_KEY = "tahaddi_banner_closed_final";
 
       const GRADES_MAP = {
         "5": "الصف الخامس",
@@ -1494,7 +1630,7 @@
         const sList = getSubjectStages(subj);
         const st1 = sList[0] || `المرحلة الأولى: تأسيس وفهم المفاهيم الأساسية (${subj})`;
         const st2 = sList[1] || `المرحلة الثانية: استكمال المحاور والوحدات المقررة (${subj})`;
-        const st3 = sList[2] || `المرحلة الثالثة: تطبيقات وتدريبات شاملة (${subj})`;
+        const st3 = sList[2] || `المرحلة الثالثة: حل تدريبات وأنشطة شاملة (${subj})`;
         const st4 = sList[3] || `المرحلة الرابعة: مراجعة نهائية وتثبيت (${subj})`;
 
         const map = {
@@ -1871,7 +2007,6 @@
         const lastExamDate = getLastExamDate();
         const lastExamItem = getLastExamItem();
         const isLastExamDay = selectedDate === lastExamDate;
-        const isAfterLastExam = selectedDate > lastExamDate;
         const isFinishedPhase = selectedDate >= lastExamDate;
 
         const blocks = buildDayPlan(selectedDate, false);
@@ -2084,12 +2219,14 @@
                 </ul>
               </div>
 
-              <!-- روابط مرجعية للكتب الدراسية العمانية -->
+              <!-- روابط مرجعية للكتب الدراسية ونماذج الامتحانات العمانية -->
               <div class="card" style="background:var(--sky-soft); border-color:#bae6fd;">
-                <div style="font-size:13px; font-weight:900; color:var(--navy-main); margin-bottom:4px;">روابط مرجعية للكتب المدرسية (سلطنة عُمان)</div>
-                <div style="font-size:11.5px; color:var(--ink-muted); font-weight:700; margin-bottom:8px;">للرجوع السريع إلى كتابك المدرسي أثناء تنفيذ مراحل المراجعة:</div>
+                <div style="font-size:13px; font-weight:900; color:var(--navy-main); margin-bottom:4px;">روابط مرجعية للكتب ونماذج الامتحانات (سلطنة عُمان)</div>
+                <div style="font-size:11.5px; color:var(--ink-muted); font-weight:700; margin-bottom:8px;">للرجوع السريع إلى الكتب المدرسية وبوابة «زاويتي» لنماذج الامتحانات:</div>
                 <div style="display:flex; flex-wrap:wrap; gap:6px;">
-                  <a href="https://ict.moe.gov.om/book/" target="_blank" rel="noopener noreferrer" class="btn btn-sky" style="font-size:11.5px; padding:6px 10px;">بوابة الكتب الرقمية (ict.moe.gov.om/book)</a>
+                  <button type="button" onclick="openZawityModal()" class="btn btn-gold" style="font-size:11.5px; padding:6px 10px;">📄 زاويتي (نماذج الامتحانات)</button>
+                  <a href="https://zawity.moe.gov.om/" target="_blank" rel="noopener noreferrer" class="btn btn-dark" style="font-size:11.5px; padding:6px 10px;">فتح زاويتي ↗</a>
+                  <a href="https://ict.moe.gov.om/book/" target="_blank" rel="noopener noreferrer" class="btn btn-sky" style="font-size:11.5px; padding:6px 10px;">بوابة الكتب (ict.moe.gov.om/book)</a>
                   <a href="https://home.moe.gov.om/ar/manaheg" target="_blank" rel="noopener noreferrer" class="btn btn-light" style="font-size:11.5px; padding:6px 10px;">مكتبة المناهج</a>
                 </div>
               </div>
@@ -2276,6 +2413,7 @@
                 <p style="margin:3px 0 0; font-size:12.5px; color:var(--ink-muted);">تنتهي الخطة تلقائياً عند آخر امتحان لصفك (${lastExamDate.split("-").reverse().join("/")}) وتُختتم ببطاقة التهنئة بالإجازة دون أي تكرار</p>
               </div>
               <div style="display:flex; flex-wrap:wrap; gap:8px;">
+                <button type="button" onclick="openZawityModal()" class="btn btn-gold">📄 نافذة زاويتي (نماذج الامتحانات)</button>
                 <button type="button" onclick="printSingleDayA4('${selectedDate}')" class="btn btn-sky">طباعة اليوم المحدد (A4)</button>
                 <button type="button" onclick="printAllDaysCompactA4()" class="btn btn-navy">طباعة جميع الأيام (A4)</button>
               </div>
@@ -2577,7 +2715,7 @@
                     </select>
                   </div>
                   <div style="font-size:11.5px; color:var(--ink-muted); font-weight:700; margin-bottom:8px;">
-                    عدّل أسماء المراحل أو أضف مراحل جديدة، ويمكنك الرجوع لكتابك في <a href="https://ict.moe.gov.om/book/" target="_blank" rel="noopener noreferrer" style="color:var(--sky-main); font-weight:800;">ict.moe.gov.om/book</a>.
+                    عدّل أسماء المراحل أو أضف مراحل جديدة، ويمكنك الرجوع لكتابك في <a href="https://ict.moe.gov.om/book/" target="_blank" rel="noopener noreferrer" style="color:var(--sky-main); font-weight:800;">ict.moe.gov.om/book</a> أو <a href="https://home.moe.gov.om/ar/manaheg" target="_blank" rel="noopener noreferrer" style="color:var(--sky-main); font-weight:800;">مكتبة المناهج</a> أو التدرب على نماذج الامتحانات عبر <button type="button" onclick="openZawityModal()" style="background:none; border:none; padding:0; color:var(--gold-main); font-weight:900; text-decoration:underline;">زاويتي</button>.
                   </div>
 
                   <form onsubmit="addStageToSubject(event, '${selectedManageGrade}', '${activeSubj}')" style="display:flex; gap:6px; margin-bottom:8px;">
@@ -3354,11 +3492,11 @@
                 <div style="flex:1; border:1.5px solid #0f172a; padding:5px 8px; border-radius:8px; background:#f0f9ff;"><strong>مؤشر الإنجاز:</strong> ${stats.done} من ${stats.total} مرحلة (${stats.percent}%)</div>
                 <div style="flex:1; border:1.5px solid #0f172a; padding:5px 8px; border-radius:8px;"><strong>ملاحظات البطل:</strong></div>
               </div>
-              ${isDone
-                ? `<div style="border:2px solid #d97706; background:#fffbeb; padding:7px; text-align:center; border-radius:10px; font-weight:900; color:#0f172a;">★ ★ شهادة إنجاز يومية ★ ★ — أتمّ ${prof.name} جميع مراحل اليوم بنسبة ١٠٠٪!</div>`
-                : `<div style="border:1.5px dashed #0284c7; background:#f0f9ff; padding:6px; text-align:center; border-radius:10px; font-weight:900; color:#0f172a;">★ ما زلت في طريق التفوق ★ — ضع علامة صح أمام كل مرحلة تنجزها واستعد للنوم المبكر!</div>`
-              }
+              ${isDone ? `<div style="border:2px solid #d97706; background:#fffbeb; padding:7px; text-align:center; border-radius:10px; font-weight:900; color:#0f172a;">★ ★ شهادة إنجاز يومية ★ ★ — أتمّ ${prof.name} جميع مراحل اليوم بنسبة ١٠٠٪!</div>` : ""}
             `}
+            <div style="margin-top:8px; font-size:9px; color:#475569; font-weight:800; text-align:center;">
+              نماذج الامتحانات: https://zawity.moe.gov.om/ • الكتب الدراسية: https://ict.moe.gov.om/book/
+            </div>
           </div>
         `;
         setTimeout(() => window.print(), 100);
